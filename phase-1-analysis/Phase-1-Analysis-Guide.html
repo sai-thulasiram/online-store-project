@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase 1: Analysis - Training Guide</title>
+<style>
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #222;
+    max-width: 860px;
+    margin: 30px auto;
+    padding: 0 20px;
+  }
+  h1 { font-size: 25px; margin-bottom: 4px; }
+  h2 { font-size: 20px; margin-top: 40px; border-bottom: 2px solid #ccc; padding-bottom: 3px; }
+  h3 { font-size: 17px; margin-top: 26px; }
+  h4 { font-size: 15px; margin: 16px 0 4px; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+  th, td { border: 1px solid #999; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #eee; }
+  code, pre { font-family: Consolas, Menlo, monospace; font-size: 14px; }
+  pre { background: #f4f4f4; border: 1px solid #ddd; padding: 8px 10px; overflow-x: auto; }
+  .example { border-left: 4px solid #888; background: #f7f7f7; padding: 6px 12px; margin: 10px 0; }
+  .example p:first-child { margin-top: 4px; }
+  .rule { border: 2px solid #444; padding: 8px 14px; margin: 14px 0; }
+  .yourturn { border: 1px dashed #666; padding: 6px 14px; margin: 10px 0; }
+  ul.tick { list-style: none; padding-left: 0; }
+  ul.tick li { margin: 4px 0; }
+  ul.tick input { margin-right: 6px; }
+  .small { color: #555; font-size: 14px; }
+  @media print {
+    body { margin: 0; max-width: none; }
+    h2, h3 { page-break-after: avoid; }
+    table, .example, pre { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Phase 1: Analysis - Training Guide</h1>
+<p class="small">OCR A Level Computer Science (H446) Programming Project.
+Worked example: an online store for a small local shop.</p>
+
+<h2>How to use this guide</h2>
+<p>This guide teaches you how to complete the Analysis section of your project. Each topic follows the same pattern:</p>
+<ol>
+  <li><strong>What the examiner looks for</strong>, taken from the OCR marking criteria.</li>
+  <li><strong>Why</strong> it matters.</li>
+  <li><strong>How</strong> to do it, step by step.</li>
+  <li><strong>A short worked example</strong> about <em>Greenway Corner Shop</em>, a made-up shop used only to show the method.</li>
+  <li><strong>Your turn</strong>: questions to answer about <em>your own</em> project.</li>
+</ol>
+
+<div class="rule">
+  <p><strong>Important rules</strong></p>
+  <ul>
+    <li>The worked examples are deliberately short. They show the <em>method</em>, not the answer. Your project has a different use case, different stakeholders and different research, so your write-up must come from your own work.</li>
+    <li>Never copy example text into your report. Examiners and teachers recognise copied material, and it breaks the exam board's rules: the work you submit must be your own.</li>
+    <li>Sample data in the practice code (products, questionnaire answers) is made up. Never present it as real research.</li>
+    <li>Your school will ask you to declare any outside help. Follow its rules.</li>
+  </ul>
+</div>
+
+<p>The folder that comes with this guide contains:</p>
+<table>
+  <tr><th>Item</th><th>Purpose</th></tr>
+  <tr><td><code>Phase-1-Analysis-Guide.html</code></td><td>This guide</td></tr>
+  <tr><td><code>code/01_check_setup.py</code></td><td>Checks your tools are installed</td></tr>
+  <tr><td><code>code/02_hello_flask/</code></td><td>A tiny Flask website, to try out the planned software</td></tr>
+  <tr><td><code>code/03_sqlite_basics.py</code></td><td>First practice with an SQL database</td></tr>
+  <tr><td><code>code/04_questionnaire_summary.py</code></td><td>Turns questionnaire answers into counts and percentages</td></tr>
+  <tr><td><code>code/questionnaire_sample.csv</code></td><td>Made-up questionnaire answers for practice</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2>Part A: Phase 1 at a glance</h2>
+
+<h3>A1. What this phase produces</h3>
+<p>By the end of Phase 1 you should have:</p>
+<ul>
+  <li>Working tools: Python, Flask, VS Code, Git and DB Browser for SQLite.</li>
+  <li>A project folder under Git version control, and a development log.</li>
+  <li>Real research: interview notes from your main stakeholder, questionnaire results and a study of existing solutions.</li>
+  <li>A complete first draft of the <strong>Analysis</strong> section of your report.</li>
+</ul>
+
+<h3>A2. How the Analysis is marked (10 marks)</h3>
+<p>The Analysis is worth 10 of the 70 marks. More importantly, the <strong>success criteria</strong> you write here are what your Evaluation (20 marks) is judged against, and your requirements drive the Design (15 marks). A weak Analysis makes every later section harder.</p>
+<p>To reach the top band (9 to 10 marks), OCR says the candidate will have:</p>
+<table>
+  <tr><th>Top band requirement</th><th>Covered in</th></tr>
+  <tr><td>Described <strong>and justified</strong> the features that make the problem solvable by computational methods, explaining why it is amenable to a computational approach</td><td>B1, B6</td></tr>
+  <tr><td>Identified suitable stakeholders, described them and explained how they will use the solution and why it suits their needs</td><td>B3</td></tr>
+  <tr><td>Researched the problem <strong>in depth</strong>, looking at existing solutions to similar problems, and justified suitable approaches based on this research</td><td>B4, B5</td></tr>
+  <tr><td>Identified the essential features of the solution, explaining these choices</td><td>B7</td></tr>
+  <tr><td>Identified and explained, with justification, any limitations</td><td>B8</td></tr>
+  <tr><td>Specified and justified the requirements, including hardware and software</td><td>B7</td></tr>
+  <tr><td>Identified and justified <strong>measurable</strong> success criteria</td><td>B9</td></tr>
+</table>
+<p>Notice the words <em>justify</em> and <em>explain</em>. Lower bands only <em>identify</em> or <em>describe</em>. The difference between 5 marks and 10 marks is usually whether you say <strong>why</strong>, not just <strong>what</strong>.</p>
+
+<h3>A3. Phase 1 schedule</h3>
+<table>
+  <tr><th>Day</th><th>Task</th><th>Guide section</th></tr>
+  <tr><td>Day 1</td><td>Install tools, set up the project folder and Git, start the development log. Write interview questions and the questionnaire.</td><td>Part C, B4</td></tr>
+  <tr><td>Day 2</td><td>Interview the main stakeholder. Send out the questionnaire.</td><td>B3, B4</td></tr>
+  <tr><td>Day 3</td><td>Research existing solutions. Summarise the questionnaire results.</td><td>B5, code 04</td></tr>
+  <tr><td>Day 4</td><td>Write the Analysis draft, including success criteria. Check it against the checklist in Part E.</td><td>B1 to B9, Part E</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2>Part B: Writing the Analysis</h2>
+<p>Your Analysis should follow this structure. It matches both the OCR specification (section 3.1) and the centre's success-criteria checklist.</p>
+<ol>
+  <li>Problem identification</li>
+  <li>Purpose of the proposed solution</li>
+  <li>Stakeholders</li>
+  <li>Fact-finding: interviews, questionnaires, observation</li>
+  <li>Research into existing solutions</li>
+  <li>Computational methods</li>
+  <li>Essential features and requirements</li>
+  <li>Limitations and constraints</li>
+  <li>Success criteria</li>
+</ol>
+
+<!-- B1 -->
+<h3>B1. Problem identification</h3>
+<h4>What the examiner looks for</h4>
+<p>A clear description of a real problem, how things are done now, why the current way is inefficient or inadequate, and why a computer system is a sensible answer.</p>
+<h4>Why</h4>
+<p>Everything else in the project depends on this. If the problem is vague, the requirements and success criteria will be vague too.</p>
+<h4>How</h4>
+<ol>
+  <li>Describe the current situation in plain words: who does what, using which tools (paper, phone, spreadsheet).</li>
+  <li>List the specific problems. Each one should be backed up by evidence from your research: a quote, a number or an observation.</li>
+  <li>Explain the effect of each problem: lost time, lost money, errors, unhappy customers.</li>
+  <li>Say briefly why a computer system would help. B6 goes into this in depth.</li>
+</ol>
+<div class="example">
+  <p><strong>Worked example (Greenway Corner Shop, made up)</strong></p>
+  <p>Regular customers order by phone or WhatsApp and the owner writes each order in a notebook. In the interview the owner said orders are sometimes missed when the shop is busy, and items are promised that turn out to be out of stock, because stock is only tracked by looking at the shelves.</p>
+  <p><em>Notice: two specific problems, each linked to evidence (the interview), with the cause explained.</em></p>
+</div>
+<div class="yourturn">
+  <p><strong>Your turn</strong></p>
+  <ul>
+    <li>Who is involved in the current process in your use case, and what do they do step by step?</li>
+    <li>What are the three biggest problems? What evidence do you have for each?</li>
+    <li>What does each problem cost: time, money, mistakes?</li>
+  </ul>
+</div>
+<p><strong>Common mistakes:</strong> describing the solution instead of the problem; problems with no evidence ("it is slow"); a problem too small to need a computer system.</p>
+
+<!-- B2 -->
+<h3>B2. Purpose of the proposed solution</h3>
+<h4>What the examiner looks for</h4>
+<p>What the application will do, its main purpose, how it solves each problem from B1, and who will use it.</p>
+<h4>How</h4>
+<p>Write one short paragraph summarising the solution, then link each problem to how the solution fixes it. A table makes the link easy to see.</p>
+<div class="example">
+  <p><strong>Worked example (made up)</strong></p>
+  <table>
+    <tr><th>Problem (from B1)</th><th>How the solution addresses it</th></tr>
+    <tr><td>Orders missed when busy</td><td>Orders are saved in a database and listed on an orders page, so none are lost</td></tr>
+    <tr><td>Items promised but out of stock</td><td>Stock is stored for each product and checked before an order is accepted</td></tr>
+  </table>
+</div>
+<div class="yourturn">
+  <p><strong>Your turn:</strong> make the same two-column table for your own problems. If a problem has no matching solution feature, either add a feature or explain why it is out of scope.</p>
+</div>
+
+<!-- B3 -->
+<h3>B3. Stakeholders</h3>
+<h4>What the examiner looks for</h4>
+<p>The people with an interest in the solution, described in detail, explaining how each will use it and <strong>why it is appropriate to their needs</strong>. OCR allows named individuals, groups, or a <em>persona</em> (a realistic made-up profile representing a group of users).</p>
+<h4>Why</h4>
+<p>Stakeholders give you requirements, feedback on your designs and testing at the end. A real, named main stakeholder who is involved throughout is one of the strongest features of a good project.</p>
+<h4>How</h4>
+<ol>
+  <li>Choose one <strong>main stakeholder</strong>, a real person you can interview, show designs to and ask to test the finished system.</li>
+  <li>Identify the other user groups, for example customers. A persona can represent a group.</li>
+  <li>For each stakeholder, write: who they are, their role, their needs, how they will use the system, why the system suits them, and how you collected their views.</li>
+  <li>Ask your main stakeholder for permission to use their name. If they prefer, describe them by role only.</li>
+</ol>
+<div class="example">
+  <p><strong>Worked example (made up)</strong></p>
+  <table>
+    <tr><th>Stakeholder</th><th>Role and needs</th><th>How they will use it</th><th>Why it suits them</th></tr>
+    <tr><td>Shop owner (main stakeholder)</td><td>Runs the shop alone most days; needs to see orders in one place and keep stock accurate</td><td>Logs in to view and update orders, products and stock</td><td>Only basic computer skills, so admin pages must be simple, with one task per page</td></tr>
+    <tr><td>Regular customers (persona: "Mrs K, 68")</td><td>Wants to know an item is in stock before ordering; finds small text hard to read</td><td>Browses, searches and orders on a tablet</td><td>Large text and a simple layout match her needs</td></tr>
+  </table>
+</div>
+<div class="yourturn">
+  <p><strong>Your turn</strong></p>
+  <ul>
+    <li>Who is your main stakeholder? Can they spare time for an interview, a design review and a testing session?</li>
+    <li>Which other groups will use or be affected by the system? Would a persona help describe one of them?</li>
+    <li>For each, complete the four columns above using what <em>you</em> found out.</li>
+  </ul>
+</div>
+
+<!-- B4 -->
+<h3>B4. Fact-finding: interviews, questionnaires and observation</h3>
+<h4>What the examiner looks for</h4>
+<p>Research <strong>in depth</strong>, using more than one method, and an explanation of what each method told you.</p>
+<h4>Why use several methods?</h4>
+<table>
+  <tr><th>Method</th><th>Good for</th><th>Weakness</th></tr>
+  <tr><td>Interview</td><td>Detailed answers and follow-up questions from one key person</td><td>Only one person's view</td></tr>
+  <tr><td>Questionnaire</td><td>Views from many people, easy to count</td><td>Short answers, no follow-up</td></tr>
+  <tr><td>Observation</td><td>Seeing what really happens, which people may not mention</td><td>Takes time; people may act differently when watched</td></tr>
+</table>
+<p>Using them together means each covers the others' weaknesses. Say this in your report: it is part of justifying your approach.</p>
+
+<h4>Planning the interview</h4>
+<ol>
+  <li>Write 20 to 30 open questions (ones that cannot be answered with yes or no), grouped by topic: the current process, problems, what the new system should do, managing it, limits and success.</li>
+  <li>Start with the current process and its problems. Those answers give the strongest evidence for B1.</li>
+  <li>During the interview, ask "why?" and "can you give an example?". Write down exact quotes.</li>
+  <li>End by booking the next two meetings: a design review and a final testing session.</li>
+  <li>Afterwards, write up the interview straight away, while you remember it. Record the date, the person's role, the questions and the answers.</li>
+</ol>
+<p>Some question types that work well, shown for the worked example:</p>
+<div class="example">
+  <ul>
+    <li><em>Process:</em> "Walk me through what happens from the moment a customer asks for something to when they receive it."</li>
+    <li><em>Problem:</em> "Has an order ever gone wrong? What happened?"</li>
+    <li><em>Requirement:</em> "Which areas would you deliver to, and would the fee change?"</li>
+    <li><em>Success:</em> "If this worked well, what would be different in a month?"</li>
+  </ul>
+</div>
+<p>Each answer should lead somewhere in your report. The table below shows where answers usually end up:</p>
+<table>
+  <tr><th>Type of answer</th><th>Goes into</th></tr>
+  <tr><td>How things work now, what goes wrong</td><td>B1 Problem identification</td></tr>
+  <tr><td>What they want the system to do</td><td>B7 Requirements</td></tr>
+  <tr><td>What they do not want, budget, skills, devices</td><td>B7 Requirements and B8 Limitations</td></tr>
+  <tr><td>"How would you know it worked?"</td><td>B9 Success criteria</td></tr>
+</table>
+
+<h4>Designing the questionnaire</h4>
+<ol>
+  <li>Keep it short: 6 to 10 questions, under 3 minutes to complete.</li>
+  <li>Mostly use closed questions (multiple choice), because they can be counted. Add one open question at the end.</li>
+  <li>Every question must have a purpose. Before you include it, write down which decision its answer will help you make.</li>
+  <li>Do not ask for names or personal details you do not need.</li>
+  <li>Use Google Forms or Microsoft Forms. Both can export the answers as a CSV file for <code>04_questionnaire_summary.py</code>.</li>
+</ol>
+<div class="example">
+  <p><strong>Worked example (made up)</strong></p>
+  <table>
+    <tr><th>Question</th><th>Answer options</th><th>Decision it informs</th></tr>
+    <tr><td>Which device would you use to order?</td><td>Phone / Tablet / Computer</td><td>Whether the design must work well on small screens</td></tr>
+    <tr><td>Would you prefer delivery or collection?</td><td>Delivery / Collection</td><td>Whether delivery fees and postcode checks are needed</td></tr>
+  </table>
+  <p>Running the practice script on made-up data gives results such as "8 of 12 people (66.7%) would use a phone". In a real report, a finding like that justifies a requirement such as "every page must be usable on a phone screen".</p>
+</div>
+
+<h4>Observation</h4>
+<p>If possible, spend 30 to 60 minutes watching the current process: note how long tasks take, what goes wrong and what workarounds people use. A single timed measurement, such as "taking one phone order took 4 minutes", is excellent evidence and can become a success criterion later.</p>
+
+<div class="yourturn">
+  <p><strong>Your turn</strong></p>
+  <ul>
+    <li>Write your own interview questions for your main stakeholder. Group them by topic.</li>
+    <li>Write 6 to 10 questionnaire questions. For each one, note the decision it informs.</li>
+    <li>Can you observe the current process? What could you time or count?</li>
+  </ul>
+</div>
+
+<!-- B5 -->
+<h3>B5. Research into existing solutions</h3>
+<h4>What the examiner looks for</h4>
+<p>A study of <strong>similar</strong> systems: their strengths and weaknesses, how they compare, and a clear statement of what you will <strong>adopt, improve or avoid</strong> in your own solution, with reasons.</p>
+<h4>How</h4>
+<ol>
+  <li>Choose 3 existing solutions. Good choices are a large, well-known system, a small business's system, and the current method your stakeholder uses (even if it is paper).</li>
+  <li>Use each one yourself. Take screenshots of the important screens and label them.</li>
+  <li>Compare them in a table using the same features each time.</li>
+  <li>Finish with an "adopt, improve, avoid" list. Every item needs a reason. This is the part that earns the marks.</li>
+</ol>
+<div class="example">
+  <p><strong>Worked example (made up, shortened)</strong></p>
+  <table>
+    <tr><th>Feature</th><th>Large supermarket site</th><th>Small shop's social media page</th><th>Current notebook method</th></tr>
+    <tr><td>Shows stock</td><td>Yes, with substitutes</td><td>No</td><td>No</td></tr>
+    <tr><td>Search</td><td>Yes, very detailed</td><td>No</td><td>Not applicable</td></tr>
+    <tr><td>Ease of use for older customers</td><td>Many menus, small text</td><td>Familiar</td><td>Very easy (phone call)</td></tr>
+  </table>
+  <ul>
+    <li><strong>Adopt:</strong> showing whether each item is in stock, because this was the top request in the questionnaire.</li>
+    <li><strong>Improve:</strong> simpler navigation than the supermarket site, because the main customer group includes older people.</li>
+    <li><strong>Avoid:</strong> substitutes and delivery time slots. They add complexity the shop does not need.</li>
+  </ul>
+</div>
+<div class="yourturn">
+  <p><strong>Your turn:</strong> which 3 solutions are most similar to <em>your</em> use case? Which 5 to 6 features will you compare? What will you adopt, improve and avoid, and why?</p>
+</div>
+
+<!-- B6 -->
+<h3>B6. Computational methods</h3>
+<h4>What the examiner looks for</h4>
+<p>This is OCR specification 3.1.1: <em>describe and justify the features that make the problem solvable by computational methods</em> and <em>explain why the problem is amenable to a computational approach</em>. The centre checklist also asks where algorithms and data processing are needed. Many students write this section weakly, so doing it well stands out.</p>
+<h4>How</h4>
+<p>Go through the computational thinking ideas you learned in the theory course and apply each one to <strong>your</strong> problem with a specific example.</p>
+<table>
+  <tr><th>Method</th><th>Meaning</th><th>Worked example (made up)</th></tr>
+  <tr><td>Abstraction</td><td>Keeping only the details that matter</td><td>A product is stored as name, price, stock and category. Shelf position and supplier are left out because customers do not need them.</td></tr>
+  <tr><td>Decomposition</td><td>Breaking the problem into smaller parts</td><td>Accounts, catalogue, search, basket, checkout, admin. Each can be built and tested separately.</td></tr>
+  <tr><td>Thinking ahead</td><td>Inputs, outputs, preconditions, reusable parts</td><td>Checkout needs a basket, a delivery postcode and a logged-in user. Price formatting will be reused on every page.</td></tr>
+  <tr><td>Thinking procedurally</td><td>Putting steps in order</td><td>Checkout: validate postcode, then check stock, then calculate total, then save order, then reduce stock.</td></tr>
+  <tr><td>Thinking logically</td><td>Decisions and conditions</td><td>If any item's quantity is more than its stock, the order is refused and the customer is told which item.</td></tr>
+  <tr><td>Algorithms</td><td>Precise step-by-step methods</td><td>Searching product names, sorting by price, validating a postcode, calculating totals.</td></tr>
+  <tr><td>Data processing</td><td>Storing and querying data</td><td>Hundreds of products and orders stored in a relational database and queried with SQL.</td></tr>
+</table>
+<p>Then <strong>justify</strong> the computational approach: why is a computer better than the current method here? Typical reasons are that it can store and search large amounts of data quickly, check stock automatically, work at any time of day, and avoid human copying errors. Link each reason to a problem from B1.</p>
+<div class="yourturn">
+  <p><strong>Your turn:</strong> fill in the third column for <em>your</em> project. Every example must be specific to your use case. A generic sentence that would fit any project earns little credit.</p>
+</div>
+
+<!-- B7 -->
+<h3>B7. Essential features and requirements</h3>
+<h4>What the examiner looks for</h4>
+<p>The essential features <strong>with reasons</strong>, and the requirements, including hardware and software, <strong>with justification</strong>.</p>
+<h4>Types of requirement</h4>
+<table>
+  <tr><th>Type</th><th>Meaning</th><th>Worked example (made up)</th></tr>
+  <tr><td>Functional</td><td>What the system must <em>do</em></td><td>Customers can search products by part of the name</td></tr>
+  <tr><td>Non-functional</td><td>How well it must do it (speed, security, usability)</td><td>Passwords must be stored hashed, never as plain text</td></tr>
+  <tr><td>User</td><td>What a particular user needs</td><td>The owner can update stock in no more than 3 clicks</td></tr>
+  <tr><td>Hardware and software</td><td>What is needed to build and run it</td><td>See below</td></tr>
+</table>
+<p>Number every requirement (R1, R2, ...) and give each a <strong>source</strong> (interview, questionnaire, research) and a <strong>reason</strong>. This shows the requirements came from your research and were not invented.</p>
+<div class="example">
+  <table>
+    <tr><th>ID</th><th>Requirement</th><th>Source</th><th>Reason</th></tr>
+    <tr><td>R3</td><td>Each product shows whether it is in stock</td><td>Questionnaire, top requested feature</td><td>Customers were often told items were out of stock after ordering</td></tr>
+  </table>
+</div>
+
+<h4>Hardware and software requirements</h4>
+<p>Give two lists: what is needed to <strong>develop</strong> the system and what users need to <strong>use</strong> it. Justify each item. Run <code>01_check_setup.py</code> and use its output for the exact versions.</p>
+<div class="example">
+  <ul>
+    <li><strong>Python 3.12 with Flask:</strong> Python is on OCR's accepted language list; Flask is a small web framework where each part (routes, templates, sessions) can be understood and explained.</li>
+    <li><strong>SQLite:</strong> a full SQL database stored in one file, so it needs no separate server, which suits a small shop.</li>
+    <li><strong>Users need:</strong> any device with an up-to-date web browser. The questionnaire showed most customers would use a phone, so pages must work on small screens.</li>
+  </ul>
+</div>
+<p>The practice programs <code>02_hello_flask</code> and <code>03_sqlite_basics.py</code> let you try this software before committing to it. Mentioning in your report that you tested your software choice with a small prototype strengthens the justification.</p>
+
+<!-- B8 -->
+<h3>B8. Limitations and constraints</h3>
+<h4>What the examiner looks for</h4>
+<p>Limitations of the proposed solution, each <strong>explained with justification</strong>: why it is a limitation and why you are accepting it.</p>
+<h4>How</h4>
+<p>For each limitation, state it, explain why it exists (time, skills, cost, scope), and explain its effect on users.</p>
+<div class="example">
+  <p><strong>Worked example (made up)</strong></p>
+  <ul>
+    <li><strong>No real online payment.</strong> Taking real card payments needs a payment provider account and strict security standards, which is beyond the time available and the scope of an A Level project. Customers pay on delivery or collection, which the owner said in the interview is acceptable.</li>
+    <li><strong>Runs on a local computer, not the public internet.</strong> Hosting costs money and needs extra security work. The project demonstrates the full system locally.</li>
+  </ul>
+</div>
+<p>Also cover: time constraints (the deadline), your own skills, hardware or software limits, risks and assumptions (for example, "assumes the owner updates stock levels accurately").</p>
+
+<!-- B9 -->
+<h3>B9. Success criteria</h3>
+<h4>What the examiner looks for</h4>
+<p><strong>Measurable</strong> success criteria, each <strong>justified</strong>. These are the most important lines in your Analysis, because the whole Evaluation is marked against them.</p>
+<h4>What "measurable" means</h4>
+<p>A criterion is measurable if someone else could test it and get a clear yes or no.</p>
+<table>
+  <tr><th>Weak (not measurable)</th><th>Strong (measurable)</th></tr>
+  <tr><td>The website is easy to use</td><td>A first-time user can find a named product and add it to the basket within 60 seconds</td></tr>
+  <tr><td>The search is good</td><td>Searching for part of a product name, in any mix of upper and lower case, returns every matching product</td></tr>
+  <tr><td>The system is secure</td><td>Passwords are stored as hashes, and a logged-out user who types an admin page address is sent to the login page</td></tr>
+  <tr><td>Checkout works</td><td>An order is refused if any item's quantity is more than the stock, and a message names the item</td></tr>
+</table>
+<h4>How</h4>
+<ol>
+  <li>Write about 12 to 18 criteria and number them (SC1, SC2, ...).</li>
+  <li>Link each to a requirement and a source, and give a reason.</li>
+  <li>Add a column saying <strong>how it will be tested</strong>. This makes the Design test plan much easier to write.</li>
+  <li>Check each one: could you prove it with a screenshot, a test result or stakeholder feedback?</li>
+</ol>
+<div class="example">
+  <table>
+    <tr><th>ID</th><th>Success criterion</th><th>Justification</th><th>How it will be tested</th></tr>
+    <tr><td>SC4</td><td>Each product page shows "In stock" or "Out of stock", taken from the database</td><td>Top request in the questionnaire; solves the "promised but out of stock" problem</td><td>Set one product's stock to 0 and check both labels appear correctly</td></tr>
+  </table>
+</div>
+<div class="yourturn">
+  <p><strong>Your turn:</strong> for every problem in B1 and every requirement in B7, write at least one measurable success criterion. Then read each one and ask: "How exactly would I prove this?"</p>
+</div>
+
+<!-- ============================================================ -->
+<h2>Part C: Setting up your project</h2>
+
+<h3>C1. Install the tools</h3>
+<table>
+  <tr><th>Tool</th><th>Where to get it</th><th>Used for</th></tr>
+  <tr><td>Python 3.10 or later</td><td>python.org (on Windows, tick "Add Python to PATH")</td><td>The programming language</td></tr>
+  <tr><td>Flask</td><td>In a terminal: <code>pip install flask</code></td><td>Building the website</td></tr>
+  <tr><td>VS Code</td><td>code.visualstudio.com, plus the Python extension</td><td>Writing and debugging code</td></tr>
+  <tr><td>Git</td><td>git-scm.com</td><td>Version control and a dated history</td></tr>
+  <tr><td>DB Browser for SQLite</td><td>sqlitebrowser.org</td><td>Viewing database tables</td></tr>
+</table>
+<p>Then run the check script from the <code>code</code> folder and take a screenshot of the output for your evidence:</p>
+<pre>python3 01_check_setup.py      (Mac)
+python 01_check_setup.py       (Windows)</pre>
+
+<h3>C2. Create your project folder</h3>
+<p>Create a separate folder for <em>your own</em> project. Do not build your project inside this training folder.</p>
+<pre>my-nea-project/
+    app/            your code (empty for now)
+    evidence/       screenshots, in sub-folders named by date
+    research/       interview notes, questionnaire results
+    report/         your write-up
+    devlog.md       your development log</pre>
+
+<h3>C3. Start version control with Git</h3>
+<p>Git records every saved version of your work with a date. This proves your work developed over time, which supports the Development marks.</p>
+<pre>cd my-nea-project
+git init
+git add .
+git commit -m "Set up project folders and development log"</pre>
+<p>Commit at the end of every working session with a message that says what changed. Push to an online repository (for example GitHub, set to private) so you never lose work.</p>
+
+<h3>C4. Start your development log</h3>
+<p>Write a short entry every working day. It takes 5 minutes and is the best evidence you can have later.</p>
+<pre>## [Date]
+Planned:   what I meant to do today
+Done:      what I actually did
+Problems:  what went wrong, and the error message if there was one
+Fixed by:  how I solved it (or "not yet")
+Evidence:  screenshot file names, commit message
+Next:      what I will do next session</pre>
+
+<!-- ============================================================ -->
+<h2>Part D: The practice code</h2>
+<p>Every program begins with a <strong>WHY / WHAT / HOW</strong> block explaining why it exists, what it does and how it works, and comments explain each important line. Read the comments before running each program, then try the "Experiments" to check you understand it.</p>
+
+<h3>D1. <code>01_check_setup.py</code>: checking the tools</h3>
+<p><strong>Teaches:</strong> functions that return two values, a list of functions, exception handling with <code>try/except</code>, and <code>if __name__ == "__main__"</code>.</p>
+<p><strong>Links to Analysis:</strong> evidence for hardware and software requirements (B7).</p>
+<p><strong>Experiments:</strong></p>
+<ul>
+  <li>Change <code>MINIMUM_PYTHON</code> to <code>(3, 99)</code> and run it. What happens and why?</li>
+  <li>Add a fifth check that tests whether the <code>csv</code> module can be imported.</li>
+</ul>
+
+<h3>D2. <code>02_hello_flask/</code>: a first web page</h3>
+<p><strong>Teaches:</strong> routes, templates, passing data from Python to HTML, a Jinja <code>for</code> loop, and why prices are stored in pence.</p>
+<p><strong>Run it:</strong> open a terminal in the <code>02_hello_flask</code> folder, run <code>python3 app.py</code>, then visit <code>http://127.0.0.1:5000</code>. Press Ctrl+C to stop.</p>
+<p><strong>Links to Analysis:</strong> a small prototype that tests the software choice (B7).</p>
+<p><strong>Experiments:</strong></p>
+<ul>
+  <li>Add a fifth product to the list and refresh the page.</li>
+  <li>Add a new route <code>/contact</code> that returns a sentence.</li>
+  <li>What does <code>pence_to_pounds(5)</code> return? Why is <code>:02d</code> needed?</li>
+</ul>
+
+<h3>D3. <code>03_sqlite_basics.py</code>: first steps with SQL</h3>
+<p><strong>Teaches:</strong> CREATE TABLE with constraints, INSERT, SELECT with ORDER BY, LIKE searches, UPDATE, and why parameterised queries prevent SQL injection.</p>
+<p><strong>After running it:</strong> open <code>practice.db</code> in DB Browser for SQLite and look at the Product table.</p>
+<p><strong>Links to Analysis:</strong> shows that SQLite suits the data-processing needs described in B6 and B7.</p>
+<p><strong>Experiments:</strong></p>
+<ul>
+  <li>Try inserting a product with a price of 0. Which constraint stops it, and what error appears?</li>
+  <li>Change the ORDER BY so the most expensive product comes first.</li>
+  <li>Explain in your own words why the "unsafe" query fails on <code>Nature's</code>.</li>
+</ul>
+
+<h3>D4. <code>04_questionnaire_summary.py</code>: summarising research</h3>
+<p><strong>Teaches:</strong> reading CSV files, dictionaries as tally charts, sorting with a key, and percentages.</p>
+<p><strong>Links to Analysis:</strong> turns your real questionnaire answers into figures you can quote in B4 and use to justify requirements in B7.</p>
+<p><strong>Use it on your own data:</strong> export your questionnaire as CSV and run <code>python3 04_questionnaire_summary.py my_answers.csv</code>.</p>
+<p><strong>Experiments:</strong></p>
+<ul>
+  <li>Add two made-up rows to the sample CSV and check the counts change correctly.</li>
+  <li>Leave one answer blank. How does the program show it, and why is that better than ignoring it?</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2>Part E: End-of-phase checklist</h2>
+<p>Tick each item only when it is true for <em>your</em> project. Anything unticked is where marks are being lost.</p>
+
+<h4>Setup and evidence</h4>
+<ul class="tick">
+  <li><label><input type="checkbox"> All tools installed; setup check screenshot saved</label></li>
+  <li><label><input type="checkbox"> Project folder under Git, with at least one commit per working day</label></li>
+  <li><label><input type="checkbox"> Development log has an entry for each working day</label></li>
+  <li><label><input type="checkbox"> Interview notes, questionnaire results and research screenshots saved in <code>research/</code></label></li>
+</ul>
+
+<h4>Analysis content</h4>
+<ul class="tick">
+  <li><label><input type="checkbox"> The problem is specific, and each part is backed by evidence</label></li>
+  <li><label><input type="checkbox"> Each problem is linked to how the solution addresses it</label></li>
+  <li><label><input type="checkbox"> Main stakeholder is real and involved; each stakeholder's needs and use of the system are explained, with reasons it suits them</label></li>
+  <li><label><input type="checkbox"> At least two fact-finding methods used, with what each one revealed</label></li>
+  <li><label><input type="checkbox"> Three existing solutions compared, with adopt / improve / avoid and reasons</label></li>
+  <li><label><input type="checkbox"> Computational methods applied specifically to this problem, and the computational approach justified</label></li>
+  <li><label><input type="checkbox"> Requirements numbered, each with a source and a reason; hardware and software justified</label></li>
+  <li><label><input type="checkbox"> Limitations explained with reasons and effects</label></li>
+  <li><label><input type="checkbox"> 12 to 18 measurable, justified success criteria, each with how it will be tested</label></li>
+</ul>
+
+<h4>Quality check</h4>
+<ul class="tick">
+  <li><label><input type="checkbox"> Every section says <em>why</em>, not just <em>what</em></label></li>
+  <li><label><input type="checkbox"> No text copied from this guide or anywhere else; any sources referenced</label></li>
+  <li><label><input type="checkbox"> Stakeholder has seen the requirements and success criteria and agreed them (record the date)</label></li>
+</ul>
+
+<p class="small">Next: Phase 2, Design, which turns these requirements and success criteria into a system structure, database design, algorithms, screen designs and a test plan.</p>
+
+</body>
+</html>

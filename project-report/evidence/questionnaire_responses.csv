@@ -1,0 +1,25 @@
+ResponseID,AgeGroup,HowOftenVisitShop,OrderRemotelyNow,WouldOrderOnline,PreferredDevice,DeliveryOrCollection,MostWantedFeature,ProblemExperienced
+1,18-30,Weekly,No,Yes,Phone,Collection,Search for products,None
+2,31-50,Daily,Yes,Yes,Phone,Delivery,See what is in stock,Out of stock after ordering
+3,31-50,Weekly,Yes,Yes,Phone,Delivery,See what is in stock,Order forgotten
+4,51-65,Weekly,Yes,Maybe,Computer,Delivery,See what is in stock,Out of stock after ordering
+5,65+,Weekly,Yes,Yes,Tablet,Delivery,Large clear text,Out of stock after ordering
+6,65+,Daily,Yes,Maybe,Tablet,Delivery,Large clear text,Wrong item
+7,18-30,Monthly,No,No,Phone,Collection,Search for products,None
+8,31-50,Weekly,No,Yes,Phone,Collection,Order history,None
+9,31-50,Daily,Yes,Yes,Phone,Delivery,See what is in stock,Out of stock after ordering
+10,51-65,Weekly,Yes,Yes,Phone,Delivery,Order history,Order forgotten
+11,18-30,Weekly,No,Yes,Phone,Collection,Search for products,None
+12,65+,Weekly,Yes,Yes,Tablet,Delivery,See what is in stock,Out of stock after ordering
+13,31-50,Weekly,Yes,Yes,Computer,Delivery,See what is in stock,Wrong item
+14,51-65,Daily,Yes,Yes,Phone,Delivery,See what is in stock,Out of stock after ordering
+15,18-30,Weekly,No,Maybe,Phone,Collection,Search for products,None
+16,31-50,Monthly,No,Yes,Phone,Delivery,Order history,None
+17,65+,Weekly,Yes,No,Phone,Delivery,Large clear text,Order forgotten
+18,51-65,Weekly,Yes,Yes,Computer,Delivery,See what is in stock,Out of stock after ordering
+19,31-50,Daily,Yes,Yes,Phone,Collection,Search for products,Wrong item
+20,18-30,Weekly,No,Yes,Phone,Delivery,Search for products,None
+21,51-65,Weekly,Yes,Maybe,Tablet,Delivery,Large clear text,Out of stock after ordering
+22,31-50,Weekly,Yes,Yes,Phone,Delivery,See what is in stock,Order forgotten
+23,65+,Daily,Yes,Yes,Phone,Delivery,See what is in stock,Out of stock after ordering
+24,31-50,Weekly,No,Yes,Phone,Collection,Order history,None

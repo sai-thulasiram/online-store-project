@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greenway Corner Shop Online Store - Project Report</title>
+<style>
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #222;
+    max-width: 860px;
+    margin: 30px auto;
+    padding: 0 20px;
+  }
+  h1 { font-size: 26px; margin-bottom: 4px; }
+  h2 { font-size: 22px; margin-top: 48px; border-bottom: 2px solid #333; padding-bottom: 4px; }
+  h3 { font-size: 18px; margin-top: 30px; border-bottom: 1px solid #ccc; padding-bottom: 2px; }
+  h4 { font-size: 15px; margin: 18px 0 4px; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+  th, td { border: 1px solid #999; padding: 5px 8px; text-align: left; vertical-align: top; }
+  th { background: #eee; }
+  pre { font-family: Consolas, Menlo, monospace; font-size: 13px; background: #f4f4f4; border: 1px solid #ddd; padding: 8px 10px; overflow-x: auto; }
+  blockquote { margin: 8px 0 8px 20px; padding-left: 10px; border-left: 3px solid #999; font-style: italic; }
+  .note { border: 2px solid #444; padding: 8px 14px; margin: 14px 0; }
+  .titlepage { text-align: center; margin: 40px 0 50px; }
+  .titlepage p { margin: 6px 0; }
+  .contents ol { margin-top: 4px; }
+  .small { color: #555; font-size: 14px; }
+  @media print {
+    body { margin: 0; max-width: none; }
+    h2 { page-break-before: always; }
+    h3, h4 { page-break-after: avoid; }
+    table, pre, blockquote { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="titlepage">
+  <h1>Greenway Corner Shop Online Store</h1>
+  <p>OCR A Level Computer Science (H446) - Programming Project (Component 03/04)</p>
+  <p class="small">Project report</p>
+</div>
+
+<div class="note">
+  <p><strong>About this report.</strong> This is an example project report. Greenway Corner Shop, its owner, its customers and all research data are fictional. It shows the structure, depth and evidence expected in each section of the NEA. It is written in the first person, as a student's report would be. It must not be submitted, copied or adapted as anyone's own work.</p>
+</div>
+
+<div class="contents">
+  <h3>Contents</h3>
+  <ol>
+    <li>Analysis
+      <ol>
+        <li>Problem identification</li>
+        <li>Purpose of the proposed solution</li>
+        <li>Stakeholders</li>
+        <li>Fact-finding</li>
+        <li>Research into existing solutions</li>
+        <li>Computational methods</li>
+        <li>Requirements</li>
+        <li>Limitations and constraints</li>
+        <li>Success criteria</li>
+      </ol>
+    </li>
+    <li>Design <span class="small">(added in Phase 2)</span></li>
+    <li>Development <span class="small">(added in Phase 3)</span></li>
+    <li>Testing and Evaluation <span class="small">(added in Phase 4)</span></li>
+    <li>Appendices: A Interview record, B Questionnaire, C Observation log</li>
+  </ol>
+</div>
+
+<!-- =============================================================== -->
+<h2>1. Analysis</h2>
+
+<!-- 1.1 -->
+<h3>1.1 Problem identification</h3>
+
+<h4>1.1.1 Background</h4>
+<p>Greenway Corner Shop is a family-run convenience shop in the village of Ashby Green. It is owned and run by Mr R. Mehta, who works there most days with one part-time assistant. The shop sells about 450 different products: fresh food such as bread, milk and fruit, tins and packets, drinks, household items and toiletries. It is open from 7am to 9pm every day.</p>
+<p>Most customers live within walking distance. Many are older people, and many are parents who visit on the way to or from work or school.</p>
+
+<h4>1.1.2 The current situation</h4>
+<p>Customers can already order without coming into the shop. They phone the shop or send a WhatsApp message to Mr Mehta's mobile, listing what they want. In the interview (Appendix A), Mr Mehta said he receives between 15 and 20 of these orders a week. The process is:</p>
+<ol>
+  <li>A customer phones or messages with a list of items.</li>
+  <li>Mr Mehta writes the order in a paper notebook, usually while also serving at the till.</li>
+  <li>If he is not sure an item is in stock, he has to leave the till to check the shelves or the storeroom, or reply later.</li>
+  <li>In the evening, after closing, he packs the orders and delivers them himself, or the customer collects the next day.</li>
+  <li>The customer pays in cash or by card on delivery or collection. Mr Mehta works out the total by hand.</li>
+</ol>
+
+<h4>1.1.3 Why the current approach is inadequate</h4>
+<p>My research (interview, questionnaire and observation, section 1.4) found four specific problems.</p>
+<table>
+  <tr><th>ID</th><th>Problem</th><th>Evidence</th><th>Effect</th></tr>
+  <tr><td>P1</td><td>Items are promised and then found to be out of stock. Stock is only known by looking at the shelves.</td><td>9 of the 16 customers (56%) who already order remotely said this had happened to them (Appendix B). Mr Mehta: <em>"Two or three times a week I have to ring someone back and say sorry, we haven't got it."</em></td><td>Customers are disappointed and some go to the supermarket instead. Mr Mehta spends time making phone calls.</td></tr>
+  <tr><td>P2</td><td>Orders are sometimes forgotten or lost, especially when messages arrive while the shop is busy.</td><td>4 of the 16 remote customers had an order forgotten. Mr Mehta said a WhatsApp message <em>"gets pushed down the chat and I don't see it until the next day."</em></td><td>Lost sales and lost customer trust.</td></tr>
+  <tr><td>P3</td><td>Taking an order by phone is slow and interrupts serving customers in the shop.</td><td>In my observation (Appendix C), taking one phone order took 4 minutes 10 seconds on average. In 2 of the 6 orders observed, Mr Mehta left the till to check stock.</td><td>Queues at the till. Roughly 1 to 1.5 hours a week is spent just taking orders.</td></tr>
+  <tr><td>P4</td><td>Wrong items are sometimes delivered because orders are written quickly and unclearly.</td><td>3 of the 16 remote customers had received a wrong item.</td><td>Return trips and replacement costs.</td></tr>
+</table>
+<p>In addition, Mr Mehta has no record of past orders, so he cannot easily see which products sell best or which customers order regularly.</p>
+
+<h4>1.1.4 The need for a computerised solution</h4>
+<p>All four problems are caused by information being held in people's heads, on shelves or in a notebook, rather than in one place that is always up to date. A computer system can store every product with its current stock level, record every order permanently, check stock automatically before an order is accepted, and calculate totals exactly. Customers could also order at any time without interrupting the shop. Section 1.6 explains in detail why the problem suits a computational approach.</p>
+
+<!-- 1.2 -->
+<h3>1.2 Purpose of the proposed solution</h3>
+<p>I will build a web-based online store for Greenway Corner Shop. Customers will be able to register, browse products by category, search, see whether each item is in stock, add items to a basket and place an order for delivery or collection. Mr Mehta will be able to log in to a separate admin area to see all orders in one list, change their status (for example from "received" to "out for delivery") and manage products, prices and stock.</p>
+<p>The intended users are the shop's customers and Mr Mehta (and his assistant). Real online payment is not included; customers will still pay on delivery or collection (see limitations, section 1.8).</p>
+
+<h4>How the solution addresses each problem</h4>
+<table>
+  <tr><th>Problem</th><th>How the solution addresses it</th></tr>
+  <tr><td>P1 Out of stock after ordering</td><td>Every product has a stock level in a database. Customers see "In stock" or "Out of stock" before ordering, and checkout refuses any quantity greater than the stock. Stock is reduced automatically when an order is placed.</td></tr>
+  <tr><td>P2 Orders forgotten</td><td>Every order is saved in the database and appears on the admin orders page until it is marked as completed. Nothing depends on a message being noticed.</td></tr>
+  <tr><td>P3 Taking orders is slow</td><td>Customers enter their own orders. Mr Mehta only needs to read the order list, so he is not interrupted while serving.</td></tr>
+  <tr><td>P4 Wrong items</td><td>Customers choose exact products from the catalogue, so each order line refers to one specific product, with no handwriting to misread.</td></tr>
+  <tr><td>No record of past orders</td><td>All orders are stored, so customers can see their order history and Mr Mehta can view a sales summary.</td></tr>
+</table>
+
+<!-- 1.3 -->
+<h3>1.3 Stakeholders</h3>
+
+<h4>1.3.1 Mr R. Mehta, shop owner (main stakeholder)</h4>
+<p><strong>Who he is:</strong> Mr Mehta has owned the shop for 11 years. He uses a smartphone every day for WhatsApp and banking, but rarely uses a computer. He has a laptop at home.</p>
+<p><strong>His needs:</strong> to see every order in one place; to know stock levels without checking the shelves; to update prices and stock himself without technical help; and to spend less time on the phone.</p>
+<p><strong>How he will use the solution:</strong> he will log in to the admin area on the shop's laptop or his phone. Each evening he will view new orders, pack them and update their status. He will update stock when deliveries arrive and add new products when needed.</p>
+<p><strong>Why the solution is appropriate to his needs:</strong> it removes the notebook and the stock checking, the two tasks he said take most time (Appendix A, Q9). Because he is not confident with computers, the admin pages will each do one task, with clear buttons and confirmation messages. He agreed to review my screen designs and test the finished system.</p>
+<p><strong>How I gathered his requirements:</strong> a 40-minute interview on 15 December 2026 (Appendix A), an observation of the current process on 16 December (Appendix C), and his review of my requirements and success criteria on 17 December.</p>
+
+<h4>1.3.2 Regular customers</h4>
+<p><strong>Who they are:</strong> local residents of all ages. In my questionnaire, 22 of 24 respondents (92%) visit weekly or daily, and 16 (67%) already order by phone or WhatsApp.</p>
+<p><strong>Their needs:</strong> to know an item is available before ordering (the most wanted feature, chosen by 42%); to find items quickly (search, 25%); and to order from a phone, which 71% said they would use.</p>
+<p><strong>How they will use the solution:</strong> register once, then browse or search, add items to a basket, choose delivery or collection, and check out. They can see their past orders and the status of their current order.</p>
+<p><strong>Why it is appropriate:</strong> it directly fixes the problems they reported (P1, P2 and P4) and works on the phones most of them already use.</p>
+<p><strong>How I gathered their requirements:</strong> an online questionnaire with 24 responses (Appendix B).</p>
+
+<h4>1.3.3 Older customers (persona)</h4>
+<p>Five respondents were 65 or over, and four of all respondents asked for large, clear text. To keep their needs in mind during design I created a persona based on their answers and on what Mr Mehta told me about his older customers:</p>
+<blockquote>Mrs Joan K, 71, lives alone three streets from the shop. She has a tablet that her grandson set up and uses it for video calls and the news. She orders milk, bread and a few groceries twice a week by phone. She finds small text and crowded pages hard to use and worries about pressing the wrong button.</blockquote>
+<p><strong>Why the solution is appropriate:</strong> a simple layout with large text, a clear basket and a confirmation page before the order is placed lets Mrs K order without help. If she cannot use the website, the phone option still exists, so she is not excluded (see limitations).</p>
+
+<h4>1.3.4 Part-time assistant</h4>
+<p>The assistant works three afternoons a week. She will use the same admin login to view and pack orders when Mr Mehta is busy. Her needs are the same as his but limited to viewing and updating orders.</p>
+
+<!-- 1.4 -->
+<h3>1.4 Fact-finding</h3>
+<p>I used three fact-finding methods. Each one covers a weakness of the others: the interview gave detail from the most important stakeholder but only one point of view; the questionnaire gave the views of many customers but no detail; and the observation showed what actually happens, which people do not always notice or mention.</p>
+
+<h4>1.4.1 Interview with the shop owner</h4>
+<p><strong>Method:</strong> a face-to-face interview in the shop on 15 December 2026, lasting about 40 minutes. I prepared 26 open questions grouped into five topics: the shop, the current process, problems, what the new system should do, and limits and success. I took notes and wrote them up the same evening. The full record is in Appendix A.</p>
+<p><strong>What it told me:</strong></p>
+<ul>
+  <li>How the current process works step by step (section 1.1.2).</li>
+  <li>The two biggest problems from his point of view: stock not being known (P1) and missed messages (P2).</li>
+  <li>Business rules I would not otherwise know: he delivers only within Ashby Green (postcode districts AG1, AG2 and AG3); delivery costs £2.50, free for orders of £20 or more; the minimum order for delivery is £5.</li>
+  <li>That he does <em>not</em> want online payment yet because he does not want to pay card processing fees on small orders.</li>
+  <li>That he would mainly use a phone or the laptop, and is not confident with computers.</li>
+  <li>How he would judge success: <em>"If I'm not ringing people back to say we're out of something, and I'm not scrolling WhatsApp at night looking for orders."</em></li>
+</ul>
+
+<h4>1.4.2 Customer questionnaire</h4>
+<p><strong>Method:</strong> an online form with 8 multiple-choice questions, shared through a QR code on the shop counter and Mr Mehta's WhatsApp contacts between 15 and 17 December. I received 24 responses. I chose closed questions so the answers could be counted. Each question was chosen to inform a specific design decision (Appendix B lists the questions and the decision each one informs). I summarised the results with a short Python program that reads the exported CSV file and counts the answers to each question.</p>
+<p><strong>Key results</strong> (full results in Appendix B):</p>
+<table>
+  <tr><th>Finding</th><th>Result</th><th>What it means for the solution</th></tr>
+  <tr><td>Would order online</td><td>18 Yes (75%), 4 Maybe (17%), 2 No (8%)</td><td>There is real demand for the system.</td></tr>
+  <tr><td>Device they would use</td><td>Phone 17 (71%), Tablet 4 (17%), Computer 3 (13%)</td><td>Every page must work well on a small screen.</td></tr>
+  <tr><td>Delivery or collection</td><td>Delivery 17 (71%), Collection 7 (29%)</td><td>Both are needed; delivery needs postcode checking and a fee.</td></tr>
+  <tr><td>Most wanted feature</td><td>See stock 10 (42%), Search 6 (25%), Large text 4 (17%), Order history 4 (17%)</td><td>Stock display and search are the top priorities.</td></tr>
+  <tr><td>Problems experienced (all 24)</td><td>Out of stock after ordering 9, Order forgotten 4, Wrong item 3, None 8</td><td>Every one of the 16 customers who order remotely had experienced at least one problem.</td></tr>
+</table>
+<p><strong>Limitation of this method:</strong> 24 responses is a small sample, and people who use WhatsApp were more likely to see the form. However, the results agree with what Mr Mehta said in the interview, which makes me more confident in them.</p>
+
+<h4>1.4.3 Observation</h4>
+<p><strong>Method:</strong> on Saturday 16 December, from 10am to 1pm, I watched Mr Mehta take remote orders and timed each one from answering to finishing writing it down. The log is in Appendix C.</p>
+<p><strong>What it told me:</strong></p>
+<ul>
+  <li>Six orders were taken. The average time per order was 4 minutes 10 seconds.</li>
+  <li>In 2 of the 6 orders he left the till to check whether an item was in stock. One of these items was not in stock.</li>
+  <li>While he was on the phone, a queue of up to 3 people formed at the till twice.</li>
+  <li>He wrote prices from memory and added up one order wrongly by 50p, which he noticed later.</li>
+</ul>
+<p>The last point was not mentioned in the interview. It shows that calculating totals by hand is another source of errors, so I added automatic total calculation as a requirement.</p>
+
+<!-- 1.5 -->
+<h3>1.5 Research into existing solutions</h3>
+<p>I looked at three existing ways of ordering groceries remotely: a large supermarket's website, a food delivery app that lists local shops, and the shop's own current WhatsApp method. I used each one myself (I placed an order with the delivery app and went through the supermarket checkout without paying).</p>
+
+<h4>1.5.1 Large supermarket website (Tesco Groceries)</h4>
+<p><strong>Strengths:</strong> a very good search that finds products from part of a word; products are organised into clear categories (aisles); unavailable items are marked before you order; it remembers previous orders so you can reorder quickly; every price and the basket total are always visible.</p>
+<p><strong>Weaknesses:</strong> the pages are crowded with offers, banners and menus, which would be hard for an older customer such as Mrs K; you must book a delivery slot and the minimum order is high; it is not designed for a small shop with a few hundred products.</p>
+
+<h4>1.5.2 Food delivery app listing local shops (e.g. Deliveroo)</h4>
+<p><strong>Strengths:</strong> very quick to order from a phone; clear order status updates ("being prepared", "on its way"); simple basket.</p>
+<p><strong>Weaknesses:</strong> Mr Mehta said he was quoted a commission of around 30% on each order, which is more than his profit on most items; prices are often higher than in the shop; the shop's stock is not linked to the app, so the out-of-stock problem remains; deliveries are done by couriers, not by Mr Mehta, so he loses contact with his regular customers.</p>
+
+<h4>1.5.3 Current method: phone and WhatsApp</h4>
+<p><strong>Strengths:</strong> free; familiar to everyone; very easy for older customers; personal.</p>
+<p><strong>Weaknesses:</strong> all of the problems P1 to P4; no record of orders; no way to see stock.</p>
+
+<h4>1.5.4 Comparison</h4>
+<table>
+  <tr><th>Feature</th><th>Supermarket website</th><th>Delivery app</th><th>Phone / WhatsApp</th></tr>
+  <tr><td>Shows stock before ordering</td><td>Yes</td><td>Partly (not linked to real stock)</td><td>No</td></tr>
+  <tr><td>Search</td><td>Yes, partial words</td><td>Basic</td><td>No</td></tr>
+  <tr><td>Categories</td><td>Yes, many levels</td><td>Yes</td><td>No</td></tr>
+  <tr><td>Order history / reorder</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+  <tr><td>Order status</td><td>Yes</td><td>Yes, live</td><td>No</td></tr>
+  <tr><td>Easy for older users</td><td>No, crowded</td><td>Fairly</td><td>Yes</td></tr>
+  <tr><td>Cost to the shop</td><td>Not applicable</td><td>About 30% commission</td><td>Free</td></tr>
+  <tr><td>Owner manages stock and prices</td><td>Not applicable</td><td>Separately from real stock</td><td>No</td></tr>
+</table>
+
+<h4>1.5.5 What I will adopt, improve and avoid</h4>
+<table>
+  <tr><th></th><th>Feature</th><th>Reason</th></tr>
+  <tr><td><strong>Adopt</strong></td><td>"In stock" / "Out of stock" shown on every product</td><td>The top request from customers (42%) and the cause of problem P1.</td></tr>
+  <tr><td><strong>Adopt</strong></td><td>Search that matches part of a product name in any case</td><td>Works well on the supermarket site; second most wanted feature (25%).</td></tr>
+  <tr><td><strong>Adopt</strong></td><td>Products grouped into categories</td><td>Makes 450 products manageable to browse, like aisles in the shop.</td></tr>
+  <tr><td><strong>Adopt</strong></td><td>Order status (received, packed, out for delivery, completed)</td><td>Used well by the delivery app; lets customers know their order has not been forgotten (P2).</td></tr>
+  <tr><td><strong>Adopt</strong></td><td>Order history for customers</td><td>Requested by 17% of customers; regular customers often order the same items.</td></tr>
+  <tr><td><strong>Improve</strong></td><td>A much simpler layout with larger text than the supermarket site</td><td>A fifth of respondents are 65+, and 17% asked for large clear text.</td></tr>
+  <tr><td><strong>Improve</strong></td><td>Stock linked directly to the owner's own records</td><td>The delivery app does not do this, which is why the out-of-stock problem remains there.</td></tr>
+  <tr><td><strong>Avoid</strong></td><td>Commission or third-party fees</td><td>The 30% commission is the main reason Mr Mehta rejected the delivery app.</td></tr>
+  <tr><td><strong>Avoid</strong></td><td>Delivery time slots and substitutions</td><td>Mr Mehta delivers every evening, so slots add complexity without benefit.</td></tr>
+  <tr><td><strong>Avoid</strong></td><td>Online payment (for now)</td><td>Mr Mehta does not want card fees; it also needs a payment provider and strict security (section 1.8).</td></tr>
+</table>
+
+<!-- 1.6 -->
+<h3>1.6 Computational methods</h3>
+<p>This section explains the features of the problem that make it solvable by computational methods, and why a computational approach is suitable.</p>
+
+<h4>1.6.1 Features that make the problem solvable by computational methods</h4>
+<table>
+  <tr><th>Method</th><th>How it applies to this problem</th></tr>
+  <tr><td><strong>Abstraction</strong></td><td>A real product has many details (supplier, shelf position, barcode, sell-by date). For ordering, only the name, description, category, price, pack size and stock level matter, so only these will be stored. A customer is represented only by name, email, password and address details needed for delivery. Removing unnecessary detail keeps the database and the screens simple.</td></tr>
+  <tr><td><strong>Decomposition</strong></td><td>The system breaks into separate parts that can be designed, built and tested one at a time: user accounts (register, log in, log out); catalogue (categories, product list); search and sort; basket; checkout (postcode check, delivery fee, stock check, saving the order); order history; and admin (products, stock, orders). Each part becomes a development iteration in section 3.</td></tr>
+  <tr><td><strong>Thinking ahead</strong></td><td>Checkout needs certain inputs before it can run: a logged-in customer, a non-empty basket and, for delivery, a valid postcode. The function that formats prices in pounds will be needed on almost every page, so it should be written once and reused. Prices will be stored as whole numbers of pence to avoid rounding errors.</td></tr>
+  <tr><td><strong>Thinking procedurally</strong></td><td>Placing an order follows fixed steps in a fixed order: validate the postcode, check every item is in stock, calculate the subtotal and delivery fee, save the order and its items, then reduce the stock. If the steps were in a different order, for example reducing stock before checking it, the data could become wrong.</td></tr>
+  <tr><td><strong>Thinking logically</strong></td><td>The system makes many decisions: whether a quantity is more than the stock; whether a postcode is in the delivery area; whether the order total reaches £20 for free delivery or £5 for the minimum order; whether the person viewing an admin page is logged in as the owner.</td></tr>
+  <tr><td><strong>Algorithms</strong></td><td>Several processes need precise algorithms: searching product names for partial matches; sorting products by price or name (I will write my own merge sort rather than only using a built-in sort); validating the format of a UK postcode; calculating totals and delivery fees; and hashing passwords so they are never stored as plain text.</td></tr>
+  <tr><td><strong>Data processing</strong></td><td>The shop has about 450 products and will build up hundreds of orders. This data has relationships (a customer has many orders, an order has many products), so it suits a relational database queried with SQL. For example, a sales summary can be produced with one SQL query using GROUP BY.</td></tr>
+</table>
+
+<h4>1.6.2 Why the problem is amenable to a computational approach</h4>
+<ul>
+  <li><strong>The data is structured and repetitive.</strong> Every product and every order has the same fields, which is exactly what databases are designed to store. A notebook cannot be searched or totalled automatically.</li>
+  <li><strong>The rules are precise.</strong> Delivery area, delivery fee, minimum order and stock limits are all exact rules that can be written as conditions. A computer applies them the same way every time, unlike a busy person (problems P1 and P4, and the 50p error in the observation).</li>
+  <li><strong>Speed and availability.</strong> Checking stock for every item in an order takes a computer milliseconds, compared with Mr Mehta walking to the shelves. The website is available 24 hours a day, so customers do not have to call during opening hours (P3).</li>
+  <li><strong>Permanent records.</strong> Orders saved in a database cannot be "pushed down the chat" (P2) and can be analysed later.</li>
+</ul>
+<p>Some parts of the problem are <em>not</em> computational and stay with people: packing orders, delivering them and taking payment on delivery. The system supports these tasks with clear order lists but does not replace them.</p>
+
+<!-- 1.7 -->
+<h3>1.7 Requirements</h3>
+<p>Each requirement has an ID, a source showing where it came from, and a reason. Mr Mehta reviewed and agreed this list on 17 December 2026.</p>
+
+<h4>1.7.1 Functional requirements</h4>
+<table>
+  <tr><th>ID</th><th>Requirement</th><th>Source</th><th>Reason</th></tr>
+  <tr><td>R1</td><td>Customers can register with name, email and password, then log in and log out</td><td>Interview Q14</td><td>Orders must be linked to a customer for delivery and history.</td></tr>
+  <tr><td>R2</td><td>Products are shown in categories, with name, price, pack size and stock status</td><td>Research 1.5</td><td>Makes 450 products easy to browse.</td></tr>
+  <tr><td>R3</td><td>Each product shows "In stock" or "Out of stock" from the database</td><td>Questionnaire (42%), P1</td><td>The most wanted feature and the biggest problem.</td></tr>
+  <tr><td>R4</td><td>Customers can search for products by part of the name, in any case</td><td>Questionnaire (25%), research</td><td>Faster than browsing for a known item.</td></tr>
+  <tr><td>R5</td><td>Customers can sort products by price or by name</td><td>Research 1.5</td><td>Helps customers find the cheapest option.</td></tr>
+  <tr><td>R6</td><td>Customers can add items to a basket, change quantities and remove items, with the total updated</td><td>Research 1.5</td><td>Standard way to build an order.</td></tr>
+  <tr><td>R7</td><td>Checkout lets the customer choose delivery or collection</td><td>Questionnaire (71% / 29%)</td><td>Both are wanted.</td></tr>
+  <tr><td>R8</td><td>For delivery, the postcode is checked for a valid UK format and for being in AG1, AG2 or AG3</td><td>Interview Q16</td><td>Mr Mehta only delivers in Ashby Green.</td></tr>
+  <tr><td>R9</td><td>Delivery costs £2.50, free when the basket is £20 or more; the minimum delivery order is £5</td><td>Interview Q17</td><td>The shop's existing delivery rules.</td></tr>
+  <tr><td>R10</td><td>An order is refused if any quantity is more than the stock, with a message naming the item</td><td>P1, interview</td><td>Prevents promising items that are not there.</td></tr>
+  <tr><td>R11</td><td>A placed order is saved and stock is reduced automatically</td><td>P1, P2</td><td>Keeps stock accurate and orders permanent.</td></tr>
+  <tr><td>R12</td><td>Customers can view their past orders and each order's status</td><td>Questionnaire (17%), research</td><td>Reassures customers and helps reordering.</td></tr>
+  <tr><td>R13</td><td>The owner has a separate login; admin pages cannot be opened by customers or logged-out users</td><td>Interview Q21</td><td>Only staff should change products or orders.</td></tr>
+  <tr><td>R14</td><td>The owner can add, edit and remove products and update stock</td><td>Interview Q21</td><td>He must manage the catalogue himself.</td></tr>
+  <tr><td>R15</td><td>The owner can see all orders, newest first, and change their status</td><td>P2, interview Q19</td><td>One place for all orders.</td></tr>
+  <tr><td>R16</td><td>The owner can see a simple sales summary (best-selling products)</td><td>Interview Q24</td><td>He has no record of what sells. Desirable, not essential.</td></tr>
+</table>
+
+<h4>1.7.2 Non-functional requirements</h4>
+<table>
+  <tr><th>ID</th><th>Requirement</th><th>Source</th><th>Reason</th></tr>
+  <tr><td>N1</td><td>Passwords are stored as salted hashes, never as plain text</td><td>Good practice</td><td>If the database were stolen, passwords would not be revealed.</td></tr>
+  <tr><td>N2</td><td>All database queries use parameters, not text joined together</td><td>Good practice</td><td>Prevents SQL injection attacks.</td></tr>
+  <tr><td>N3</td><td>All inputs are validated with clear error messages</td><td>Observation, persona</td><td>Prevents bad data and helps less confident users.</td></tr>
+  <tr><td>N4</td><td>Pages load within 2 seconds on the shop's laptop</td><td>Interview</td><td>Slow pages would put customers off.</td></tr>
+  <tr><td>N5</td><td>Money is stored as whole pence and totals are always exact</td><td>Observation (50p error)</td><td>Avoids rounding and adding-up mistakes.</td></tr>
+</table>
+
+<h4>1.7.3 User requirements (usability)</h4>
+<table>
+  <tr><th>ID</th><th>Requirement</th><th>Source</th><th>Reason</th></tr>
+  <tr><td>U1</td><td>Every page is usable on a phone screen without zooming</td><td>Questionnaire (71% phone)</td><td>Most customers will use a phone.</td></tr>
+  <tr><td>U2</td><td>Body text at least 16px, with high contrast</td><td>Questionnaire, persona</td><td>Older customers asked for large clear text.</td></tr>
+  <tr><td>U3</td><td>The basket item count is visible on every page</td><td>Research 1.5</td><td>Customers always know what they have added.</td></tr>
+  <tr><td>U4</td><td>A confirmation page is shown before an order is placed</td><td>Persona</td><td>Reduces mistakes and worry.</td></tr>
+  <tr><td>U5</td><td>Each admin task is on its own simple page, with a success message after saving</td><td>Interview Q22</td><td>Mr Mehta is not confident with computers.</td></tr>
+</table>
+
+<h4>1.7.4 Hardware and software requirements</h4>
+<p><strong>For development:</strong></p>
+<table>
+  <tr><th>Item</th><th>Choice</th><th>Justification</th></tr>
+  <tr><td>Language</td><td>Python 3.12</td><td>On OCR's list of accepted languages; the language I know best; has built-in support for SQLite and CSV files.</td></tr>
+  <tr><td>Web framework</td><td>Flask 3.1</td><td>Small and simple: each part (routes, templates, sessions) can be understood and explained. Before choosing it I built a small prototype page showing a product list, which worked first time and confirmed it was suitable.</td></tr>
+  <tr><td>Database</td><td>SQLite 3.45</td><td>A full relational database with SQL, foreign keys and constraints, stored in a single file with no separate server. Suitable for one small shop.</td></tr>
+  <tr><td>Front end</td><td>HTML, CSS, Jinja templates</td><td>Gives the graphical interface; Jinja is built into Flask.</td></tr>
+  <tr><td>Editor</td><td>VS Code with the Python extension</td><td>Free, with a debugger (breakpoints, watching variables) that I will use as development evidence.</td></tr>
+  <tr><td>Database viewer</td><td>DB Browser for SQLite</td><td>Lets me check table contents before and after operations during testing.</td></tr>
+  <tr><td>Version control</td><td>Git</td><td>Keeps a dated history of every version, so I can go back if something breaks.</td></tr>
+  <tr><td>Computer</td><td>Any laptop that runs Python 3.10+ (mine: 8GB RAM, Windows 11)</td><td>The project is small; no special hardware is needed.</td></tr>
+</table>
+<p><strong>For users:</strong></p>
+<ul>
+  <li><strong>Customers:</strong> any phone, tablet or computer with an up-to-date web browser (Chrome, Safari, Edge or Firefox). No app needs to be installed, which matters because some older customers do not install apps.</li>
+  <li><strong>Owner:</strong> the shop's existing laptop or his smartphone, with a web browser.</li>
+  <li><strong>Server:</strong> for this project the system runs on a single computer. Putting it on the internet would need web hosting (see limitations).</li>
+</ul>
+
+<!-- 1.8 -->
+<h3>1.8 Limitations and constraints</h3>
+
+<h4>1.8.1 Limitations of the proposed solution</h4>
+<table>
+  <tr><th>Limitation</th><th>Why it exists</th><th>Effect and how it is handled</th></tr>
+  <tr><td>No online payment</td><td>Real card payments need a payment provider, strict security standards and fees. Mr Mehta also does not want card fees on small orders.</td><td>Customers pay on delivery or collection, as they do now. Mr Mehta agreed this is acceptable.</td></tr>
+  <tr><td>Runs on one computer, not the public internet</td><td>Hosting costs money and needs extra security work (HTTPS, backups, server updates) beyond the project time.</td><td>The full system can be demonstrated and tested locally. Hosting is listed as future development.</td></tr>
+  <tr><td>Stock is only as accurate as the owner's updates</td><td>The system cannot see the shelves; in-shop sales do not go through it.</td><td>Mr Mehta will update stock when deliveries arrive and check fast-selling items daily. The admin stock page is designed to make this quick.</td></tr>
+  <tr><td>No product photos at first</td><td>Photographing 450 products would take Mr Mehta too long before launch.</td><td>Clear names, pack sizes and categories are used instead. The database will allow an image to be added later.</td></tr>
+  <tr><td>No delivery time slots</td><td>Mr Mehta delivers once every evening.</td><td>The checkout page explains that delivery is the same evening for orders before 5pm.</td></tr>
+  <tr><td>Some customers will not use a website</td><td>2 of 24 said they would not order online.</td><td>Phone orders continue for those customers.</td></tr>
+</table>
+
+<h4>1.8.2 Constraints</h4>
+<ul>
+  <li><strong>Time:</strong> the project must be completed in about three weeks, including the Christmas holiday. I will therefore build the essential features (R1 to R15) first and only build R16 if time allows.</li>
+  <li><strong>Skills:</strong> I have used Python and basic SQL before but not Flask. I reduced this risk by building a small Flask prototype during the analysis.</li>
+  <li><strong>Hardware and software:</strong> only free software is used, and everything runs on a normal laptop.</li>
+  <li><strong>Stakeholder availability:</strong> Mr Mehta is busy before Christmas. I booked the design review (20 December) and final testing session (1 January) in advance.</li>
+</ul>
+
+<h4>1.8.3 Assumptions</h4>
+<ul>
+  <li>Customers have access to a device with a web browser and an email address.</li>
+  <li>Prices and delivery rules given in the interview stay the same during development.</li>
+  <li>The owner keeps stock levels up to date.</li>
+</ul>
+
+<!-- 1.9 -->
+<h3>1.9 Success criteria</h3>
+<p>These criteria are measurable: each can be tested with a clear pass or fail result. Each is linked to the requirement it checks and has a planned test method. They will be used to judge the finished system in section 4. Mr Mehta agreed these criteria on 17 December 2026.</p>
+<table>
+  <tr><th>ID</th><th>Success criterion</th><th>Req.</th><th>Justification</th><th>How it will be tested</th></tr>
+  <tr><td>SC1</td><td>A new customer can register; a second registration with the same email is rejected with a message</td><td>R1</td><td>Each customer must be uniquely identified.</td><td>Register, then register again with the same email.</td></tr>
+  <tr><td>SC2</td><td>Login succeeds only with the correct email and password; a wrong password shows an error and does not log in</td><td>R1</td><td>Protects customer accounts.</td><td>Test correct, wrong and empty passwords.</td></tr>
+  <tr><td>SC3</td><td>Passwords in the database are stored as hashes, not readable text</td><td>N1</td><td>Security of customer data.</td><td>Inspect the User table in DB Browser.</td></tr>
+  <tr><td>SC4</td><td>Products are listed under their category, showing name, price in £ and pack size</td><td>R2</td><td>Customers must be able to browse.</td><td>Compare category pages with database contents.</td></tr>
+  <tr><td>SC5</td><td>Every product shows "In stock" when stock &gt; 0 and "Out of stock" when stock = 0</td><td>R3</td><td>Solves problem P1; top customer request.</td><td>Set a product's stock to 0 and to 1 and check the label.</td></tr>
+  <tr><td>SC6</td><td>Searching for part of a name in any case returns all matching products; no matches shows a "no products found" message</td><td>R4</td><td>Second most wanted feature.</td><td>Search "MILK", "milk", "mil" and "zzz".</td></tr>
+  <tr><td>SC7</td><td>Products can be sorted by price (low to high, high to low) and by name (A to Z) using my own sort algorithm</td><td>R5</td><td>Helps comparison; shows algorithmic skill.</td><td>Check the order of results, including equal prices.</td></tr>
+  <tr><td>SC8</td><td>Adding, changing and removing basket items updates the item count and the total correctly to the penny</td><td>R6, N5</td><td>Totals must be exact (observation found a 50p error).</td><td>Compare totals with values calculated by hand.</td></tr>
+  <tr><td>SC9</td><td>A quantity of 0, a negative number or text is rejected in the basket</td><td>R6, N3</td><td>Prevents invalid orders.</td><td>Enter 0, -1, "abc" and 1000.</td></tr>
+  <tr><td>SC10</td><td>Postcodes in a valid UK format within AG1, AG2 or AG3 are accepted for delivery; invalid formats and postcodes outside the area are rejected with different messages</td><td>R8</td><td>Delivery area rule from interview.</td><td>Test "AG1 2BX", "ag2 4dt", "AG9 1AA", "12345" and blank.</td></tr>
+  <tr><td>SC11</td><td>Delivery fee is £2.50 for baskets under £20 and £0 for £20 or more; delivery orders under £5 are refused</td><td>R9</td><td>Shop's delivery rules.</td><td>Boundary tests at £4.99, £5.00, £19.99 and £20.00.</td></tr>
+  <tr><td>SC12</td><td>An order is refused if any quantity exceeds the stock, and the message names the item</td><td>R10</td><td>Solves problem P1.</td><td>Order 3 of an item with stock 2.</td></tr>
+  <tr><td>SC13</td><td>After an order, it appears in the database and in the admin list, and each product's stock falls by the amount ordered</td><td>R11, R15</td><td>Solves problem P2; keeps stock accurate.</td><td>Check tables before and after an order.</td></tr>
+  <tr><td>SC14</td><td>A customer sees only their own past orders, each with its current status</td><td>R12</td><td>Privacy and reassurance.</td><td>Log in as two different customers and compare.</td></tr>
+  <tr><td>SC15</td><td>A logged-out user or a customer who types an admin page address is sent to the login page</td><td>R13</td><td>Only staff can change data.</td><td>Type admin URLs while logged out and as a customer.</td></tr>
+  <tr><td>SC16</td><td>The owner can add, edit and remove a product and change stock, and the change appears on the shop pages straight away</td><td>R14</td><td>Owner must manage the catalogue.</td><td>Carry out each action and check the customer view.</td></tr>
+  <tr><td>SC17</td><td>The owner can change an order's status, and the new status appears in the customer's order history</td><td>R15, R12</td><td>Keeps customers informed.</td><td>Change status as owner, then view as customer.</td></tr>
+  <tr><td>SC18</td><td>All pages are usable on a 360px-wide phone screen without zooming, with body text at least 16px</td><td>U1, U2</td><td>71% will use a phone; older users need large text.</td><td>Browser developer tools at 360px; stakeholder feedback.</td></tr>
+  <tr><td>SC19</td><td>A first-time user can find a named product and place an order in under 3 minutes</td><td>U1 to U4, P3</td><td>Must be faster than the 4 min 10 s phone order.</td><td>Time 3 users in the final testing session.</td></tr>
+</table>
+
+<!-- =============================================================== -->
+<h2>2. Design</h2>
+<p class="small">This section will be added in Phase 2.</p>
+
+<h2>3. Development</h2>
+<p class="small">This section will be added in Phase 3.</p>
+
+<h2>4. Testing and Evaluation</h2>
+<p class="small">This section will be added in Phase 4.</p>
+
+<!-- =============================================================== -->
+<h2>Appendices</h2>
+
+<h3>Appendix A: Interview record</h3>
+<p><strong>Interviewee:</strong> Mr R. Mehta, owner, Greenway Corner Shop<br>
+<strong>Date:</strong> 15 December 2026, 2:00pm to 2:40pm, in the shop<br>
+<strong>Permission:</strong> Mr Mehta agreed to his shop's name and his answers being used in this project.</p>
+<p>Answers are summarised from my notes; quotation marks show his exact words.</p>
+<table>
+  <tr><th>No.</th><th>Question</th><th>Answer</th></tr>
+  <tr><td colspan="3"><strong>The shop</strong></td></tr>
+  <tr><td>1</td><td>What does the shop sell, and how many different products?</td><td>Groceries, fresh bread and milk, drinks, household and toiletries. About 450 lines.</td></tr>
+  <tr><td>2</td><td>How are products grouped?</td><td>Roughly by aisle: fresh, bakery, tins and packets, drinks, snacks, household, toiletries.</td></tr>
+  <tr><td>3</td><td>Who are your usual customers?</td><td>Mostly people living nearby. "A lot of older people, and mums and dads on the school run."</td></tr>
+  <tr><td>4</td><td>Who works in the shop?</td><td>Himself most days, and a part-time assistant three afternoons a week.</td></tr>
+  <tr><td colspan="3"><strong>The current process</strong></td></tr>
+  <tr><td>5</td><td>Can customers order without coming in?</td><td>Yes, by phone or WhatsApp. About 15 to 20 orders a week, more in winter.</td></tr>
+  <tr><td>6</td><td>Walk me through what happens with an order.</td><td>He writes it in a notebook, checks items if unsure, packs orders after closing and delivers, or the customer collects next day. Payment on delivery.</td></tr>
+  <tr><td>7</td><td>How do you keep track of stock?</td><td>"By looking. I know roughly what's there." Orders from the wholesaler twice a week.</td></tr>
+  <tr><td>8</td><td>How do you know when something is running low?</td><td>When the shelf looks empty, or when a customer asks for it.</td></tr>
+  <tr><td colspan="3"><strong>Problems</strong></td></tr>
+  <tr><td>9</td><td>What is the most frustrating part of taking orders?</td><td>Checking stock while serving, and finding orders in WhatsApp. "It's the checking and the scrolling."</td></tr>
+  <tr><td>10</td><td>Have orders gone wrong?</td><td>"Two or three times a week I have to ring someone back and say sorry, we haven't got it." Occasionally an order is missed: a WhatsApp message "gets pushed down the chat and I don't see it until the next day."</td></tr>
+  <tr><td>11</td><td>Do you lose customers to supermarkets or apps?</td><td>Some younger customers use the supermarket website. A delivery app approached him but quoted "about 30 percent" commission, which he refused.</td></tr>
+  <tr><td>12</td><td>What do customers ask for that you can't offer?</td><td>To know if something is in before they ask; ordering late at night.</td></tr>
+  <tr><td colspan="3"><strong>What the new system should do</strong></td></tr>
+  <tr><td>13</td><td>What should customers be able to do online?</td><td>See what's in stock, order, and see that the order has arrived with him.</td></tr>
+  <tr><td>14</td><td>Account or guest ordering?</td><td>Account, so he knows who and where to deliver to, and regulars don't retype their address.</td></tr>
+  <tr><td>15</td><td>Delivery, collection or both?</td><td>Both.</td></tr>
+  <tr><td>16</td><td>Which areas do you deliver to?</td><td>Only Ashby Green: postcodes starting AG1, AG2 and AG3.</td></tr>
+  <tr><td>17</td><td>Delivery fee and minimum order?</td><td>£2.50, free over £20. Minimum £5 for delivery.</td></tr>
+  <tr><td>18</td><td>Online payment?</td><td>Not yet. "I don't want to pay card fees on a pint of milk." Pay on delivery is fine.</td></tr>
+  <tr><td>19</td><td>Which order statuses are useful?</td><td>Received, packed, out for delivery, completed. Collection orders: ready to collect.</td></tr>
+  <tr><td>20</td><td>Which product details matter?</td><td>Name, price and size. Photos would be nice but he has no time to take them.</td></tr>
+  <tr><td colspan="3"><strong>Managing it</strong></td></tr>
+  <tr><td>21</td><td>What would you need to change yourself?</td><td>Prices, stock, adding new products. Only he and the assistant should be able to.</td></tr>
+  <tr><td>22</td><td>How comfortable are you with computers?</td><td>"Phone is fine. Computer, I'm slow." Wants it simple.</td></tr>
+  <tr><td>23</td><td>Which device would you use?</td><td>The shop laptop in the evening; his phone during the day.</td></tr>
+  <tr><td>24</td><td>Would sales reports be useful?</td><td>Yes, to see what sells best, "but that's extra."</td></tr>
+  <tr><td colspan="3"><strong>Limits and success</strong></td></tr>
+  <tr><td>25</td><td>Anything you don't want it to do?</td><td>No commission, no time slots, nothing complicated.</td></tr>
+  <tr><td>26</td><td>How would you know it worked?</td><td>"If I'm not ringing people back to say we're out of something, and I'm not scrolling WhatsApp at night looking for orders." Agreed to a design review on 20 December and testing on 1 January.</td></tr>
+</table>
+
+<h3>Appendix B: Customer questionnaire</h3>
+<p><strong>Method:</strong> online form, 15 to 17 December 2026, shared by a QR code on the counter and the shop's WhatsApp contacts. No names were collected. 24 responses.</p>
+
+<h4>Questions and the decision each informs</h4>
+<table>
+  <tr><th>No.</th><th>Question</th><th>Options</th><th>Decision it informs</th></tr>
+  <tr><td>1</td><td>Your age group</td><td>18-30 / 31-50 / 51-65 / 65+</td><td>Who the users are; need for accessibility</td></tr>
+  <tr><td>2</td><td>How often do you visit the shop?</td><td>Daily / Weekly / Monthly</td><td>Whether customers are regulars (order history)</td></tr>
+  <tr><td>3</td><td>Do you order by phone or WhatsApp now?</td><td>Yes / No</td><td>How many already order remotely</td></tr>
+  <tr><td>4</td><td>Would you order through a website?</td><td>Yes / Maybe / No</td><td>Whether there is demand</td></tr>
+  <tr><td>5</td><td>Which device would you use?</td><td>Phone / Tablet / Computer</td><td>Screen sizes to design for</td></tr>
+  <tr><td>6</td><td>Delivery or collection?</td><td>Delivery / Collection</td><td>Whether both are needed</td></tr>
+  <tr><td>7</td><td>Which feature matters most?</td><td>See stock / Search / Large clear text / Order history</td><td>Feature priorities</td></tr>
+  <tr><td>8</td><td>Which problem have you had when ordering?</td><td>Out of stock after ordering / Order forgotten / Wrong item / None</td><td>Evidence for the problems</td></tr>
+</table>
+
+<h4>Results</h4>
+<p>Produced by my summary program from the exported CSV file (<code>evidence/questionnaire_responses.csv</code>):</p>
+<pre>Questionnaire summary: 24 responses
+
+AgeGroup                31-50 9 (37.5%)   18-30 5 (20.8%)   51-65 5 (20.8%)   65+ 5 (20.8%)
+HowOftenVisitShop       Weekly 16 (66.7%) Daily 6 (25.0%)   Monthly 2 (8.3%)
+OrderRemotelyNow        Yes 16 (66.7%)    No 8 (33.3%)
+WouldOrderOnline        Yes 18 (75.0%)    Maybe 4 (16.7%)   No 2 (8.3%)
+PreferredDevice         Phone 17 (70.8%)  Tablet 4 (16.7%)  Computer 3 (12.5%)
+DeliveryOrCollection    Delivery 17 (70.8%)  Collection 7 (29.2%)
+MostWantedFeature       See stock 10 (41.7%)  Search 6 (25.0%)  Large text 4 (16.7%)  Order history 4 (16.7%)
+ProblemExperienced      Out of stock after ordering 9 (37.5%)  None 8 (33.3%)
+                        Order forgotten 4 (16.7%)  Wrong item 3 (12.5%)</pre>
+<p><strong>Note:</strong> all 8 respondents who answered "None" to question 8 were people who do not currently order remotely, so every one of the 16 remote customers had experienced a problem.</p>
+
+<h3>Appendix C: Observation log</h3>
+<p><strong>Date:</strong> Saturday 16 December 2026, 10:00am to 1:00pm, Greenway Corner Shop. Times measured with a phone stopwatch from answering the call or opening the message to finishing writing the order.</p>
+<table>
+  <tr><th>Order</th><th>Time received</th><th>Method</th><th>Items</th><th>Time taken</th><th>Notes</th></tr>
+  <tr><td>1</td><td>10:12</td><td>Phone</td><td>6</td><td>3 min 40 s</td><td>Queue of 2 formed at till</td></tr>
+  <tr><td>2</td><td>10:47</td><td>WhatsApp</td><td>4</td><td>2 min 55 s</td><td>Replied twice to clarify sizes</td></tr>
+  <tr><td>3</td><td>11:20</td><td>Phone</td><td>9</td><td>6 min 30 s</td><td>Left till to check storeroom for oats: not in stock, customer chose another brand</td></tr>
+  <tr><td>4</td><td>11:58</td><td>Phone</td><td>5</td><td>3 min 50 s</td><td>Queue of 3 formed at till</td></tr>
+  <tr><td>5</td><td>12:25</td><td>WhatsApp</td><td>7</td><td>4 min 20 s</td><td>Total added up wrongly by 50p; noticed later</td></tr>
+  <tr><td>6</td><td>12:41</td><td>Phone</td><td>3</td><td>3 min 45 s</td><td>Left till to check shelf for batteries: in stock</td></tr>
+  <tr><td colspan="4"><strong>Average</strong></td><td><strong>4 min 10 s</strong></td><td>Total 25 min for 6 orders</td></tr>
+</table>
+
+<h3>Bibliography</h3>
+<ul>
+  <li>OCR (2026) <em>A Level Computer Science H446 Specification</em>, version 3.0. Cambridge OCR.</li>
+  <li>Flask documentation, version 3.1. Pallets Projects. flask.palletsprojects.com</li>
+  <li>SQLite documentation. sqlite.org/docs.html</li>
+  <li>Python 3.12 documentation: <code>sqlite3</code> and <code>csv</code> modules. docs.python.org</li>
+</ul>
+
+</body>
+</html>

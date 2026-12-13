@@ -1,0 +1,42 @@
+{#
+  home.html - the template for the home page.
+  (This block is a Jinja comment. Jinja removes it before the page is sent,
+  so the browser never sees it.)
+
+  WHY: keeping HTML in its own file means the layout can change without
+       touching the Python code (separation of concerns).
+  WHAT: shows the shop name and a table of products.
+  HOW:  Jinja, Flask's template language, fills in the gaps:
+          {{ something }}   prints a value sent from app.py
+          {% for ... %}     repeats a block once for each item in a list
+#}
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <title>{{ shop_name }}</title>
+  <style>
+    body  { font-family: Arial, sans-serif; margin: 30px; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #999; padding: 6px 12px; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>{{ shop_name }}</h1>
+  <p>This page is built by Flask. The products come from a Python list in app.py.</p>
+
+  <table>
+    <tr><th>Product</th><th>Price</th></tr>
+    {# This loop runs once for every product in the list. #}
+    {% for product in products %}
+    <tr>
+      <td>{{ product.name }}</td>
+      <td>{{ pence_to_pounds(product.price_pence) }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <p>Number of products: {{ products | length }}</p>
+  <p><a href="/about">About this page</a></p>
+</body>
+</html>

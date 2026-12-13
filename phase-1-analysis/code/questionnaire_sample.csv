@@ -1,0 +1,13 @@
+ResponseID,AgeGroup,HowOftenVisitShop,WouldOrderOnline,PreferredDevice,DeliveryOrCollection,MostWantedFeature
+1,18-30,Weekly,Yes,Phone,Delivery,See what is in stock
+2,31-50,Daily,Yes,Phone,Collection,Order history
+3,51-65,Weekly,Maybe,Computer,Delivery,See what is in stock
+4,65+,Weekly,Maybe,Tablet,Delivery,Large clear text
+5,31-50,Daily,Yes,Phone,Delivery,Search for products
+6,18-30,Monthly,No,Phone,Collection,Search for products
+7,31-50,Weekly,Yes,Phone,Delivery,See what is in stock
+8,65+,Daily,Yes,Tablet,Delivery,Large clear text
+9,51-65,Weekly,Yes,Computer,Collection,See what is in stock
+10,31-50,Weekly,Yes,Phone,Delivery,Order history
+11,18-30,Weekly,Maybe,Phone,Collection,Search for products
+12,51-65,Daily,Yes,Phone,Delivery,See what is in stock

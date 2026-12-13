@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online Store Project - Start Here</title>
+<style>
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #222;
+    max-width: 860px;
+    margin: 30px auto;
+    padding: 0 20px;
+  }
+  h1 { font-size: 24px; margin-bottom: 4px; }
+  h2 { font-size: 20px; margin-top: 34px; border-bottom: 2px solid #ccc; padding-bottom: 3px; }
+  h3 { font-size: 16px; margin-top: 20px; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+  th, td { border: 1px solid #999; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #eee; }
+  code, pre { font-family: Consolas, Menlo, monospace; font-size: 14px; }
+  pre { background: #f4f4f4; border: 1px solid #ddd; padding: 8px 10px; overflow-x: auto; }
+  .small { color: #555; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<h1>Online Store Project - Start Here</h1>
+<p class="small">OCR A Level Computer Science (H446) Programming Project</p>
+
+<h2>1. What is in this folder</h2>
+<table>
+  <tr><th>Item</th><th>What it is</th></tr>
+  <tr><td><a href="phase-1-analysis/Phase-1-Analysis-Guide.html">Phase 1 Analysis Guide</a></td><td>How to write the Analysis section, step by step, with a checklist at the end</td></tr>
+  <tr><td><a href="phase-1-analysis/code/">Phase 1 code</a></td><td>Four short programs that set up your tools and teach Flask, SQL and data handling</td></tr>
+  <tr><td><a href="project-report/Project-Report.html">Project report</a></td><td>The Greenway Corner Shop Online Store report, showing what a complete section looks like</td></tr>
+  <tr><td><code>project-report/evidence/</code></td><td>Questionnaire data and the summary used in the report</td></tr>
+</table>
+
+<h3>Phases</h3>
+<table>
+  <tr><th>Phase</th><th>Report section</th><th>Status</th></tr>
+  <tr><td>1</td><td>Analysis</td><td>Ready</td></tr>
+  <tr><td>2</td><td>Design</td><td>Coming next</td></tr>
+  <tr><td>3</td><td>Development</td><td>Later</td></tr>
+  <tr><td>4</td><td>Testing and Evaluation</td><td>Later</td></tr>
+</table>
+
+<h2>2. Setting up</h2>
+<p>Install these first (details in Part C of the guide):</p>
+<table>
+  <tr><th>Tool</th><th>Where to get it</th></tr>
+  <tr><td>Python 3.10 or later</td><td>python.org (on Windows, tick "Add Python to PATH")</td></tr>
+  <tr><td>Flask</td><td>In a terminal: <code>pip install flask</code></td></tr>
+  <tr><td>VS Code + Python extension</td><td>code.visualstudio.com</td></tr>
+  <tr><td>Git</td><td>git-scm.com</td></tr>
+  <tr><td>DB Browser for SQLite</td><td>sqlitebrowser.org</td></tr>
+</table>
+<p>Then open this folder in VS Code and use its terminal (Terminal menu, New Terminal).</p>
+
+<h2>3. Phase 1: what to do, in order</h2>
+<ol>
+  <li>Read Part A of the <a href="phase-1-analysis/Phase-1-Analysis-Guide.html">guide</a> to see what the Analysis is marked on.</li>
+  <li>Install the tools and run the setup check (below). Screenshot the result.</li>
+  <li>Run the other three programs. Read the WHY / WHAT / HOW notes at the top of each file first, then try the experiments in Part D of the guide.</li>
+  <li>Read Part B of the guide, one section at a time. After each one, read the matching part of section 1 in the <a href="project-report/Project-Report.html">project report</a>.</li>
+  <li>Answer the "Your turn" questions for your own project.</li>
+  <li>Finish with the checklist in Part E of the guide.</li>
+</ol>
+
+<h2>4. Running the code</h2>
+<p>From the <code>phase-1-analysis/code</code> folder (on Windows type <code>python</code> instead of <code>python3</code>):</p>
+<table>
+  <tr><th>Program</th><th>Command</th><th>What it does</th></tr>
+  <tr><td><code>01_check_setup.py</code></td><td><code>python3 01_check_setup.py</code></td><td>Checks Python, Flask, SQLite and Git are installed</td></tr>
+  <tr><td><code>02_hello_flask</code></td><td><code>cd 02_hello_flask</code><br><code>python3 app.py</code></td><td>Starts a small website. Open <code>http://127.0.0.1:5000</code> in a browser. Press Ctrl+C to stop.</td></tr>
+  <tr><td><code>03_sqlite_basics.py</code></td><td><code>python3 03_sqlite_basics.py</code></td><td>Creates a practice database and runs SQL commands. Open <code>practice.db</code> in DB Browser afterwards.</td></tr>
+  <tr><td><code>04_questionnaire_summary.py</code></td><td><code>python3 04_questionnaire_summary.py</code><br>or <code>python3 04_questionnaire_summary.py my_answers.csv</code></td><td>Counts questionnaire answers and shows percentages. Works with CSV files exported from Google Forms or Microsoft Forms.</td></tr>
+</table>
+<p>If you see "No module named flask", run <code>pip install -r requirements.txt</code> in the <code>code</code> folder.</p>
+
+<h2>5. Tips</h2>
+<ul>
+  <li>Write a development log entry every day you work (template in Part C of the guide).</li>
+  <li>Commit to Git at the end of every session.</li>
+  <li>Save screenshots in folders named by date.</li>
+  <li>To print any page or save it as a PDF, use your browser's Print option.</li>
+</ul>
+
+</body>
+</html>

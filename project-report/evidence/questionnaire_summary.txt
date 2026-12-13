@@ -1,0 +1,51 @@
+Questionnaire summary: 24 responses from questionnaire_responses.csv
+
+AgeGroup
+--------
+  31-50                           9   37.5%  ########
+  18-30                           5   20.8%  ####
+  51-65                           5   20.8%  ####
+  65+                             5   20.8%  ####
+
+HowOftenVisitShop
+-----------------
+  Weekly                         16   66.7%  #############
+  Daily                           6   25.0%  #####
+  Monthly                         2    8.3%  ##
+
+OrderRemotelyNow
+----------------
+  Yes                            16   66.7%  #############
+  No                              8   33.3%  #######
+
+WouldOrderOnline
+----------------
+  Yes                            18   75.0%  ###############
+  Maybe                           4   16.7%  ###
+  No                              2    8.3%  ##
+
+PreferredDevice
+---------------
+  Phone                          17   70.8%  ##############
+  Tablet                          4   16.7%  ###
+  Computer                        3   12.5%  ##
+
+DeliveryOrCollection
+--------------------
+  Delivery                       17   70.8%  ##############
+  Collection                      7   29.2%  ######
+
+MostWantedFeature
+-----------------
+  See what is in stock           10   41.7%  ########
+  Search for products             6   25.0%  #####
+  Large clear text                4   16.7%  ###
+  Order history                   4   16.7%  ###
+
+ProblemExperienced
+------------------
+  Out of stock after ordering     9   37.5%  ########
+  None                            8   33.3%  #######
+  Order forgotten                 4   16.7%  ###
+  Wrong item                      3   12.5%  ##
+

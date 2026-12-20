@@ -35,6 +35,8 @@
   <tr><th>Item</th><th>What it is</th></tr>
   <tr><td><a href="phase-1-analysis/Phase-1-Analysis-Guide.html">Phase 1 Analysis Guide</a></td><td>How to write the Analysis section, step by step, with a checklist at the end</td></tr>
   <tr><td><a href="phase-1-analysis/code/">Phase 1 code</a></td><td>Four short programs that set up your tools and teach Flask, SQL and data handling</td></tr>
+  <tr><td><a href="phase-2-design/Phase-2-Design-Guide.html">Phase 2 Design Guide</a></td><td>How to write the Design section: diagrams, database, algorithms, screens and test plan</td></tr>
+  <tr><td><a href="phase-2-design/code/">Phase 2 code</a></td><td>Database design in SQL, search, merge sort, validation, checkout rules and a test runner</td></tr>
   <tr><td><a href="project-report/Project-Report.html">Project report</a></td><td>The Greenway Corner Shop Online Store report, showing what a complete section looks like</td></tr>
   <tr><td><code>project-report/evidence/</code></td><td>Questionnaire data and the summary used in the report</td></tr>
 </table>
@@ -43,8 +45,8 @@
 <table>
   <tr><th>Phase</th><th>Report section</th><th>Status</th></tr>
   <tr><td>1</td><td>Analysis</td><td>Ready</td></tr>
-  <tr><td>2</td><td>Design</td><td>Coming next</td></tr>
-  <tr><td>3</td><td>Development</td><td>Later</td></tr>
+  <tr><td>2</td><td>Design</td><td>Ready</td></tr>
+  <tr><td>3</td><td>Development</td><td>Coming next</td></tr>
   <tr><td>4</td><td>Testing and Evaluation</td><td>Later</td></tr>
 </table>
 
@@ -70,7 +72,18 @@
   <li>Finish with the checklist in Part E of the guide.</li>
 </ol>
 
-<h2>4. Running the code</h2>
+<h2>4. Phase 2: what to do, in order</h2>
+<ol>
+  <li>Finish the Phase 1 checklist first.</li>
+  <li>Read Part A of the <a href="phase-2-design/Phase-2-Design-Guide.html">Phase 2 guide</a>.</li>
+  <li>Work through Part B. Run the matching program for each section, and read the matching part of section 2 in the <a href="project-report/Project-Report.html">project report</a>.</li>
+  <li>Try the experiments in Part C.</li>
+  <li>Answer the "Your turn" questions for your own project, and show your wireframes to your stakeholder.</li>
+  <li>Finish with the checklist in Part D.</li>
+</ol>
+
+<h2>5. Running the code</h2>
+<h3>Phase 1</h3>
 <p>From the <code>phase-1-analysis/code</code> folder (on Windows type <code>python</code> instead of <code>python3</code>):</p>
 <table>
   <tr><th>Program</th><th>Command</th><th>What it does</th></tr>
@@ -81,7 +94,19 @@
 </table>
 <p>If you see "No module named flask", run <code>pip install -r requirements.txt</code> in the <code>code</code> folder.</p>
 
-<h2>5. Tips</h2>
+<h3>Phase 2</h3>
+<p>From the <code>phase-2-design/code</code> folder:</p>
+<table>
+  <tr><th>Command</th><th>What it does</th></tr>
+  <tr><td><code>python3 create_database.py</code></td><td>Builds the database from <code>schema.sql</code> and checks that it refuses bad data</td></tr>
+  <tr><td><code>python3 search.py</code></td><td>Searches product names and compares two search algorithms</td></tr>
+  <tr><td><code>python3 merge_sort.py</code></td><td>Sorts products by price and name</td></tr>
+  <tr><td><code>python3 validation.py</code></td><td>Checks emails, passwords, quantities and postcodes</td></tr>
+  <tr><td><code>python3 checkout_rules.py</code></td><td>Applies the delivery, minimum order and stock rules</td></tr>
+  <tr><td><code>python3 run_test_plan.py</code></td><td>Runs all 27 tests in <code>test_plan.csv</code></td></tr>
+</table>
+
+<h2>6. Tips</h2>
 <ul>
   <li>Write a development log entry every day you work (template in Part C of the guide).</li>
   <li>Commit to Git at the end of every session.</li>

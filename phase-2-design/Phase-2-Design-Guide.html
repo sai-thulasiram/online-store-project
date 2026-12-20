@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase 2: Design - Training Guide</title>
+<style>
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #222;
+    max-width: 860px;
+    margin: 30px auto;
+    padding: 0 20px;
+  }
+  h1 { font-size: 25px; margin-bottom: 4px; }
+  h2 { font-size: 20px; margin-top: 40px; border-bottom: 2px solid #ccc; padding-bottom: 3px; }
+  h3 { font-size: 17px; margin-top: 26px; }
+  h4 { font-size: 15px; margin: 16px 0 4px; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+  th, td { border: 1px solid #999; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #eee; }
+  code, pre { font-family: Consolas, Menlo, monospace; font-size: 14px; }
+  pre { background: #f4f4f4; border: 1px solid #ddd; padding: 8px 10px; overflow-x: auto; }
+  .example { border-left: 4px solid #888; background: #f7f7f7; padding: 6px 12px; margin: 10px 0; }
+  .example p:first-child { margin-top: 4px; }
+  .rule { border: 2px solid #444; padding: 8px 14px; margin: 14px 0; }
+  .yourturn { border: 1px dashed #666; padding: 6px 14px; margin: 10px 0; }
+  ul.tick { list-style: none; padding-left: 0; }
+  ul.tick li { margin: 4px 0; }
+  ul.tick input { margin-right: 6px; }
+  .small { color: #555; font-size: 14px; }
+  @media print {
+    body { margin: 0; max-width: none; }
+    h2, h3 { page-break-after: avoid; }
+    table, .example, pre { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Phase 2: Design - Training Guide</h1>
+<p class="small">OCR A Level Computer Science (H446) Programming Project.
+Worked example: an online store for a small local shop.</p>
+
+<h2>How to use this guide</h2>
+<p>This guide works like the Phase 1 guide. Each topic has what the examiner looks for, how to do it, a short worked example about the made-up Greenway Corner Shop, and questions to answer about <em>your own</em> project. The matching part of the <a href="../project-report/Project-Report.html">project report</a> shows a complete version.</p>
+<div class="rule">
+  <p><strong>Before you start:</strong> finish the Phase 1 checklist. Design turns your requirements and success criteria into a plan, so you need those first.</p>
+  <p><strong>Your own work:</strong> your project has different users, data and rules, so your tables, algorithms, screens and tests must be your own. Do not copy text, diagrams or code from this guide or the project report into your submission, and declare any help as your school requires.</p>
+</div>
+
+<h2>Part A: Phase 2 at a glance</h2>
+<h3>A1. How Design is marked (15 marks)</h3>
+<table>
+  <tr><th>Top band requirement (13 to 15 marks)</th><th>Covered in</th></tr>
+  <tr><td>Broken the problem down systematically into smaller problems, <strong>explaining and justifying</strong> the process</td><td>B1</td></tr>
+  <tr><td>Defined <strong>in detail</strong> the structure of the solution</td><td>B2, B3</td></tr>
+  <tr><td>Described the solution fully using accurate algorithms, <strong>justifying how they form a complete solution</strong></td><td>B4</td></tr>
+  <tr><td>Described the usability features, justifying the choices</td><td>B5</td></tr>
+  <tr><td>Identified and justified the key variables, data structures and classes, and any validation</td><td>B6, B7</td></tr>
+  <tr><td>Identified and justified the test data for use <strong>during</strong> development</td><td>B8</td></tr>
+  <tr><td>Identified and justified further test data for use <strong>after</strong> development</td><td>B8</td></tr>
+</table>
+<p>The word to notice is <em>justify</em>. After every decision, write the reason, and where you can, name the option you did not choose.</p>
+
+<h3>A2. Suggested order of work</h3>
+<table>
+  <tr><th>Session</th><th>Task</th><th>Guide</th></tr>
+  <tr><td>1</td><td>Decomposition, structure and page list. Database on paper, then in SQL.</td><td>B1 to B3, code 1</td></tr>
+  <tr><td>2</td><td>Algorithms in pseudocode, with trace tables. Validation rules.</td><td>B4, B6, B7, code 2 to 5</td></tr>
+  <tr><td>3</td><td>Wireframes, then review them with your stakeholder. Test plan.</td><td>B5, B8, code 6</td></tr>
+</table>
+
+<h2>Part B: Writing the Design</h2>
+
+<h3>B1. Decomposition</h3>
+<h4>What the examiner looks for</h4>
+<p>A diagram that breaks the problem into small parts, and an explanation of why you split it that way.</p>
+<h4>How</h4>
+<ol>
+  <li>Write the whole system in one box at the top.</li>
+  <li>Underneath, add a box for each main job. Your requirements are a good guide.</li>
+  <li>Split each one until a box is a single task you could write as one or two functions.</li>
+  <li>For each main part, say what it does, which requirements it meets and why it is separate.</li>
+  <li>Decide the order to build them in. A part must come after the parts it depends on. These become your iterations in Phase 3.</li>
+</ol>
+<div class="example"><p><strong>Worked example:</strong> checkout splits into check postcode, work out fee, check stock and save order. It is separate from the basket because its rules can then be tested without any web pages. It must be built after login, because an order needs a user.</p></div>
+<div class="yourturn"><p><strong>Your turn:</strong> what are the 4 to 7 main jobs in your system? Which one does nothing else depend on? Which one must be built first?</p></div>
+
+<h3>B2. Structure of the solution</h3>
+<h4>How</h4>
+<ol>
+  <li>Draw the layers (browser, Flask program, database) with arrows showing what passes between them.</li>
+  <li>Follow one request through the diagram in words.</li>
+  <li>List the files you plan to have and what goes in each.</li>
+  <li>List the pages, their addresses and who may open them.</li>
+</ol>
+<div class="example"><p><strong>Worked example:</strong> all the SQL goes in one file, so if a table changes only that file has to change.</p></div>
+<div class="yourturn"><p><strong>Your turn:</strong> choose one thing a user does in your system. What does the browser send? What does the program do? What does the database return?</p></div>
+
+<h3>B3. Database design</h3>
+<h4>What to include</h4>
+<p>An ERD, a data dictionary (every field with its type, rules and an example), the normalisation steps, and the reason for each table.</p>
+<h4>How</h4>
+<ol>
+  <li><strong>Find the entities.</strong> Underline the nouns in your requirements. The things you need to store facts about are entities.</li>
+  <li><strong>Find the relationships.</strong> Ask the question both ways. "Can one order have many products?" Yes. "Can one product be in many orders?" Yes. So it is many-to-many and needs a link table.</li>
+  <li><strong>Normalise.</strong>
+    <ul>
+      <li>1NF: no repeating groups; every row has a key.</li>
+      <li>2NF: no field depends on only part of the key.</li>
+      <li>3NF: no field depends on another field that is not the key.</li>
+    </ul></li>
+  <li><strong>Add rules</strong> to each field: required, unique, range, foreign key.</li>
+  <li><strong>Build it</strong> in SQL with a few rows and try to break it.</li>
+</ol>
+<div class="example"><p><strong>Worked example:</strong> OrderItem stores the price paid, even though Product has a price too. This is not a normalisation mistake. They are different facts: today's price, and the price on the day of the order.</p></div>
+<div class="yourturn"><p><strong>Your turn</strong></p><ul>
+  <li>What are your entities? Do you have a many-to-many relationship? What will the link table be called, and does it need extra fields?</li>
+  <li>Is there a value that could change later but must stay the same in old records?</li>
+  <li>What should happen when somebody deletes a record that others refer to?</li>
+</ul></div>
+<p><strong>Common mistakes:</strong> storing a list in one field ("milk, eggs, bread"); storing totals that could be calculated; using a name as the primary key; forgetting that SQLite needs <code>PRAGMA foreign_keys = ON</code>.</p>
+
+<h3>B4. Algorithms</h3>
+<h4>What the examiner looks for</h4>
+<p>Accurate algorithms for the important parts, and an explanation of how they work <strong>together</strong> as a complete solution. Use pseudocode for detail and a flowchart where there are many decisions.</p>
+<h4>How</h4>
+<ol>
+  <li>Choose 5 to 8 processes that contain real logic. "Show the About page" is not one.</li>
+  <li>Write each in pseudocode. Somebody else should be able to code it without asking you anything.</li>
+  <li>Test it on paper with a trace table.</li>
+  <li>Justify it: what else could you have used, and why is this better <em>for your data</em>? Use Big O only where it helps.</li>
+  <li>Finish with a paragraph or list that follows one user from start to finish, showing how each algorithm's output becomes the next one's input.</li>
+</ol>
+<div class="example">
+  <p><strong>Worked example:</strong> trace of <code>merge([99, 145], [99, 210])</code></p>
+  <table>
+    <tr><th>i</th><th>j</th><th>left[i]</th><th>right[j]</th><th>Taken</th><th>result</th></tr>
+    <tr><td>0</td><td>0</td><td>99</td><td>99</td><td>left (equal)</td><td>[99]</td></tr>
+    <tr><td>1</td><td>0</td><td>145</td><td>99</td><td>right</td><td>[99, 99]</td></tr>
+    <tr><td>1</td><td>1</td><td>145</td><td>210</td><td>left</td><td>[99, 99, 145]</td></tr>
+    <tr><td>2</td><td>1</td><td>(none left)</td><td>210</td><td>rest of right</td><td>[99, 99, 145, 210]</td></tr>
+  </table>
+</div>
+<div class="yourturn"><p><strong>Your turn</strong></p><ul>
+  <li>Which rule in your system has the most conditions? Draw it as a flowchart.</li>
+  <li>What do your users need to search or sort? Is the search exact or partial? How many records will there be?</li>
+  <li>Could two users do something at the same moment that causes a problem, such as taking the last one of something?</li>
+</ul></div>
+
+<h3>B5. User interface and usability</h3>
+<h4>How</h4>
+<ol>
+  <li>Draw a wireframe for every important screen. Pencil and paper is fine.</li>
+  <li>Design for the device most of your users said they would use.</li>
+  <li>List the usability features. For each one, give a reason that comes from your research.</li>
+  <li>Show the wireframes to your stakeholder, <strong>write down what they say</strong>, and change the design. Keep both versions: this is evidence of an iterative process.</li>
+</ol>
+<div class="example"><p><strong>Worked example:</strong> "Text is at least 16px because 17% of customers asked for large, clear text" is justified. "I used big text because it looks nice" is not.</p></div>
+<div class="yourturn"><p><strong>Your turn:</strong> for each screen, what is the one thing the user came to do? Is it the most obvious thing on the page? What will your stakeholder try first?</p></div>
+
+<h3>B6. Key variables and data structures</h3>
+<p>Make a table with the name, type, purpose and <strong>why that type</strong>. Include only the important ones, not every loop counter. If you use classes, describe their attributes and methods. If you do not, say why not.</p>
+<div class="example"><p><strong>Worked example:</strong> the basket is a dictionary of product ID to quantity. A list would allow the same product twice and would need a search to find it.</p></div>
+<div class="yourturn"><p><strong>Your turn:</strong> what does your program need to remember between pages? What is kept in the database, and what is only temporary?</p></div>
+
+<h3>B7. Validation and error handling</h3>
+<p>Go through every input box. Decide the checks (presence, length, type, range, format, uniqueness) and write the exact message. Then list what else could go wrong, such as a missing record or a database error.</p>
+<div class="example"><p><strong>Worked example:</strong> a good message says how to fix the problem. "Enter a valid UK postcode, like AG1 2BX" is better than "Invalid input".</p></div>
+<div class="yourturn"><p><strong>Your turn:</strong> for each input in your system, what is the smallest, largest, longest and strangest thing someone could type?</p></div>
+
+<h3>B8. Test plan</h3>
+<h4>What the examiner looks for</h4>
+<p>Test data for <strong>during</strong> development and for <strong>after</strong> it, with reasons for choosing each.</p>
+<h4>How</h4>
+<ol>
+  <li>For every success criterion, write at least one test.</li>
+  <li>Use the different types of data:
+    <table>
+      <tr><th>Type</th><th>Meaning</th><th>Example: quantity from 1 to 99</th></tr>
+      <tr><td>Normal</td><td>Should be accepted</td><td>5</td></tr>
+      <tr><td>Boundary</td><td>On each side of a limit</td><td>0, 1, 99, 100</td></tr>
+      <tr><td>Erroneous</td><td>Should be rejected</td><td>-1, abc</td></tr>
+      <tr><td>Blank</td><td>Nothing typed</td><td>(empty)</td></tr>
+    </table></li>
+  <li>Write the <strong>exact</strong> expected result before you run the test. "It works" is not an expected result.</li>
+  <li>Group the tests by iteration, then add tests for the finished system: all the tests again, real users, different screen sizes.</li>
+</ol>
+<div class="yourturn"><p><strong>Your turn:</strong> list every limit in your system. What are the values just below, on and just above each one? Is any success criterion without a test?</p></div>
+
+<h2>Part C: The practice code</h2>
+<p>Run these from the <code>phase-2-design/code</code> folder (on Windows type <code>python</code>). They only use modules that come with Python. Phase 3 builds on them.</p>
+<table>
+  <tr><th>Order</th><th>Program</th><th>Teaches</th><th>Guide</th></tr>
+  <tr><td>1</td><td><code>schema.sql</code>, <code>create_database.py</code></td><td>Turning an ERD into tables, foreign keys, JOIN, testing constraints</td><td>B3</td></tr>
+  <tr><td>2</td><td><code>search.py</code></td><td>Linear and binary search</td><td>B4</td></tr>
+  <tr><td>3</td><td><code>merge_sort.py</code></td><td>Recursion, merging, stable sorting</td><td>B4</td></tr>
+  <tr><td>4</td><td><code>validation.py</code></td><td>Presence, length, type, range and format checks</td><td>B7</td></tr>
+  <tr><td>5</td><td><code>checkout_rules.py</code></td><td>Turning a client's rules into functions; constants</td><td>B4</td></tr>
+  <tr><td>6</td><td><code>run_test_plan.py</code>, <code>test_plan.csv</code></td><td>Comparing expected and actual results</td><td>B8</td></tr>
+</table>
+<h3>Experiments</h3>
+<p>Predict what will happen before you run each one.</p>
+<ul>
+  <li><strong>Database:</strong> in <code>create_database.py</code>, delete the <code>PRAGMA foreign_keys</code> line and run it. Which tests fail, and why?</li>
+  <li><strong>Search:</strong> change the program so that it finds products containing <em>any</em> of the words, not all of them.</li>
+  <li><strong>Merge sort:</strong> change <code>right_value &lt; left_value</code> to <code>&lt;=</code>, then run <code>run_test_plan.py</code>. Which tests fail? What does that tell you about stable sorting?</li>
+  <li><strong>Validation:</strong> write <code>validate_phone()</code>. What should it accept? Write your test data first.</li>
+  <li><strong>Checkout:</strong> change <code>&gt;=</code> to <code>&gt;</code> in <code>delivery_fee()</code> and run the test plan. Which type of test data finds the mistake?</li>
+  <li><strong>Test plan:</strong> add three tests of your own to <code>test_plan.csv</code>.</li>
+</ul>
+
+<h2>Part D: End-of-phase checklist</h2>
+<ul class="tick">
+  <li><label><input type="checkbox"> Decomposition diagram, with a reason for each part and an order to build them in</label></li>
+  <li><label><input type="checkbox"> Structure diagram, file list and page list, with one request explained</label></li>
+  <li><label><input type="checkbox"> ERD, data dictionary and normalisation to 3NF, with a reason for each table</label></li>
+  <li><label><input type="checkbox"> Database built in SQL and its rules tested</label></li>
+  <li><label><input type="checkbox"> Algorithms for every important process, accurate enough for someone else to code</label></li>
+  <li><label><input type="checkbox"> Each algorithm justified, and an explanation of how they work together</label></li>
+  <li><label><input type="checkbox"> A wireframe for every important screen, with usability features linked to research</label></li>
+  <li><label><input type="checkbox"> Stakeholder review recorded with the date, their comments and what changed</label></li>
+  <li><label><input type="checkbox"> Key variables and data structures, with a reason for each type</label></li>
+  <li><label><input type="checkbox"> Validation rule and message for every input; other errors considered</label></li>
+  <li><label><input type="checkbox"> Test data for during and after development, with reasons and exact expected results</label></li>
+  <li><label><input type="checkbox"> Every success criterion has at least one test</label></li>
+  <li><label><input type="checkbox"> Development log and Git commits up to date</label></li>
+  <li><label><input type="checkbox"> Everything is about my own project, in my own words</label></li>
+</ul>
+<p class="small">Next: Phase 3, Development, which builds the system one iteration at a time.</p>
+
+</body>
+</html>

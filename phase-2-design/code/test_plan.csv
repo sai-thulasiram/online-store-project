@@ -1,0 +1,28 @@
+TestID,Criterion,Function,Input,Type,Expected,Reason
+A1,SC6,search,MILK,Normal,Semi-skimmed milk; Milk chocolate bar,Capitals must not matter
+A2,SC6,search,mil,Normal,Semi-skimmed milk; Milk chocolate bar,Part of a word must match
+A3,SC6,search,milk semi,Normal,Semi-skimmed milk,Words may be typed in any order
+A4,SC6,search,zzz,Erroneous,(none),No match must not cause an error
+A5,SC6,search,,Boundary,Semi-skimmed milk; Apples; Bananas; Milk chocolate bar,Blank search shows everything
+A6,SC7,sort,price_pence up,Normal,Apples; Bananas; Semi-skimmed milk; Milk chocolate bar,Two equal prices must keep their order
+A7,SC7,sort,price_pence down,Normal,Milk chocolate bar; Semi-skimmed milk; Apples; Bananas,Two equal prices must keep their order
+A8,SC7,sort,name up,Normal,Apples; Bananas; Milk chocolate bar; Semi-skimmed milk,Alphabetical order
+A9,SC9,quantity,1,Boundary,1,Smallest allowed
+A10,SC9,quantity,99,Boundary,99,Largest allowed
+A11,SC9,quantity,0,Boundary,Quantity must be from 1 to 99,Just below the range
+A12,SC9,quantity,100,Boundary,Quantity must be from 1 to 99,Just above the range
+A13,SC9,quantity,-1,Erroneous,Quantity must be a whole number,Negative number
+A14,SC9,quantity,abc,Erroneous,Quantity must be a whole number,Wrong data type
+A15,SC9,quantity,1000,Erroneous,Quantity must be from 1 to 99,Far above the range
+A16,SC10,postcode,AG1 2BX,Normal,accepted,Valid and in the area
+A17,SC10,postcode,ag2 4dt,Normal,accepted,Small letters must be accepted
+A18,SC10,postcode,AG9 1AA,Erroneous,"Sorry, we do not deliver to that postcode",Valid format but outside the area
+A19,SC10,postcode,12345,Erroneous,"Enter a valid UK postcode, like AG1 2BX",Wrong format
+A20,SC10,postcode,,Erroneous,Enter your postcode,Empty field
+A21,SC11,fee,500,Boundary,250,Smallest delivery order
+A22,SC11,minimum,499,Boundary,The minimum order for delivery is £5.00,1p below the minimum
+A23,SC11,minimum,500,Boundary,accepted,Exactly the minimum
+A24,SC11,fee,1999,Boundary,250,1p below free delivery
+A25,SC11,fee,2000,Boundary,0,Exactly free delivery
+A26,SC12,stock,3 of 2,Erroneous,Only 2 of Free range eggs in stock,One more than the stock
+A27,SC12,stock,2 of 2,Boundary,accepted,Exactly the stock

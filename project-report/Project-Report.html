@@ -23,6 +23,13 @@
   th { background: #eee; }
   pre { font-family: Consolas, Menlo, monospace; font-size: 13px; background: #f4f4f4; border: 1px solid #ddd; padding: 8px 10px; overflow-x: auto; }
   blockquote { margin: 8px 0 8px 20px; padding-left: 10px; border-left: 3px solid #999; font-style: italic; }
+  figure { margin: 14px 0; }
+  figure svg { display: block; width: 100%; height: auto; }
+  figcaption { color: #555; font-size: 14px; margin-top: 4px; }
+  .wide { overflow-x: auto; }
+  .wide svg { min-width: 520px; }
+  .screens { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+  .screens figure { margin: 0; }
   .note { border: 2px solid #444; padding: 8px 14px; margin: 14px 0; }
   .titlepage { text-align: center; margin: 40px 0 50px; }
   .titlepage p { margin: 6px 0; }
@@ -32,7 +39,8 @@
     body { margin: 0; max-width: none; }
     h2 { page-break-before: always; }
     h3, h4 { page-break-after: avoid; }
-    table, pre, blockquote { page-break-inside: avoid; }
+    tr, figure, blockquote { page-break-inside: avoid; }
+    .wide svg { min-width: 0; }
   }
 </style>
 </head>
@@ -64,10 +72,22 @@
         <li>Success criteria</li>
       </ol>
     </li>
-    <li>Design <span class="small">(added in Phase 2)</span></li>
+    <li>Design
+      <ol>
+        <li>Decomposition</li>
+        <li>Structure of the solution</li>
+        <li>Database design</li>
+        <li>Algorithms</li>
+        <li>User interface and usability</li>
+        <li>Key variables and data structures</li>
+        <li>Validation and error handling</li>
+        <li>Hardware and software</li>
+        <li>Test plan</li>
+      </ol>
+    </li>
     <li>Development <span class="small">(added in Phase 3)</span></li>
     <li>Testing and Evaluation <span class="small">(added in Phase 4)</span></li>
-    <li>Appendices: A Interview record, B Questionnaire, C Observation log</li>
+    <li>Appendices: A Interview record, B Questionnaire, C Observation log, D Design review</li>
   </ol>
 </div>
 
@@ -175,7 +195,7 @@
 <p><strong>Limitation of this method:</strong> 24 responses is a small sample, and people who use WhatsApp were more likely to see the form. However, the results agree with what Mr Mehta said in the interview, which makes me more confident in them.</p>
 
 <h4>1.4.3 Observation</h4>
-<p><strong>Method:</strong> on Saturday 16 December, from 10am to 1pm, I watched Mr Mehta take remote orders and timed each one from answering to finishing writing it down. The log is in Appendix C.</p>
+<p><strong>Method:</strong> on Wednesday 16 December, from 10am to 1pm, I watched Mr Mehta take remote orders and timed each one from answering to finishing writing it down. The log is in Appendix C.</p>
 <p><strong>What it told me:</strong></p>
 <ul>
   <li>Six orders were taken. The average time per order was 4 minutes 10 seconds.</li>
@@ -375,8 +395,444 @@
 </table>
 
 <!-- =============================================================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="arr" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs></svg>
 <h2>2. Design</h2>
-<p class="small">This section will be added in Phase 2.</p>
+<p>I designed the system between 18 and 20 December 2026. This section breaks the problem into parts, describes each part using diagrams and algorithms, and sets out how it will be tested. I built small prototypes of the database and the main algorithms to check that the design works before starting development.</p>
+
+<h3>2.1 Decomposition</h3>
+<p>I used top-down design: I started with the whole store and split it until each part was one task that could be written as one or two short functions.</p>
+<figure class="wide"><svg viewBox="0 0 860 276" role="img" aria-label="Decomposition diagram: six modules, each split into smaller tasks" font-family="Arial, Helvetica, sans-serif" fill="#222"><rect x="300" y="10" width="260" height="36" rx="3" fill="#e4e4e4" stroke="#333"/><text x="430.0" y="32.5" font-size="13" text-anchor="middle" >Greenway online store</text><polyline points="430,46 430,64 75,64 75,82" fill="none" stroke="#333"/><rect x="8" y="82" width="134" height="32" rx="3" fill="#eee" stroke="#333"/><text x="75.0" y="102.5" font-size="13" text-anchor="middle" >1 Accounts</text><polyline points="16,114 16,142 26,142" fill="none" stroke="#333"/><rect x="26" y="128" width="116" height="28" rx="3" fill="#fff" stroke="#333"/><text x="84.0" y="146.5" font-size="12" text-anchor="middle" >Register</text><polyline points="16,114 16,178 26,178" fill="none" stroke="#333"/><rect x="26" y="164" width="116" height="28" rx="3" fill="#fff" stroke="#333"/><text x="84.0" y="182.5" font-size="12" text-anchor="middle" >Log in / out</text><polyline points="16,114 16,214 26,214" fill="none" stroke="#333"/><rect x="26" y="200" width="116" height="28" rx="3" fill="#fff" stroke="#333"/><text x="84.0" y="218.5" font-size="12" text-anchor="middle" >Hash password</text><polyline points="16,114 16,250 26,250" fill="none" stroke="#333"/><rect x="26" y="236" width="116" height="28" rx="3" fill="#fff" stroke="#333"/><text x="84.0" y="254.5" font-size="12" text-anchor="middle" >Check role</text><polyline points="430,46 430,64 217,64 217,82" fill="none" stroke="#333"/><rect x="150" y="82" width="134" height="32" rx="3" fill="#eee" stroke="#333"/><text x="217.0" y="102.5" font-size="13" text-anchor="middle" >2 Catalogue</text><polyline points="158,114 158,142 168,142" fill="none" stroke="#333"/><rect x="168" y="128" width="116" height="28" rx="3" fill="#fff" stroke="#333"/><text x="226.0" y="146.5" font-size="12" text-anchor="middle" >Categories</text><polyline points="158,114 158,178 168,178" fill="none" stroke="#333"/><rect x="168" y="164" width="116" height="28" rx="3" fill="#fff" stroke="#333"/><text x="226.0" y="182.5" font-size="12" text-anchor="middle" >Product list</text><polyline points="158,114 158,214 168,214" fill="none" stroke="#333"/><rect x="168" y="200" width="116" height="28" rx="3" fill="#fff" stroke="#333"/><text x="226.0" y="218.5" font-size="12" text-anchor="middle" >Search</text><polyline points="158,114 158,250 168,250" fill="none" stroke="#333"/><rect x="168" y="236" width="116" height="28" rx="3" fill="#fff" stroke="#333"/><text x="226.0" y="254.5" font-size="12" text-anchor="middle" >Sort</text><polyline points="430,46 430,64 359,64 359,82" fill="none" stroke="#333"/><rect x="292" y="82" width="134" height="32" rx="3" fill="#eee" stroke="#333"/><text x="359.0" y="102.5" font-size="13" text-anchor="middle" >3 Basket</text><polyline points="300,114 300,142 310,142" fill="none" stroke="#333"/><rect x="310" y="128" width="116" height="28" rx="3" fill="#fff" stroke="#333"/><text x="368.0" y="146.5" font-size="12" text-anchor="middle" >Add item</text><polyline points="300,114 300,178 310,178" fill="none" stroke="#333"/><rect x="310" y="164" width="116" height="28" rx="3" fill="#fff" stroke="#333"/><text x="368.0" y="182.5" font-size="12" text-anchor="middle" >Change quantity</text><polyline points="300,114 300,214 310,214" fill="none" stroke="#333"/><rect x="310" y="200" width="116" height="28" rx="3" fill="#fff" stroke="#333"/><text x="368.0" y="218.5" font-size="12" text-anchor="middle" >Remove item</text><polyline points="300,114 300,250 310,250" fill="none" stroke="#333"/><rect x="310" y="236" width="116" height="28" rx="3" fill="#fff" stroke="#333"/><text x="368.0" y="254.5" font-size="12" text-anchor="middle" >Subtotal</text><polyline points="430,46 430,64 501,64 501,82" fill="none" stroke="#333"/><rect x="434" y="82" width="134" height="32" rx="3" fill="#eee" stroke="#333"/><text x="501.0" y="102.5" font-size="13" text-anchor="middle" >4 Checkout</text><polyline points="442,114 442,142 452,142" fill="none" stroke="#333"/><rect x="452" y="128" width="116" height="28" rx="3" fill="#fff" stroke="#333"/><text x="510.0" y="146.5" font-size="12" text-anchor="middle" >Check postcode</text><polyline points="442,114 442,178 452,178" fill="none" stroke="#333"/><rect x="452" y="164" width="116" height="28" rx="3" fill="#fff" stroke="#333"/><text x="510.0" y="182.5" font-size="12" text-anchor="middle" >Delivery fee</text><polyline points="442,114 442,214 452,214" fill="none" stroke="#333"/><rect x="452" y="200" width="116" height="28" rx="3" fill="#fff" stroke="#333"/><text x="510.0" y="218.5" font-size="12" text-anchor="middle" >Check stock</text><polyline points="442,114 442,250 452,250" fill="none" stroke="#333"/><rect x="452" y="236" width="116" height="28" rx="3" fill="#fff" stroke="#333"/><text x="510.0" y="254.5" font-size="12" text-anchor="middle" >Save order</text><polyline points="430,46 430,64 643,64 643,82" fill="none" stroke="#333"/><rect x="576" y="82" width="134" height="32" rx="3" fill="#eee" stroke="#333"/><text x="643.0" y="102.5" font-size="13" text-anchor="middle" >5 My orders</text><polyline points="584,114 584,142 594,142" fill="none" stroke="#333"/><rect x="594" y="128" width="116" height="28" rx="3" fill="#fff" stroke="#333"/><text x="652.0" y="146.5" font-size="12" text-anchor="middle" >Order list</text><polyline points="584,114 584,178 594,178" fill="none" stroke="#333"/><rect x="594" y="164" width="116" height="28" rx="3" fill="#fff" stroke="#333"/><text x="652.0" y="182.5" font-size="12" text-anchor="middle" >Order status</text><polyline points="430,46 430,64 785,64 785,82" fill="none" stroke="#333"/><rect x="718" y="82" width="134" height="32" rx="3" fill="#eee" stroke="#333"/><text x="785.0" y="102.5" font-size="13" text-anchor="middle" >6 Admin</text><polyline points="726,114 726,142 736,142" fill="none" stroke="#333"/><rect x="736" y="128" width="116" height="28" rx="3" fill="#fff" stroke="#333"/><text x="794.0" y="146.5" font-size="12" text-anchor="middle" >Edit products</text><polyline points="726,114 726,178 736,178" fill="none" stroke="#333"/><rect x="736" y="164" width="116" height="28" rx="3" fill="#fff" stroke="#333"/><text x="794.0" y="182.5" font-size="12" text-anchor="middle" >Update stock</text><polyline points="726,114 726,214 736,214" fill="none" stroke="#333"/><rect x="736" y="200" width="116" height="28" rx="3" fill="#fff" stroke="#333"/><text x="794.0" y="218.5" font-size="12" text-anchor="middle" >Order status</text><polyline points="726,114 726,250 736,250" fill="none" stroke="#333"/><rect x="736" y="236" width="116" height="28" rx="3" fill="#fff" stroke="#333"/><text x="794.0" y="254.5" font-size="12" text-anchor="middle" >Sales summary</text></svg><figcaption>Figure 1: Decomposition of the system</figcaption></figure>
+<table>
+  <tr><th>Module</th><th>Purpose</th><th>Req.</th><th>Why it is separate</th></tr>
+  <tr><td>1 Accounts</td><td>Identify who is using the site and whether they are a customer or staff</td><td>R1, R13, N1</td><td>Security code is in one place, so it only has to be got right once. Modules 4, 5 and 6 depend on it.</td></tr>
+  <tr><td>2 Catalogue</td><td>Show, search and sort products</td><td>R2 to R5</td><td>Only reads data, so it can be built first without the risk of damaging anything.</td></tr>
+  <tr><td>3 Basket</td><td>Hold what the customer wants to buy</td><td>R6</td><td>Temporary data, handled differently from saved orders.</td></tr>
+  <tr><td>4 Checkout</td><td>Apply the shop's rules and save the order</td><td>R7 to R11</td><td>The most complicated part. Keeping it separate means its rules can be tested without any web pages.</td></tr>
+  <tr><td>5 My orders</td><td>Show a customer their own orders</td><td>R12</td><td>Uses orders made by module 4, so it has to come after it.</td></tr>
+  <tr><td>6 Admin</td><td>Let Mr Mehta manage products and orders</td><td>R14 to R16</td><td>A different user with different permissions.</td></tr>
+</table>
+
+<h4>Order of development</h4>
+<p>The modules depend on each other, so this decides the order I will build them in. Each iteration ends with a working program that can be tested.</p>
+<table>
+  <tr><th>Iteration</th><th>Builds</th><th>Needs</th></tr>
+  <tr><td>1</td><td>Database, categories, product list</td><td>Nothing</td></tr>
+  <tr><td>2</td><td>Register, log in, log out</td><td>Iteration 1 (User table)</td></tr>
+  <tr><td>3</td><td>Search, sort, basket</td><td>Iteration 1 (products)</td></tr>
+  <tr><td>4</td><td>Checkout, my orders</td><td>Iterations 2 and 3</td></tr>
+  <tr><td>5</td><td>Admin pages; sales summary if time allows</td><td>Iterations 2 and 4</td></tr>
+</table>
+
+<h3>2.2 Structure of the solution</h3>
+<figure class="wide"><svg viewBox="0 0 860 190" role="img" aria-label="Architecture: browser sends a request to Flask, Flask queries SQLite, rows come back, Flask returns a page" font-family="Arial, Helvetica, sans-serif" fill="#222"><rect x="10" y="50" width="170" height="90" rx="3" fill="#fff" stroke="#333"/><text x="95.0" y="83.5" font-size="13" text-anchor="middle" >Web browser</text><text x="95.0" y="99.5" font-size="13" text-anchor="middle" >HTML and CSS pages</text><text x="95.0" y="115.5" font-size="13" text-anchor="middle" >(phone, tablet, laptop)</text><rect x="290" y="10" width="300" height="170" fill="#f4f4f4" stroke="#333"/><text x="440" y="30" font-size="13" text-anchor="middle" >Flask application (Python)</text><rect x="305" y="42" width="130" height="36" rx="3" fill="#fff" stroke="#333"/><text x="370.0" y="64.5" font-size="13" text-anchor="middle" >Routes</text><rect x="445" y="42" width="130" height="36" rx="3" fill="#fff" stroke="#333"/><text x="510.0" y="64.5" font-size="12" text-anchor="middle" >Templates (Jinja)</text><rect x="305" y="88" width="270" height="36" rx="3" fill="#fff" stroke="#333"/><text x="440.0" y="110.5" font-size="12" text-anchor="middle" >Rules: validation, sort, search, checkout</text><rect x="305" y="134" width="270" height="36" rx="3" fill="#fff" stroke="#333"/><text x="440.0" y="156.5" font-size="13" text-anchor="middle" >Database functions (SQL)</text><rect x="700" y="50" width="150" height="90" rx="3" fill="#fff" stroke="#333"/><text x="775.0" y="83.5" font-size="13" text-anchor="middle" >SQLite database</text><text x="775.0" y="99.5" font-size="13" text-anchor="middle" >shop.db</text><text x="775.0" y="115.5" font-size="13" text-anchor="middle" >six tables</text><polyline points="180,80 290,80" fill="none" stroke="#333" marker-end="url(#arr)"/><text x="235" y="72" font-size="12" text-anchor="middle" >1 request</text><polyline points="290,120 180,120" fill="none" stroke="#333" marker-end="url(#arr)"/><text x="235" y="137" font-size="12" text-anchor="middle" >4 HTML page</text><polyline points="590,80 700,80" fill="none" stroke="#333" marker-end="url(#arr)"/><text x="645" y="72" font-size="12" text-anchor="middle" >2 query</text><polyline points="700,120 590,120" fill="none" stroke="#333" marker-end="url(#arr)"/><text x="645" y="137" font-size="12" text-anchor="middle" >3 rows</text></svg><figcaption>Figure 2: System architecture, showing one page request</figcaption></figure>
+<p>The system has three layers. The <strong>browser</strong> shows pages and sends what the user types. The <strong>Flask application</strong> checks the input, applies the rules and builds the pages. The <strong>database</strong> stores the data. The browser never talks to the database directly, so every request has to pass the checks in the middle layer. This matters because anything in a browser can be changed by the user.</p>
+<p>For example, when a customer searches for "milk", the browser sends the word to a Flask route. Flask reads the products from the database, the search function picks the matches, and a template turns them into a page.</p>
+
+<h4>Files</h4>
+<table>
+  <tr><th>File</th><th>Contents</th><th>Reason</th></tr>
+  <tr><td><code>app.py</code></td><td>Routes: which function runs for each web address</td><td>Kept short. Routes call functions in the other files.</td></tr>
+  <tr><td><code>database.py</code></td><td>Every SQL query</td><td>If a table changes, only this file has to change.</td></tr>
+  <tr><td><code>validation.py</code></td><td>Checks on user input</td><td>The same checks are used on several pages.</td></tr>
+  <tr><td><code>search.py</code>, <code>merge_sort.py</code></td><td>Search and sort algorithms</td><td>Can be tested without running the website.</td></tr>
+  <tr><td><code>checkout_rules.py</code></td><td>Delivery area, fees, minimum order, stock</td><td>The shop's rules are in one place if Mr Mehta changes them.</td></tr>
+  <tr><td><code>schema.sql</code></td><td>Commands that create the tables</td><td>The database can be rebuilt from nothing.</td></tr>
+  <tr><td><code>templates/</code>, <code>static/</code></td><td>HTML pages and the CSS file</td><td>Layout is kept apart from logic.</td></tr>
+</table>
+<p>I chose functions instead of writing my own classes. Each request is short: it reads some rows, does one job and finishes. The long-term data is in the database, so objects would only copy it for a moment.</p>
+
+<h4>Pages</h4>
+<table>
+  <tr><th>Address</th><th>Page</th><th>Who can open it</th></tr>
+  <tr><td><code>/</code></td><td>Products, with category, search and sort</td><td>Everyone</td></tr>
+  <tr><td><code>/register</code>, <code>/login</code>, <code>/logout</code></td><td>Accounts</td><td>Everyone</td></tr>
+  <tr><td><code>/basket</code></td><td>Basket</td><td>Everyone</td></tr>
+  <tr><td><code>/checkout</code>, <code>/checkout/confirm</code></td><td>Checkout and confirmation</td><td>Logged-in customers</td></tr>
+  <tr><td><code>/orders</code></td><td>My orders</td><td>Logged-in customers, own orders only</td></tr>
+  <tr><td><code>/admin/orders</code>, <code>/admin/products</code>, <code>/admin/sales</code></td><td>Admin pages</td><td>Staff only</td></tr>
+</table>
+
+<h3>2.3 Database design</h3>
+<figure class="wide"><svg viewBox="0 0 840 410" role="img" aria-label="Entity relationship diagram: User to CustomerOrder one to many, CustomerOrder to OrderItem one to many, Product to OrderItem one to many, Category to Product one to many" font-family="Arial, Helvetica, sans-serif" fill="#222"><rect x="10" y="10" width="180" height="178" fill="#fff" stroke="#333"/><rect x="10" y="10" width="180" height="26" fill="#e4e4e4" stroke="#333"/><text x="100.0" y="28" font-size="13" text-anchor="middle" font-weight="bold">User</text><text x="18" y="53" font-size="12" text-anchor="start" >UserID  PK</text><text x="18" y="71" font-size="12" text-anchor="start" >FullName</text><text x="18" y="89" font-size="12" text-anchor="start" >Email (unique)</text><text x="18" y="107" font-size="12" text-anchor="start" >PasswordHash</text><text x="18" y="125" font-size="12" text-anchor="start" >Phone</text><text x="18" y="143" font-size="12" text-anchor="start" >Address</text><text x="18" y="161" font-size="12" text-anchor="start" >Postcode</text><text x="18" y="179" font-size="12" text-anchor="start" >Role</text><rect x="330" y="10" width="180" height="178" fill="#fff" stroke="#333"/><rect x="330" y="10" width="180" height="26" fill="#e4e4e4" stroke="#333"/><text x="420.0" y="28" font-size="13" text-anchor="middle" font-weight="bold">CustomerOrder</text><text x="338" y="53" font-size="12" text-anchor="start" >OrderID  PK</text><text x="338" y="71" font-size="12" text-anchor="start" >UserID  FK</text><text x="338" y="89" font-size="12" text-anchor="start" >OrderedAt</text><text x="338" y="107" font-size="12" text-anchor="start" >Method</text><text x="338" y="125" font-size="12" text-anchor="start" >Address</text><text x="338" y="143" font-size="12" text-anchor="start" >Postcode</text><text x="338" y="161" font-size="12" text-anchor="start" >DeliveryFeePence</text><text x="338" y="179" font-size="12" text-anchor="start" >Status</text><rect x="650" y="10" width="180" height="106" fill="#fff" stroke="#333"/><rect x="650" y="10" width="180" height="26" fill="#e4e4e4" stroke="#333"/><text x="740.0" y="28" font-size="13" text-anchor="middle" font-weight="bold">OrderItem</text><text x="658" y="53" font-size="12" text-anchor="start" >OrderID  PK, FK</text><text x="658" y="71" font-size="12" text-anchor="start" >ProductID  PK, FK</text><text x="658" y="89" font-size="12" text-anchor="start" >Quantity</text><text x="658" y="107" font-size="12" text-anchor="start" >UnitPricePence</text><rect x="650" y="220" width="180" height="178" fill="#fff" stroke="#333"/><rect x="650" y="220" width="180" height="26" fill="#e4e4e4" stroke="#333"/><text x="740.0" y="238" font-size="13" text-anchor="middle" font-weight="bold">Product</text><text x="658" y="263" font-size="12" text-anchor="start" >ProductID  PK</text><text x="658" y="281" font-size="12" text-anchor="start" >CategoryID  FK</text><text x="658" y="299" font-size="12" text-anchor="start" >Name</text><text x="658" y="317" font-size="12" text-anchor="start" >PackSize</text><text x="658" y="335" font-size="12" text-anchor="start" >Description</text><text x="658" y="353" font-size="12" text-anchor="start" >PricePence</text><text x="658" y="371" font-size="12" text-anchor="start" >Stock</text><text x="658" y="389" font-size="12" text-anchor="start" >IsActive</text><rect x="330" y="260" width="180" height="70" fill="#fff" stroke="#333"/><rect x="330" y="260" width="180" height="26" fill="#e4e4e4" stroke="#333"/><text x="420.0" y="278" font-size="13" text-anchor="middle" font-weight="bold">Category</text><text x="338" y="303" font-size="12" text-anchor="start" >CategoryID  PK</text><text x="338" y="321" font-size="12" text-anchor="start" >Name (unique)</text><rect x="10" y="260" width="180" height="70" fill="#fff" stroke="#333"/><rect x="10" y="260" width="180" height="26" fill="#e4e4e4" stroke="#333"/><text x="100.0" y="278" font-size="13" text-anchor="middle" font-weight="bold">DeliveryZone</text><text x="18" y="303" font-size="12" text-anchor="start" >District  PK</text><text x="18" y="321" font-size="12" text-anchor="start" >FeePence</text><polyline points="190,60 330,60" fill="none" stroke="#333"/><polyline points="318,60 330,52" fill="none" stroke="#333"/><polyline points="318,60 330,68" fill="none" stroke="#333"/><polyline points="200,54 200,66" fill="none" stroke="#333"/><text x="260" y="52" font-size="12" text-anchor="middle" >places</text><polyline points="510,60 650,60" fill="none" stroke="#333"/><polyline points="638,60 650,52" fill="none" stroke="#333"/><polyline points="638,60 650,68" fill="none" stroke="#333"/><polyline points="520,54 520,66" fill="none" stroke="#333"/><text x="580" y="52" font-size="12" text-anchor="middle" >contains</text><polyline points="740,116 740,220" fill="none" stroke="#333"/><polyline points="740,128 732,116" fill="none" stroke="#333"/><polyline points="740,128 748,116" fill="none" stroke="#333"/><polyline points="734,210 746,210" fill="none" stroke="#333"/><text x="750" y="172" font-size="12" text-anchor="start" >appears in</text><polyline points="510,300 650,300" fill="none" stroke="#333"/><polyline points="638,300 650,292" fill="none" stroke="#333"/><polyline points="638,300 650,308" fill="none" stroke="#333"/><polyline points="520,294 520,306" fill="none" stroke="#333"/><text x="580" y="292" font-size="12" text-anchor="middle" >groups</text><text x="100" y="345" font-size="12" text-anchor="middle" >(looked up at checkout)</text></svg><figcaption>Figure 3: Entity relationship diagram. The forked end of a line means &quot;many&quot;; the single bar means &quot;one&quot;.</figcaption></figure>
+
+<h4>Normalisation</h4>
+<p>I started from one page of Mr Mehta's notebook, which holds everything about an order together, and normalised it.</p>
+<table>
+  <tr><th>Stage</th><th>What I did</th><th>Problem it removes</th></tr>
+  <tr><td>Unnormalised</td><td>Order(OrderID, date, customer name, phone, address, {product, category, quantity, price})</td><td>The products repeat inside one order</td></tr>
+  <tr><td>1NF</td><td>One row for each product in an order, with the key (OrderID, ProductID)</td><td>No repeating groups. But the customer's details are now copied onto every row.</td></tr>
+  <tr><td>2NF</td><td>Moved fields that depend on only part of the key. Order details depend only on OrderID and product details only on ProductID, so each gets its own table. Quantity needs both, so it stays in OrderItem.</td><td>A product's name is stored once, however many orders it is in</td></tr>
+  <tr><td>3NF</td><td>Moved fields that depend on a non-key field. Customer name depends on the customer, not the order, so it goes in User. Category name goes in Category.</td><td>A changed phone number or category name is updated in one place</td></tr>
+</table>
+<p>Two fields look like repeated data but are there on purpose. <strong>OrderItem.UnitPricePence</strong> is the price on the day of the order, and the <strong>address on CustomerOrder</strong> is where that order went. If I used the current price or address, old orders would change whenever Mr Mehta raised a price or a customer moved. The order total is <em>not</em> stored, because it can always be calculated from the items and the fee.</p>
+
+<h4>Data dictionary</h4>
+<table>
+  <tr><th>Table</th><th>Field</th><th>Type</th><th>Rules</th><th>Example</th></tr>
+  <tr><td><strong>User</strong></td><td>UserID</td><td>INTEGER</td><td>Primary key, automatic</td><td>1</td></tr>
+  <tr><td></td><td>FullName</td><td>TEXT</td><td>Required</td><td>Joan K</td></tr>
+  <tr><td></td><td>Email</td><td>TEXT</td><td>Required, unique in any case</td><td>joan@example.com</td></tr>
+  <tr><td></td><td>PasswordHash</td><td>TEXT</td><td>Required</td><td>scrypt:32768:8:1$...</td></tr>
+  <tr><td></td><td>Phone</td><td>TEXT</td><td>Required</td><td>01632 960001</td></tr>
+  <tr><td></td><td>Address, Postcode</td><td>TEXT</td><td>Optional</td><td>1 Example Road, AG1 2BX</td></tr>
+  <tr><td></td><td>Role</td><td>TEXT</td><td>'customer' or 'admin'</td><td>customer</td></tr>
+  <tr><td><strong>Category</strong></td><td>CategoryID</td><td>INTEGER</td><td>Primary key, automatic</td><td>2</td></tr>
+  <tr><td></td><td>Name</td><td>TEXT</td><td>Required, unique</td><td>Bakery</td></tr>
+  <tr><td><strong>Product</strong></td><td>ProductID</td><td>INTEGER</td><td>Primary key, automatic</td><td>3</td></tr>
+  <tr><td></td><td>CategoryID</td><td>INTEGER</td><td>Foreign key to Category</td><td>2</td></tr>
+  <tr><td></td><td>Name, PackSize</td><td>TEXT</td><td>Required</td><td>Wholemeal bread, 800g</td></tr>
+  <tr><td></td><td>Description</td><td>TEXT</td><td>May be blank</td><td>Medium sliced</td></tr>
+  <tr><td></td><td>PricePence</td><td>INTEGER</td><td>More than 0</td><td>135</td></tr>
+  <tr><td></td><td>Stock</td><td>INTEGER</td><td>0 or more</td><td>12</td></tr>
+  <tr><td></td><td>IsActive</td><td>INTEGER</td><td>1 = on sale, 0 = removed</td><td>1</td></tr>
+  <tr><td><strong>DeliveryZone</strong></td><td>District</td><td>TEXT</td><td>Primary key</td><td>AG1</td></tr>
+  <tr><td></td><td>FeePence</td><td>INTEGER</td><td>0 or more</td><td>250</td></tr>
+  <tr><td><strong>CustomerOrder</strong></td><td>OrderID</td><td>INTEGER</td><td>Primary key, automatic</td><td>14</td></tr>
+  <tr><td></td><td>UserID</td><td>INTEGER</td><td>Foreign key to User</td><td>1</td></tr>
+  <tr><td></td><td>OrderedAt</td><td>TEXT</td><td>Set automatically</td><td>2026-12-21 18:05:00</td></tr>
+  <tr><td></td><td>Method</td><td>TEXT</td><td>'delivery' or 'collection'</td><td>delivery</td></tr>
+  <tr><td></td><td>Address, Postcode</td><td>TEXT</td><td>Required for delivery</td><td>1 Example Road, AG1 2BX</td></tr>
+  <tr><td></td><td>DeliveryFeePence</td><td>INTEGER</td><td>0 or more</td><td>250</td></tr>
+  <tr><td></td><td>Status</td><td>TEXT</td><td>One of five statuses</td><td>Received</td></tr>
+  <tr><td><strong>OrderItem</strong></td><td>OrderID</td><td>INTEGER</td><td>Part of primary key; foreign key</td><td>14</td></tr>
+  <tr><td></td><td>ProductID</td><td>INTEGER</td><td>Part of primary key; foreign key</td><td>3</td></tr>
+  <tr><td></td><td>Quantity</td><td>INTEGER</td><td>More than 0</td><td>2</td></tr>
+  <tr><td></td><td>UnitPricePence</td><td>INTEGER</td><td>More than 0</td><td>135</td></tr>
+</table>
+
+<h4>Decisions</h4>
+<ul>
+  <li><strong>Why each table is needed:</strong> User, Product and CustomerOrder are the three main things in the problem. Category stops the same category being spelt two ways. OrderItem is needed because an order has many products and a product is in many orders, and a relational database cannot link many-to-many directly. DeliveryZone lets the area or fee change without changing the code.</li>
+  <li><strong>Prices are whole pence.</strong> Decimals such as 0.1 cannot be stored exactly in binary floating point, so totals could be a penny out (N5).</li>
+  <li><strong>Products are hidden, not deleted.</strong> Deleting a product would break old orders containing it. "Remove" sets IsActive to 0.</li>
+  <li><strong>The order table is called CustomerOrder</strong> because ORDER is a reserved word in SQL.</li>
+</ul>
+
+<h4>Prototype</h4>
+<p>I wrote the design in SQL, created the database and tried to break its rules. All five attempts were refused:</p>
+<pre>Bad data tests (every one should be refused)
+  [PASS] Duplicate email, different case
+         UNIQUE constraint failed: User.Email
+  [PASS] Product in a category that does not exist
+         FOREIGN KEY constraint failed
+  [PASS] Stock below zero
+         CHECK constraint failed: Stock &gt;= 0
+  [PASS] Delivery order with no address
+         CHECK constraint failed: Method = &#x27;collection&#x27; OR (Address IS NOT NULL AND Postcode IS NOT NULL)
+  [PASS] Deleting a product that has been ordered
+         FOREIGN KEY constraint failed</pre>
+<p>SQLite does not enforce foreign keys unless <code>PRAGMA foreign_keys = ON</code> is sent on every connection, so <code>database.py</code> will have one function that opens connections and always does this.</p>
+
+<h3>2.4 Algorithms</h3>
+<p>These are written in pseudocode. Prices are in pence.</p>
+
+<h4>2.4.1 Search</h4>
+<pre>function searchProducts(products, searchText)
+    words = split(searchText.lower)
+    matches = []
+    for each product in products
+        foundAll = true
+        for each word in words
+            if word not in product.name.lower then
+                foundAll = false
+            endif
+        next word
+        if foundAll then
+            matches.append(product)
+        endif
+    next product
+    return matches
+endfunction</pre>
+<p><strong>Justification:</strong> this is a linear search, O(n). Binary search is faster, but it needs a sorted list and an exact value, and "milk" can be anywhere inside a name. With 450 products a linear search is easily fast enough. I considered SQL <code>LIKE '%milk semi%'</code>, but it only finds those words next to each other in that order. Checking each word separately finds "Semi-skimmed milk". A blank search has no words to fail on, so it returns every product.</p>
+
+<h4>2.4.2 Merge sort</h4>
+<pre>function mergeSort(items, field, descending)
+    if items.length &lt;= 1 then
+        return items
+    endif
+    middle = items.length DIV 2
+    left = mergeSort(first half of items, field, descending)
+    right = mergeSort(second half of items, field, descending)
+    return merge(left, right, field, descending)
+endfunction
+
+function merge(left, right, field, descending)
+    result = []
+    i = 0
+    j = 0
+    while i &lt; left.length AND j &lt; right.length
+        if descending then
+            rightFirst = right[j].field &gt; left[i].field
+        else
+            rightFirst = right[j].field &lt; left[i].field
+        endif
+        if rightFirst then
+            result.append(right[j])
+            j = j + 1
+        else
+            result.append(left[i])
+            i = i + 1
+        endif
+    endwhile
+    append whatever is left in left, then in right, to result
+    return result
+endfunction</pre>
+<p><strong>Justification:</strong> merge sort is O(n log n). Bubble and insertion sort are O(n&sup2;) in the worst case: for 450 products that is about 200,000 steps instead of about 4,000. Quick sort is also fast on average but can fall to O(n&sup2;). Merge sort is also <em>stable</em>: if two values are equal the left one is taken first, so products with the same price stay in the order they were in. It uses extra memory for the new lists, which does not matter at this size. Names are compared in lower case.</p>
+<table>
+  <tr><th>Step</th><th>Trace of sorting prices [145, 99, 210, 99]</th></tr>
+  <tr><td>Split</td><td>[145, 99] and [210, 99]</td></tr>
+  <tr><td>Split</td><td>[145] [99] [210] [99]</td></tr>
+  <tr><td>Merge</td><td>[99, 145] and [99, 210]</td></tr>
+  <tr><td>Merge</td><td>[99, 99, 145, 210]</td></tr>
+</table>
+
+<h4>2.4.3 Postcode validation</h4>
+<pre>function validatePostcode(text)
+    compact = text.upper with spaces removed
+    if compact == &quot;&quot; then
+        return error &quot;Enter your postcode&quot;
+    endif
+    inward = last 3 characters of compact
+    outward = the characters before inward
+    if shape(inward) != &quot;DLL&quot; OR shape(outward) not in
+            [&quot;LD&quot;, &quot;LDD&quot;, &quot;LLD&quot;, &quot;LLDD&quot;, &quot;LDL&quot;, &quot;LLDL&quot;] then
+        return error &quot;Enter a valid UK postcode, like AG1 2BX&quot;
+    endif
+    return outward + &quot; &quot; + inward
+endfunction</pre>
+<p>The function <code>shape</code> changes each letter to L, each digit to D and anything else to ?. So "AG1" has the shape "LLD".</p>
+<p><strong>Justification:</strong> I could have used a regular expression, but a list of six shapes is easier to read, explain and check. Customers can type the postcode with or without the space and in small letters. The delivery area is checked separately, after the format, so that the customer gets the right message: one mistake can be fixed and the other cannot.</p>
+
+<h4>2.4.4 Register and log in</h4>
+<pre>procedure register(name, email, phone, password)
+    validate each field
+    if there are errors then
+        show the form again with the errors
+    elseif email is already in User then
+        show &quot;That email is already registered&quot;
+    else
+        save name, email, phone and hash(password) with role &quot;customer&quot;
+        go to login page
+    endif
+endprocedure
+
+procedure login(email, password)
+    user = find User where Email = email
+    if user exists AND hashMatches(user.PasswordHash, password) then
+        clear the session
+        session.userID = user.UserID
+        go to products page
+    else
+        show &quot;Email or password is incorrect&quot;
+    endif
+endprocedure</pre>
+<p><strong>Justification:</strong> a hash cannot be turned back into the password, and a random salt means two people with the same password have different hashes. I will use <code>werkzeug.security</code>, because writing my own security code would be less safe. The login error does not say <em>which</em> part was wrong, so it does not help someone guess which emails are registered. Nobody can register as staff: the admin account is created by a separate setup program.</p>
+
+<h4>2.4.5 Checking permission for admin pages</h4>
+<pre>function requireAdmin()
+    if session.userID does not exist then
+        go to login page
+    endif
+    user = find User where UserID = session.userID
+    if user does not exist OR user.Role != &quot;admin&quot; then
+        go to login page
+    endif
+endfunction</pre>
+<p><strong>Justification:</strong> this runs at the start of <em>every</em> admin page. Hiding the admin links from customers is not enough, because anyone can type the address (SC15).</p>
+
+<h4>2.4.6 Checkout</h4>
+<figure class="wide" style="max-width:560px"><svg viewBox="0 0 600 824" role="img" aria-label="Flowchart of the checkout process" font-family="Arial, Helvetica, sans-serif" fill="#222"><rect x="150" y="8" width="120" height="30" rx="15" fill="#fff" stroke="#333"/><text x="210.0" y="27.5" font-size="13" text-anchor="middle" >Start</text><polyline points="210,38 210,56" fill="none" stroke="#333" marker-end="url(#arr)"/><polygon points="210,56.0 325.0,89 210,122.0 95.0,89" fill="#fff" stroke="#333"/><text x="210" y="93.5" font-size="12" text-anchor="middle" >Logged in?</text><polyline points="325,89 400,89" fill="none" stroke="#333" marker-end="url(#arr)"/><text x="350" y="83" font-size="12" text-anchor="middle" >no</text><rect x="400" y="72" width="180" height="34" rx="3" fill="#fff" stroke="#333"/><text x="490.0" y="93.5" font-size="13" text-anchor="middle" >Go to login page</text><text x="218" y="135" font-size="12" text-anchor="start" >yes</text><polyline points="210,122 210,140" fill="none" stroke="#333" marker-end="url(#arr)"/><polygon points="210,140.0 325.0,173 210,206.0 95.0,173" fill="#fff" stroke="#333"/><text x="210" y="177.5" font-size="12" text-anchor="middle" >Basket empty?</text><polyline points="325,173 400,173" fill="none" stroke="#333" marker-end="url(#arr)"/><text x="350" y="167" font-size="12" text-anchor="middle" >yes</text><rect x="400" y="156" width="180" height="34" rx="3" fill="#fff" stroke="#333"/><text x="490.0" y="177.5" font-size="13" text-anchor="middle" >Show empty basket</text><text x="218" y="219" font-size="12" text-anchor="start" >no</text><polyline points="210,206 210,224" fill="none" stroke="#333" marker-end="url(#arr)"/><rect x="110" y="224" width="200" height="44" rx="3" fill="#fff" stroke="#333"/><text x="210.0" y="242.5" font-size="12" text-anchor="middle" >Check method, postcode,</text><text x="210.0" y="258.5" font-size="12" text-anchor="middle" >minimum order and stock</text><polyline points="210,268 210,286" fill="none" stroke="#333" marker-end="url(#arr)"/><polygon points="210,286.0 325.0,319 210,352.0 95.0,319" fill="#fff" stroke="#333"/><text x="210" y="323.5" font-size="12" text-anchor="middle" >Any errors?</text><polyline points="325,319 400,319" fill="none" stroke="#333" marker-end="url(#arr)"/><text x="350" y="313" font-size="12" text-anchor="middle" >yes</text><rect x="400" y="302" width="180" height="34" rx="3" fill="#fff" stroke="#333"/><text x="490.0" y="323.5" font-size="13" text-anchor="middle" >Show all errors</text><text x="218" y="365" font-size="12" text-anchor="start" >no</text><polyline points="210,352 210,370" fill="none" stroke="#333" marker-end="url(#arr)"/><rect x="110" y="370" width="200" height="44" rx="3" fill="#fff" stroke="#333"/><text x="210.0" y="388.5" font-size="12" text-anchor="middle" >Work out fee and total,</text><text x="210.0" y="404.5" font-size="12" text-anchor="middle" >show confirmation page</text><polyline points="210,414 210,432" fill="none" stroke="#333" marker-end="url(#arr)"/><polygon points="210,432.0 325.0,465 210,498.0 95.0,465" fill="#fff" stroke="#333"/><text x="210" y="469.5" font-size="12" text-anchor="middle" >Customer confirms?</text><polyline points="325,465 400,465" fill="none" stroke="#333" marker-end="url(#arr)"/><text x="350" y="459" font-size="12" text-anchor="middle" >no</text><rect x="400" y="448" width="180" height="34" rx="3" fill="#fff" stroke="#333"/><text x="490.0" y="469.5" font-size="13" text-anchor="middle" >Back to basket</text><text x="218" y="511" font-size="12" text-anchor="start" >yes</text><polyline points="210,498 210,516" fill="none" stroke="#333" marker-end="url(#arr)"/><rect x="110" y="516" width="200" height="44" rx="3" fill="#fff" stroke="#333"/><text x="210.0" y="534.5" font-size="12" text-anchor="middle" >Begin transaction,</text><text x="210.0" y="550.5" font-size="12" text-anchor="middle" >check stock again</text><polyline points="210,560 210,578" fill="none" stroke="#333" marker-end="url(#arr)"/><polygon points="210,578.0 325.0,611 210,644.0 95.0,611" fill="#fff" stroke="#333"/><text x="210" y="615.5" font-size="12" text-anchor="middle" >Still in stock?</text><polyline points="325,611 400,611" fill="none" stroke="#333" marker-end="url(#arr)"/><text x="350" y="605" font-size="12" text-anchor="middle" >no</text><rect x="400" y="594" width="180" height="34" rx="3" fill="#fff" stroke="#333"/><text x="490.0" y="615.5" font-size="13" text-anchor="middle" >Undo, name the item</text><text x="218" y="657" font-size="12" text-anchor="start" >yes</text><polyline points="210,644 210,662" fill="none" stroke="#333" marker-end="url(#arr)"/><rect x="110" y="662" width="200" height="44" rx="3" fill="#fff" stroke="#333"/><text x="210.0" y="680.5" font-size="12" text-anchor="middle" >Save order and items,</text><text x="210.0" y="696.5" font-size="12" text-anchor="middle" >reduce stock, commit</text><polyline points="210,706 210,724" fill="none" stroke="#333" marker-end="url(#arr)"/><rect x="110" y="724" width="200" height="44" rx="3" fill="#fff" stroke="#333"/><text x="210.0" y="742.5" font-size="12" text-anchor="middle" >Empty basket, show</text><text x="210.0" y="758.5" font-size="12" text-anchor="middle" >order number</text><polyline points="210,768 210,786" fill="none" stroke="#333" marker-end="url(#arr)"/><rect x="150" y="786" width="120" height="30" rx="15" fill="#fff" stroke="#333"/><text x="210.0" y="805.5" font-size="13" text-anchor="middle" >End</text></svg><figcaption>Figure 4: Checkout flowchart</figcaption></figure>
+<pre>function checkOrder(basket, method, postcode)
+    errors = []
+    for each item in basket
+        if item.quantity &gt; item.stock then
+            errors.append(&quot;Only &quot; + item.stock + &quot; of &quot; + item.name + &quot; in stock&quot;)
+        endif
+    next item
+    if method == &quot;delivery&quot; then
+        check postcode format, then check its district is in DeliveryZone
+        if subtotal(basket) &lt; 500 then
+            errors.append(&quot;The minimum order for delivery is £5.00&quot;)
+        endif
+    endif
+    return errors
+endfunction
+
+function deliveryFee(subtotal, method, district)
+    if method == &quot;collection&quot; OR subtotal &gt;= 2000 then
+        return 0
+    else
+        return FeePence from DeliveryZone for district
+    endif
+endfunction
+
+function placeOrder(user, basket, method, address, postcode, fee)
+    begin transaction
+    insert CustomerOrder with status &quot;Received&quot;
+    for each item in basket
+        update Product set Stock = Stock - item.quantity
+            where ProductID = item.productID AND Stock &gt;= item.quantity
+        if no row was changed then
+            undo transaction
+            return error naming the item
+        endif
+        insert OrderItem with the current price
+    next item
+    commit transaction
+    return OrderID
+endfunction</pre>
+<p><strong>Justification:</strong></p>
+<ul>
+  <li><strong>All the errors are collected</strong> and shown together, so the customer does not fix one only to be told about another.</li>
+  <li><strong>Stock is checked twice.</strong> Someone else could buy the last item while a customer is reading the confirmation page. The condition <code>Stock &gt;= quantity</code> inside the update means stock can never go below zero.</li>
+  <li><strong>A transaction is used</strong> so that either everything is saved or nothing is. Without it, a failure half-way could reduce stock for an order that does not exist. This is atomicity from the ACID rules.</li>
+</ul>
+
+<h4>2.4.7 How the algorithms form a complete solution</h4>
+<p>Following one customer from start to finish uses every algorithm, and each one's output is the next one's input:</p>
+<ol>
+  <li><strong>Search</strong> and <strong>merge sort</strong> turn the product table into the list the customer sees (P3).</li>
+  <li>Quantity validation lets only whole numbers into the <strong>basket</strong> (P4).</li>
+  <li><strong>Log in</strong> provides the UserID that the order needs.</li>
+  <li><strong>Postcode validation</strong> provides the district, which the <strong>fee</strong> function needs.</li>
+  <li><strong>Check order</strong> and <strong>place order</strong> use the basket, user, district and fee to save the order and reduce stock (P1, P2).</li>
+  <li><strong>Permission checking</strong> lets only staff see the saved order and change its status, which the customer then sees in My orders.</li>
+</ol>
+
+<h3>2.5 User interface and usability</h3>
+<p>I designed for a phone first, because 71% of customers would use one. On a wider screen the products are shown in several columns.</p>
+<div class="screens"><figure><svg viewBox="0 0 220 400" role="img" aria-label="Wireframe: Products" font-family="Arial, Helvetica, sans-serif" fill="#222"><rect x="2" y="2" width="216" height="396" rx="10" fill="#fff" stroke="#333" stroke-width="2"/><rect x="2" y="14" width="216" height="30" fill="#e4e4e4"/><text x="12" y="34" font-size="13" text-anchor="start" font-weight="bold">Greenway</text><text x="208" y="34" font-size="12" text-anchor="end" >Basket (3)</text><text x="12" y="65" font-size="12" text-anchor="start" >Search products</text><rect x="12" y="70" width="196" height="24" fill="#fff" stroke="#777"/><text x="18" y="86" font-size="12" text-anchor="start" fill="#555">milk</text><text x="12" y="114" font-size="12" text-anchor="start" >All | Fresh | Bakery | Drinks</text><text x="12" y="134" font-size="12" text-anchor="start" >Sort by</text><text x="208" y="134" font-size="12" text-anchor="end" >Price, low to high v</text><rect x="12" y="142" width="196" height="46" fill="#fff" stroke="#999"/><text x="18" y="159" font-size="12" text-anchor="start" font-weight="bold">Semi-skimmed milk, 2 pints</text><text x="18" y="178" font-size="12" text-anchor="start" >£1.45  In stock</text><text x="202" y="178" font-size="12" text-anchor="end" >[ Add ]</text><rect x="12" y="194" width="196" height="46" fill="#fff" stroke="#999"/><text x="18" y="211" font-size="12" text-anchor="start" font-weight="bold">Milk chocolate bar, 100g</text><text x="18" y="230" font-size="12" text-anchor="start" >£1.50  In stock</text><text x="202" y="230" font-size="12" text-anchor="end" >[ Add ]</text><rect x="12" y="246" width="196" height="46" fill="#fff" stroke="#999"/><text x="18" y="263" font-size="12" text-anchor="start" font-weight="bold">Whole milk, 4 pints</text><text x="18" y="282" font-size="12" text-anchor="start" >£2.10</text><text x="202" y="282" font-size="12" text-anchor="end" >Out of stock</text></svg><figcaption>Screen 1: Products</figcaption></figure><figure><svg viewBox="0 0 220 400" role="img" aria-label="Wireframe: Register" font-family="Arial, Helvetica, sans-serif" fill="#222"><rect x="2" y="2" width="216" height="396" rx="10" fill="#fff" stroke="#333" stroke-width="2"/><rect x="2" y="14" width="216" height="30" fill="#e4e4e4"/><text x="12" y="34" font-size="13" text-anchor="start" font-weight="bold">Greenway</text><text x="208" y="34" font-size="12" text-anchor="end" >Basket (3)</text><text x="12" y="68" font-size="15" text-anchor="start" font-weight="bold">Create an account</text><text x="12" y="91" font-size="12" text-anchor="start" >Full name</text><rect x="12" y="96" width="196" height="24" fill="#fff" stroke="#777"/><text x="18" y="112" font-size="12" text-anchor="start" fill="#555"></text><text x="12" y="139" font-size="12" text-anchor="start" >Email</text><rect x="12" y="144" width="196" height="24" fill="#fff" stroke="#777"/><text x="18" y="160" font-size="12" text-anchor="start" fill="#555"></text><text x="12" y="187" font-size="12" text-anchor="start" >Phone</text><rect x="12" y="192" width="196" height="24" fill="#fff" stroke="#777"/><text x="18" y="208" font-size="12" text-anchor="start" fill="#555"></text><text x="12" y="235" font-size="12" text-anchor="start" >Password (8 or more characters)</text><rect x="12" y="240" width="196" height="24" fill="#fff" stroke="#777"/><text x="18" y="256" font-size="12" text-anchor="start" fill="#555"></text><rect x="12" y="272" width="196" height="30" rx="3" fill="#444"/><text x="110" y="292" font-size="13" text-anchor="middle" fill="#fff">Create account</text><text x="12" y="322" font-size="12" text-anchor="start" >Already registered? Log in</text></svg><figcaption>Screen 2: Register</figcaption></figure><figure><svg viewBox="0 0 220 400" role="img" aria-label="Wireframe: Basket" font-family="Arial, Helvetica, sans-serif" fill="#222"><rect x="2" y="2" width="216" height="396" rx="10" fill="#fff" stroke="#333" stroke-width="2"/><rect x="2" y="14" width="216" height="30" fill="#e4e4e4"/><text x="12" y="34" font-size="13" text-anchor="start" font-weight="bold">Greenway</text><text x="208" y="34" font-size="12" text-anchor="end" >Basket (3)</text><text x="12" y="68" font-size="15" text-anchor="start" font-weight="bold">Your basket</text><rect x="12" y="80" width="196" height="46" fill="#fff" stroke="#999"/><text x="18" y="97" font-size="12" text-anchor="start" font-weight="bold">Semi-skimmed milk, 2 pints</text><text x="18" y="116" font-size="12" text-anchor="start" >Qty [ 2 ]  Remove</text><text x="202" y="116" font-size="12" text-anchor="end" >£2.90</text><rect x="12" y="132" width="196" height="46" fill="#fff" stroke="#999"/><text x="18" y="149" font-size="12" text-anchor="start" font-weight="bold">Wholemeal bread, 800g</text><text x="18" y="168" font-size="12" text-anchor="start" >Qty [ 1 ]  Remove</text><text x="202" y="168" font-size="12" text-anchor="end" >£1.35</text><text x="12" y="196" font-size="12" text-anchor="start" >Subtotal</text><text x="208" y="196" font-size="12" text-anchor="end" >£4.25</text><text x="12" y="216" font-size="12" text-anchor="start" >Add £0.75 more for delivery</text><rect x="12" y="224" width="196" height="30" rx="3" fill="#444"/><text x="110" y="244" font-size="13" text-anchor="middle" fill="#fff">Update basket</text><rect x="12" y="262" width="196" height="30" rx="3" fill="#444"/><text x="110" y="282" font-size="13" text-anchor="middle" fill="#fff">Go to checkout</text></svg><figcaption>Screen 3: Basket</figcaption></figure><figure><svg viewBox="0 0 220 400" role="img" aria-label="Wireframe: Checkout" font-family="Arial, Helvetica, sans-serif" fill="#222"><rect x="2" y="2" width="216" height="396" rx="10" fill="#fff" stroke="#333" stroke-width="2"/><rect x="2" y="14" width="216" height="30" fill="#e4e4e4"/><text x="12" y="34" font-size="13" text-anchor="start" font-weight="bold">Greenway</text><text x="208" y="34" font-size="12" text-anchor="end" >Basket (4)</text><text x="12" y="68" font-size="15" text-anchor="start" font-weight="bold">Checkout</text><text x="12" y="92" font-size="12" text-anchor="start" >(o) Delivery   ( ) Collection</text><text x="12" y="111" font-size="12" text-anchor="start" >Address</text><rect x="12" y="116" width="196" height="24" fill="#fff" stroke="#777"/><text x="18" y="132" font-size="12" text-anchor="start" fill="#555"></text><text x="12" y="159" font-size="12" text-anchor="start" >Postcode</text><rect x="12" y="164" width="196" height="24" fill="#fff" stroke="#777"/><text x="18" y="180" font-size="12" text-anchor="start" fill="#555">AG9 1AA</text><text x="12" y="208" font-size="12" text-anchor="start" >! Sorry, we do not deliver to</text><text x="12" y="228" font-size="12" text-anchor="start" >  that postcode</text><rect x="12" y="236" width="196" height="30" rx="3" fill="#444"/><text x="110" y="256" font-size="13" text-anchor="middle" fill="#fff">Review order</text></svg><figcaption>Screen 4: Checkout</figcaption></figure><figure><svg viewBox="0 0 220 400" role="img" aria-label="Wireframe: Confirm order" font-family="Arial, Helvetica, sans-serif" fill="#222"><rect x="2" y="2" width="216" height="396" rx="10" fill="#fff" stroke="#333" stroke-width="2"/><rect x="2" y="14" width="216" height="30" fill="#e4e4e4"/><text x="12" y="34" font-size="13" text-anchor="start" font-weight="bold">Greenway</text><text x="208" y="34" font-size="12" text-anchor="end" >Basket (4)</text><text x="12" y="68" font-size="15" text-anchor="start" font-weight="bold">Check your order</text><text x="12" y="92" font-size="12" text-anchor="start" >2 x Semi-skimmed milk</text><text x="208" y="92" font-size="12" text-anchor="end" >£2.90</text><text x="12" y="112" font-size="12" text-anchor="start" >2 x Free range eggs</text><text x="208" y="112" font-size="12" text-anchor="end" >£4.20</text><text x="12" y="132" font-size="12" text-anchor="start" >Delivery</text><text x="208" y="132" font-size="12" text-anchor="end" >£2.50</text><text x="12" y="152" font-size="12" text-anchor="start" >Total to pay</text><text x="208" y="152" font-size="12" text-anchor="end" >£9.60</text><text x="12" y="172" font-size="12" text-anchor="start" >Deliver to: AG1 2BX</text><text x="12" y="192" font-size="12" text-anchor="start" >Pay when it arrives</text><rect x="12" y="200" width="196" height="30" rx="3" fill="#444"/><text x="110" y="220" font-size="13" text-anchor="middle" fill="#fff">Place order</text><text x="12" y="250" font-size="12" text-anchor="start" >Go back and change</text></svg><figcaption>Screen 5: Confirm order</figcaption></figure><figure><svg viewBox="0 0 220 400" role="img" aria-label="Wireframe: My orders" font-family="Arial, Helvetica, sans-serif" fill="#222"><rect x="2" y="2" width="216" height="396" rx="10" fill="#fff" stroke="#333" stroke-width="2"/><rect x="2" y="14" width="216" height="30" fill="#e4e4e4"/><text x="12" y="34" font-size="13" text-anchor="start" font-weight="bold">Greenway</text><text x="208" y="34" font-size="12" text-anchor="end" >Basket (0)</text><text x="12" y="68" font-size="15" text-anchor="start" font-weight="bold">My orders</text><rect x="12" y="80" width="196" height="46" fill="#fff" stroke="#999"/><text x="18" y="97" font-size="12" text-anchor="start" font-weight="bold">Order 14, 21 Dec</text><text x="18" y="116" font-size="12" text-anchor="start" >Out for delivery</text><text x="202" y="116" font-size="12" text-anchor="end" >£9.60</text><rect x="12" y="132" width="196" height="46" fill="#fff" stroke="#999"/><text x="18" y="149" font-size="12" text-anchor="start" font-weight="bold">Order 9, 18 Dec</text><text x="18" y="168" font-size="12" text-anchor="start" >Completed</text><text x="202" y="168" font-size="12" text-anchor="end" >£12.35</text><rect x="12" y="184" width="196" height="46" fill="#fff" stroke="#999"/><text x="18" y="201" font-size="12" text-anchor="start" font-weight="bold">Order 3, 14 Dec</text><text x="18" y="220" font-size="12" text-anchor="start" >Completed</text><text x="202" y="220" font-size="12" text-anchor="end" >£7.80</text></svg><figcaption>Screen 6: My orders</figcaption></figure><figure><svg viewBox="0 0 220 400" role="img" aria-label="Wireframe: Admin: orders" font-family="Arial, Helvetica, sans-serif" fill="#222"><rect x="2" y="2" width="216" height="396" rx="10" fill="#fff" stroke="#333" stroke-width="2"/><rect x="2" y="14" width="216" height="30" fill="#e4e4e4"/><text x="12" y="34" font-size="13" text-anchor="start" font-weight="bold">Greenway</text><text x="208" y="34" font-size="12" text-anchor="end" >Log out</text><text x="12" y="66" font-size="12" text-anchor="start" >Orders | Products | Sales</text><text x="12" y="88" font-size="15" text-anchor="start" font-weight="bold">Orders to do (2)</text><rect x="12" y="100" width="196" height="46" fill="#fff" stroke="#999"/><text x="18" y="117" font-size="12" text-anchor="start" font-weight="bold">14  Joan K, AG1 2BX</text><text x="18" y="136" font-size="12" text-anchor="start" >01632 960001</text><text x="202" y="136" font-size="12" text-anchor="end" >Delivery</text><text x="12" y="164" font-size="12" text-anchor="start" >Received</text><text x="208" y="164" font-size="12" text-anchor="end" >[ Mark as packed ]</text><rect x="12" y="172" width="196" height="46" fill="#fff" stroke="#999"/><text x="18" y="189" font-size="12" text-anchor="start" font-weight="bold">13  Sam T</text><text x="18" y="208" font-size="12" text-anchor="start" >01632 960002</text><text x="202" y="208" font-size="12" text-anchor="end" >Collection</text><text x="12" y="236" font-size="12" text-anchor="start" >Packed</text><text x="208" y="236" font-size="12" text-anchor="end" >[ Ready to collect ]</text><text x="12" y="256" font-size="12" text-anchor="start" >Show completed orders</text></svg><figcaption>Screen 7: Admin: orders</figcaption></figure><figure><svg viewBox="0 0 220 400" role="img" aria-label="Wireframe: Admin: edit product" font-family="Arial, Helvetica, sans-serif" fill="#222"><rect x="2" y="2" width="216" height="396" rx="10" fill="#fff" stroke="#333" stroke-width="2"/><rect x="2" y="14" width="216" height="30" fill="#e4e4e4"/><text x="12" y="34" font-size="13" text-anchor="start" font-weight="bold">Greenway</text><text x="208" y="34" font-size="12" text-anchor="end" >Log out</text><text x="12" y="66" font-size="12" text-anchor="start" >Orders | Products | Sales</text><text x="12" y="85" font-size="12" text-anchor="start" >Name</text><rect x="12" y="90" width="196" height="24" fill="#fff" stroke="#777"/><text x="18" y="106" font-size="12" text-anchor="start" fill="#555">Semi-skimmed milk</text><text x="12" y="133" font-size="12" text-anchor="start" >Pack size</text><rect x="12" y="138" width="196" height="24" fill="#fff" stroke="#777"/><text x="18" y="154" font-size="12" text-anchor="start" fill="#555">2 pints</text><text x="12" y="181" font-size="12" text-anchor="start" >Price (£)</text><rect x="12" y="186" width="196" height="24" fill="#fff" stroke="#777"/><text x="18" y="202" font-size="12" text-anchor="start" fill="#555">1.45</text><text x="12" y="229" font-size="12" text-anchor="start" >Stock</text><rect x="12" y="234" width="196" height="24" fill="#fff" stroke="#777"/><text x="18" y="250" font-size="12" text-anchor="start" fill="#555">20</text><rect x="12" y="266" width="196" height="30" rx="3" fill="#444"/><text x="110" y="286" font-size="13" text-anchor="middle" fill="#fff">Save changes</text><text x="12" y="316" font-size="12" text-anchor="start" >Remove from shop</text></svg><figcaption>Screen 8: Admin: edit product</figcaption></figure></div>
+<table>
+  <tr><th>Usability feature</th><th>Screens</th><th>Why</th></tr>
+  <tr><td>Search box at the top of the products page</td><td>1</td><td>The fastest way to a known item. Search was the second most wanted feature (25%).</td></tr>
+  <tr><td>"In stock" or "Out of stock" in words, with no Add button if out of stock</td><td>1</td><td>Most wanted feature (42%). Words are used, not just colour, for people who are colour-blind.</td></tr>
+  <tr><td>Basket count at the top of every page</td><td>1 to 6</td><td>Customers always know an item was added (U3).</td></tr>
+  <tr><td>Text of at least 16px, dark on white, with large buttons</td><td>All</td><td>For older customers such as Mrs K (U2). Buttons at least 44px high are easier to tap.</td></tr>
+  <tr><td>A label above every box</td><td>2, 4, 8</td><td>Hints inside a box disappear when you start typing.</td></tr>
+  <tr><td>Errors next to the box, in plain English, keeping what was typed</td><td>2, 4, 8</td><td>The user can see what to fix and does not have to start again (N3).</td></tr>
+  <tr><td>Message saying how much more is needed for delivery</td><td>3</td><td>The customer finds out before checkout, not after.</td></tr>
+  <tr><td>Confirmation page with the full total</td><td>5</td><td>Mrs K worries about pressing the wrong button (U4).</td></tr>
+  <tr><td>One large button for the next status</td><td>7</td><td>Mr Mehta asked for it to be simple. He cannot choose a wrong status by mistake (U5).</td></tr>
+  <tr><td>Price typed in pounds</td><td>8</td><td>It is natural for Mr Mehta. The program converts it to pence.</td></tr>
+</table>
+
+<h4>Design review with Mr Mehta</h4>
+<p>I showed Mr Mehta the wireframes on 20 December (Appendix D). He was happy with the layout and asked for three changes, which are included in the design above:</p>
+<table>
+  <tr><th>What he said</th><th>Change made</th></tr>
+  <tr><td>He needs to phone a customer if there is a problem with an order.</td><td>Added Phone to the User table, the register page and the admin orders page.</td></tr>
+  <tr><td>"I only want to see what I've still got to do."</td><td>The admin page shows unfinished orders first. Completed orders are behind a link. This replaces "newest first" in R15.</td></tr>
+  <tr><td>He was worried about removing a product by accident.</td><td>Removing a product asks for confirmation, and it can be put back because it is only hidden.</td></tr>
+</table>
+
+<h3>2.6 Key variables and data structures</h3>
+<table>
+  <tr><th>Name</th><th>Type</th><th>Purpose</th><th>Why this type</th></tr>
+  <tr><td><code>session["user_id"]</code></td><td>Integer</td><td>Who is logged in</td><td>Only the ID is kept. The role is read from the database each time, so it is always up to date.</td></tr>
+  <tr><td><code>session["basket"]</code></td><td>Dictionary: product ID to quantity</td><td>The basket before checkout</td><td>Finds a product directly by its key, and a product cannot be in it twice. Prices are <em>not</em> kept here, so they are always the current ones.</td></tr>
+  <tr><td><code>products</code></td><td>List of dictionaries</td><td>Rows read from the database</td><td>A list keeps its order, which sorting needs. Field names such as <code>product["name"]</code> are clearer than positions.</td></tr>
+  <tr><td><code>errors</code></td><td>List of strings</td><td>Problems found at checkout</td><td>There may be none or several. An empty list means the order is fine.</td></tr>
+  <tr><td><code>price_pence</code>, <code>subtotal</code>, <code>fee</code></td><td>Integer</td><td>Money</td><td>Exact, unlike real numbers.</td></tr>
+  <tr><td><code>OUTWARD_SHAPES</code></td><td>Set of strings</td><td>Valid postcode patterns</td><td>Checking whether a value is in a set is fast, and the order does not matter.</td></tr>
+  <tr><td><code>FREE_DELIVERY_PENCE</code>, <code>MINIMUM_DELIVERY_PENCE</code></td><td>Integer constants</td><td>The shop's rules</td><td>Named once at the top of the file, so a change is made in one place.</td></tr>
+</table>
+<p>The basket is kept in the session, not a database table, because it is temporary and customers can fill it before logging in. Flask signs the session so that it cannot be changed by the user, but it can be read, so nothing secret is put in it.</p>
+
+<h3>2.7 Validation and error handling</h3>
+<table>
+  <tr><th>Input</th><th>Checks</th><th>Message</th></tr>
+  <tr><td>Full name, phone, address</td><td>Presence</td><td>Enter your name (and so on)</td></tr>
+  <tr><td>Email</td><td>Presence; format: one @ with a dot after it; not already used</td><td>Enter an email address like name@example.com</td></tr>
+  <tr><td>Password</td><td>Length: at least 8</td><td>Password must be at least 8 characters</td></tr>
+  <tr><td>Quantity</td><td>Type: whole number; range: 1 to 99</td><td>Quantity must be from 1 to 99</td></tr>
+  <tr><td>Postcode</td><td>Presence; format; in a delivery district</td><td>Enter a valid UK postcode, like AG1 2BX</td></tr>
+  <tr><td>Price (admin)</td><td>Type: pounds and pence; range: more than 0</td><td>Enter a price like 1.45</td></tr>
+  <tr><td>Stock (admin)</td><td>Type: whole number; range: 0 or more</td><td>Stock must be 0 or more</td></tr>
+</table>
+<p>The checks are done on the server, because checks in the browser can be switched off. The database constraints are a second line of defence.</p>
+<table>
+  <tr><th>What could go wrong</th><th>How it is handled</th></tr>
+  <tr><td>Address for a product or order that does not exist</td><td>A "page not found" page with a link back to the shop</td></tr>
+  <tr><td>Customer types another customer's order number</td><td>Treated as not found, because every query also checks the UserID</td></tr>
+  <tr><td>Product is removed while it is in someone's basket</td><td>It is taken out of the basket and the customer is told</td></tr>
+  <tr><td>Database cannot be opened, or a query fails</td><td>Any transaction is undone, the details are logged, and the user sees a simple error page</td></tr>
+  <tr><td>Text containing SQL</td><td>Treated as ordinary text, because every query uses parameters (N2)</td></tr>
+  <tr><td>Text containing HTML</td><td>Shown as text, because Jinja escapes it</td></tr>
+</table>
+
+<h3>2.8 Hardware and software</h3>
+<p>The choices in section 1.7.4 have not changed: Python 3.12, Flask 3.1, SQLite, VS Code, DB Browser for SQLite and Git, on an ordinary laptop. The only library to install is Flask, which includes Jinja and Werkzeug. Python, Flask and SQLite run on Windows, macOS and Linux, so the system will run on the shop's laptop.</p>
+
+<h3>2.9 Test plan</h3>
+<p>Testing happens at three points: each algorithm on its own, each iteration when it is finished, and the whole system at the end. I chose four kinds of data: <strong>normal</strong> data that should work, <strong>boundary</strong> data on each side of a limit, where mistakes such as using &gt; instead of &gt;= show up, <strong>erroneous</strong> data that should be rejected, and <strong>blank</strong> data.</p>
+
+<h4>2.9.1 Algorithm tests</h4>
+<p>The search and sort tests use four products: Semi-skimmed milk (145p), Apples (99p), Bananas (99p) and Milk chocolate bar (150p). Apples and Bananas have the same price so that the tests check the sort is stable.</p>
+<table>
+  <tr><th>ID</th><th>SC</th><th>Part</th><th>Input</th><th>Type</th><th>Expected result</th><th>Why this data</th></tr>
+  <tr><td>A1</td><td>SC6</td><td>search</td><td>MILK</td><td>Normal</td><td>Semi-skimmed milk; Milk chocolate bar</td><td>Capitals must not matter</td></tr>
+  <tr><td>A2</td><td>SC6</td><td>search</td><td>mil</td><td>Normal</td><td>Semi-skimmed milk; Milk chocolate bar</td><td>Part of a word must match</td></tr>
+  <tr><td>A3</td><td>SC6</td><td>search</td><td>milk semi</td><td>Normal</td><td>Semi-skimmed milk</td><td>Words may be typed in any order</td></tr>
+  <tr><td>A4</td><td>SC6</td><td>search</td><td>zzz</td><td>Erroneous</td><td>(none)</td><td>No match must not cause an error</td></tr>
+  <tr><td>A5</td><td>SC6</td><td>search</td><td>(blank)</td><td>Boundary</td><td>Semi-skimmed milk; Apples; Bananas; Milk chocolate bar</td><td>Blank search shows everything</td></tr>
+  <tr><td>A6</td><td>SC7</td><td>sort</td><td>price_pence up</td><td>Normal</td><td>Apples; Bananas; Semi-skimmed milk; Milk chocolate bar</td><td>Two equal prices must keep their order</td></tr>
+  <tr><td>A7</td><td>SC7</td><td>sort</td><td>price_pence down</td><td>Normal</td><td>Milk chocolate bar; Semi-skimmed milk; Apples; Bananas</td><td>Two equal prices must keep their order</td></tr>
+  <tr><td>A8</td><td>SC7</td><td>sort</td><td>name up</td><td>Normal</td><td>Apples; Bananas; Milk chocolate bar; Semi-skimmed milk</td><td>Alphabetical order</td></tr>
+  <tr><td>A9</td><td>SC9</td><td>quantity</td><td>1</td><td>Boundary</td><td>1</td><td>Smallest allowed</td></tr>
+  <tr><td>A10</td><td>SC9</td><td>quantity</td><td>99</td><td>Boundary</td><td>99</td><td>Largest allowed</td></tr>
+  <tr><td>A11</td><td>SC9</td><td>quantity</td><td>0</td><td>Boundary</td><td>Quantity must be from 1 to 99</td><td>Just below the range</td></tr>
+  <tr><td>A12</td><td>SC9</td><td>quantity</td><td>100</td><td>Boundary</td><td>Quantity must be from 1 to 99</td><td>Just above the range</td></tr>
+  <tr><td>A13</td><td>SC9</td><td>quantity</td><td>-1</td><td>Erroneous</td><td>Quantity must be a whole number</td><td>Negative number</td></tr>
+  <tr><td>A14</td><td>SC9</td><td>quantity</td><td>abc</td><td>Erroneous</td><td>Quantity must be a whole number</td><td>Wrong data type</td></tr>
+  <tr><td>A15</td><td>SC9</td><td>quantity</td><td>1000</td><td>Erroneous</td><td>Quantity must be from 1 to 99</td><td>Far above the range</td></tr>
+  <tr><td>A16</td><td>SC10</td><td>postcode</td><td>AG1 2BX</td><td>Normal</td><td>accepted</td><td>Valid and in the area</td></tr>
+  <tr><td>A17</td><td>SC10</td><td>postcode</td><td>ag2 4dt</td><td>Normal</td><td>accepted</td><td>Small letters must be accepted</td></tr>
+  <tr><td>A18</td><td>SC10</td><td>postcode</td><td>AG9 1AA</td><td>Erroneous</td><td>Sorry, we do not deliver to that postcode</td><td>Valid format but outside the area</td></tr>
+  <tr><td>A19</td><td>SC10</td><td>postcode</td><td>12345</td><td>Erroneous</td><td>Enter a valid UK postcode, like AG1 2BX</td><td>Wrong format</td></tr>
+  <tr><td>A20</td><td>SC10</td><td>postcode</td><td>(blank)</td><td>Erroneous</td><td>Enter your postcode</td><td>Empty field</td></tr>
+  <tr><td>A21</td><td>SC11</td><td>fee (subtotal in pence)</td><td>500</td><td>Boundary</td><td>250</td><td>Smallest delivery order</td></tr>
+  <tr><td>A22</td><td>SC11</td><td>minimum (subtotal in pence)</td><td>499</td><td>Boundary</td><td>The minimum order for delivery is £5.00</td><td>1p below the minimum</td></tr>
+  <tr><td>A23</td><td>SC11</td><td>minimum (subtotal in pence)</td><td>500</td><td>Boundary</td><td>accepted</td><td>Exactly the minimum</td></tr>
+  <tr><td>A24</td><td>SC11</td><td>fee (subtotal in pence)</td><td>1999</td><td>Boundary</td><td>250</td><td>1p below free delivery</td></tr>
+  <tr><td>A25</td><td>SC11</td><td>fee (subtotal in pence)</td><td>2000</td><td>Boundary</td><td>0</td><td>Exactly free delivery</td></tr>
+  <tr><td>A26</td><td>SC12</td><td>stock (wanted of available)</td><td>3 of 2</td><td>Erroneous</td><td>Only 2 of Free range eggs in stock</td><td>One more than the stock</td></tr>
+  <tr><td>A27</td><td>SC12</td><td>stock (wanted of available)</td><td>2 of 2</td><td>Boundary</td><td>accepted</td><td>Exactly the stock</td></tr>
+</table>
+<p>I ran these tests on my prototype functions and all 27 passed. They are stored in a file, so I can run them again after every change during development.</p>
+
+<h4>2.9.2 Tests for each iteration</h4>
+<table>
+  <tr><th>ID</th><th>Iter.</th><th>SC</th><th>Test</th><th>Expected result</th><th>Why</th></tr>
+  <tr><td>B1</td><td>1</td><td>SC4</td><td>Open each category</td><td>Only that category's products, with price and size, matching the database</td><td>Checks the query and the price format</td></tr>
+  <tr><td>B2</td><td>1</td><td>SC5</td><td>Set stock to 1, then 0</td><td>"In stock", then "Out of stock"</td><td>The boundary between the two</td></tr>
+  <tr><td>B3</td><td>2</td><td>SC1</td><td>Register, then register again with the same email in capitals</td><td>First works, second is refused</td><td>Email must be unique in any case</td></tr>
+  <tr><td>B4</td><td>2</td><td>SC2</td><td>Log in with a correct, wrong and blank password</td><td>Only the correct one works</td><td>Normal, erroneous and blank</td></tr>
+  <tr><td>B5</td><td>2</td><td>SC3</td><td>Look at the User table in DB Browser</td><td>A hash, not the password</td><td>Proves how it is stored</td></tr>
+  <tr><td>B6</td><td>2</td><td>N2</td><td>Log in with the email <code>' OR '1'='1</code></td><td>Login refused, no error page</td><td>A common SQL injection attack</td></tr>
+  <tr><td>B7</td><td>3</td><td>SC8</td><td>Add 2 at 145p and 1 at 135p, change the 2 to 3, then remove the 135p item</td><td>£4.25, then £5.70, then £4.35</td><td>Totals worked out by hand first</td></tr>
+  <tr><td>B8</td><td>3</td><td>SC9</td><td>Enter 0, -1, abc and 1000 as a quantity</td><td>Each is refused and the basket does not change</td><td>Checks the page uses the validation</td></tr>
+  <tr><td>B9</td><td>4</td><td>SC10, SC11</td><td>Check out with the postcodes and totals from tests A16 to A25</td><td>Same results as the algorithm tests</td><td>Checks the page is connected to the rules</td></tr>
+  <tr><td>B10</td><td>4</td><td>SC12</td><td>Put the last item in two customers' baskets and order both</td><td>First works, second is refused, stock is 0</td><td>Tests the second stock check</td></tr>
+  <tr><td>B11</td><td>4</td><td>SC13</td><td>Order 2 of a product with stock 12</td><td>One new order, stock is 10</td><td>Compare the tables before and after</td></tr>
+  <tr><td>B12</td><td>4</td><td>SC14</td><td>Log in as customer B and type the address of customer A's order</td><td>Not found</td><td>Privacy</td></tr>
+  <tr><td>B13</td><td>5</td><td>SC15</td><td>Open every admin address logged out, then as a customer</td><td>Sent to the login page each time</td><td>Every page must be protected</td></tr>
+  <tr><td>B14</td><td>5</td><td>SC16</td><td>Add, edit, restock and remove a product</td><td>The shop page changes each time</td><td>Each admin action</td></tr>
+  <tr><td>B15</td><td>5</td><td>SC17</td><td>Change an order's status</td><td>The customer sees the new status</td><td>Checks both sides of the system</td></tr>
+</table>
+
+<h4>2.9.3 Tests after development</h4>
+<table>
+  <tr><th>ID</th><th>SC</th><th>Test</th><th>Expected result</th><th>Why</th></tr>
+  <tr><td>C1</td><td>All</td><td>Run every A and B test again on the finished system</td><td>All pass</td><td>A later iteration may have broken an earlier one</td></tr>
+  <tr><td>C2</td><td>SC18</td><td>View every page at 360px wide; check text size in developer tools</td><td>No sideways scrolling; text at least 16px</td><td>The size of a small phone</td></tr>
+  <tr><td>C3</td><td>SC19</td><td>Ask 3 people who have not seen the site to find a named product and order it, with a stopwatch</td><td>Each takes under 3 minutes</td><td>First-time users show problems I would not notice</td></tr>
+  <tr><td>C4</td><td>N4</td><td>Load the products page with 450 products</td><td>Under 2 seconds</td><td>The real size of the shop's catalogue</td></tr>
+  <tr><td>C5</td><td>N3</td><td>Paste 1,000 characters, symbols and HTML into every box</td><td>A message or plain text, never a crash</td><td>Robustness</td></tr>
+  <tr><td>C6</td><td>U5</td><td>Mr Mehta adds a product, changes stock and completes an order without help</td><td>He can do all three</td><td>He is the main user of the admin pages</td></tr>
+</table>
+
+<h4>2.9.4 Are all the success criteria covered?</h4>
+<p>Yes. SC1 to SC5 are covered by B1 to B5, SC6 and SC7 by A1 to A8, SC8 to SC17 by B7 to B15 (with A9 to A27), SC18 by C2 and SC19 by C3.</p>
 
 <h2>3. Development</h2>
 <p class="small">This section will be added in Phase 3.</p>
@@ -460,7 +916,7 @@ ProblemExperienced      Out of stock after ordering 9 (37.5%)  None 8 (33.3%)
 <p><strong>Note:</strong> all 8 respondents who answered "None" to question 8 were people who do not currently order remotely, so every one of the 16 remote customers had experienced a problem.</p>
 
 <h3>Appendix C: Observation log</h3>
-<p><strong>Date:</strong> Saturday 16 December 2026, 10:00am to 1:00pm, Greenway Corner Shop. Times measured with a phone stopwatch from answering the call or opening the message to finishing writing the order.</p>
+<p><strong>Date:</strong> Wednesday 16 December 2026, 10:00am to 1:00pm, Greenway Corner Shop. Times measured with a phone stopwatch from answering the call or opening the message to finishing writing the order.</p>
 <table>
   <tr><th>Order</th><th>Time received</th><th>Method</th><th>Items</th><th>Time taken</th><th>Notes</th></tr>
   <tr><td>1</td><td>10:12</td><td>Phone</td><td>6</td><td>3 min 40 s</td><td>Queue of 2 formed at till</td></tr>
@@ -470,6 +926,17 @@ ProblemExperienced      Out of stock after ordering 9 (37.5%)  None 8 (33.3%)
   <tr><td>5</td><td>12:25</td><td>WhatsApp</td><td>7</td><td>4 min 20 s</td><td>Total added up wrongly by 50p; noticed later</td></tr>
   <tr><td>6</td><td>12:41</td><td>Phone</td><td>3</td><td>3 min 45 s</td><td>Left till to check shelf for batteries: in stock</td></tr>
   <tr><td colspan="4"><strong>Average</strong></td><td><strong>4 min 10 s</strong></td><td>Total 25 min for 6 orders</td></tr>
+</table>
+
+<h3>Appendix D: Design review</h3>
+<p><strong>Date:</strong> Sunday 20 December 2026, in the shop, about 20 minutes. I showed Mr Mehta the eight wireframes on paper and asked him to talk through how he would use each one.</p>
+<table>
+  <tr><th>Screen</th><th>Comment</th><th>Action</th></tr>
+  <tr><td>1 Products</td><td>Liked that it says in stock in words. "That's the phone calls gone."</td><td>None</td></tr>
+  <tr><td>2 Register</td><td>Asked for a phone number, so that he can ring about a problem.</td><td>Added</td></tr>
+  <tr><td>3 to 6</td><td>Happy with these. Thought the confirmation page would help older customers.</td><td>None</td></tr>
+  <tr><td>7 Admin orders</td><td>The first version listed every order, newest first. "I only want to see what I've still got to do."</td><td>Unfinished orders shown first</td></tr>
+  <tr><td>8 Edit product</td><td>Worried about pressing Remove by accident.</td><td>Confirmation added; product hidden, not deleted</td></tr>
 </table>
 
 <h3>Bibliography</h3>

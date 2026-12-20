@@ -6,7 +6,7 @@ matching `phase-N` folder; the finished section of the report for that phase is 
 | Phase | Report section | Status |
 |---|---|---|
 | 1 | 1. Analysis, Appendices A to C | Done |
-| 2 | 2. Design | To do |
+| 2 | 2. Design, Appendix D | Done |
 | 3 | 3. Development, plus the full application code | To do |
 | 4 | 4. Testing and Evaluation | To do |
 

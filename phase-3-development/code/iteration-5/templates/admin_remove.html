@@ -1,0 +1,16 @@
+{#
+  admin_remove.html - "Are you sure?" before removing a product
+  WHY:  Mr Mehta was worried about removing a product by accident (design
+        review). A second page is used instead of a JavaScript pop-up, so it
+        works on every browser.
+#}
+{% extends "base.html" %}
+{% block title %}Remove {{ product.name }}{% endblock %}
+{% block content %}
+<h1>Remove {{ product.name }}?</h1>
+<p>Customers will not see it any more. Old orders keep it. You can put it back at any time from the product list.</p>
+<form method="post">
+  <button type="submit">Yes, remove it</button>
+</form>
+<p><a href="{{ url_for('admin_products') }}">No, go back</a></p>
+{% endblock %}

@@ -1,0 +1,27 @@
+{#
+  admin_sales.html - Sales summary (staff only, R16)
+  WHY:  Mr Mehta had no record of what sells (interview Q24).
+  WHAT: Totals, then the ten best-selling products, from a GROUP BY query.
+#}
+{% extends "base.html" %}
+{% block title %}Sales{% endblock %}
+{% block content %}
+<h1>Sales summary</h1>
+<p>Orders: <strong>{{ totals.orders }}</strong>.
+   Goods sold: <strong>{{ totals.goods_pence|pounds }}</strong>.
+   Delivery fees: <strong>{{ totals.fees_pence|pounds }}</strong>.</p>
+<h2>Best sellers</h2>
+{% if not best_sellers %}
+  <p class="empty">No sales yet.</p>
+{% else %}
+<table class="basket">
+  <thead><tr><th>Product</th><th>Units sold</th><th>Sales</th></tr></thead>
+  <tbody>
+  {% for row in best_sellers %}
+    <tr><td data-label="Product">{{ row.name }}</td><td data-label="Units sold">{{ row.units }}</td>
+        <td data-label="Sales">{{ row.sales_pence|pounds }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}

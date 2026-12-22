@@ -197,7 +197,7 @@ Worked example: an online store for a small local shop.</p>
   <tr><th>Order</th><th>Program</th><th>Teaches</th><th>Guide</th></tr>
   <tr><td>1</td><td><code>schema.sql</code>, <code>create_database.py</code></td><td>Turning an ERD into tables, foreign keys, JOIN, testing constraints</td><td>B3</td></tr>
   <tr><td>2</td><td><code>search.py</code></td><td>Linear and binary search</td><td>B4</td></tr>
-  <tr><td>3</td><td><code>merge_sort.py</code></td><td>Recursion, merging, stable sorting</td><td>B4</td></tr>
+  <tr><td>3</td><td><code>merge_sort.py</code></td><td>Recursion, merging, keeping equal items in order</td><td>B4</td></tr>
   <tr><td>4</td><td><code>validation.py</code></td><td>Presence, length, type, range and format checks</td><td>B7</td></tr>
   <tr><td>5</td><td><code>checkout_rules.py</code></td><td>Turning a client's rules into functions; constants</td><td>B4</td></tr>
   <tr><td>6</td><td><code>run_test_plan.py</code>, <code>test_plan.csv</code></td><td>Comparing expected and actual results</td><td>B8</td></tr>
@@ -207,7 +207,7 @@ Worked example: an online store for a small local shop.</p>
 <ul>
   <li><strong>Database:</strong> in <code>create_database.py</code>, delete the <code>PRAGMA foreign_keys</code> line and run it. Which tests fail, and why?</li>
   <li><strong>Search:</strong> change the program so that it finds products containing <em>any</em> of the words, not all of them.</li>
-  <li><strong>Merge sort:</strong> change <code>right_value &lt; left_value</code> to <code>&lt;=</code>, then run <code>run_test_plan.py</code>. Which tests fail? What does that tell you about stable sorting?</li>
+  <li><strong>Merge sort:</strong> change <code>right_value &lt; left_value</code> to <code>&lt;=</code>, then run <code>run_test_plan.py</code>. Which tests fail? Why do products with equal prices now swap places?</li>
   <li><strong>Validation:</strong> write <code>validate_phone()</code>. What should it accept? Write your test data first.</li>
   <li><strong>Checkout:</strong> change <code>&gt;=</code> to <code>&gt;</code> in <code>delivery_fee()</code> and run the test plan. Which type of test data finds the mistake?</li>
   <li><strong>Test plan:</strong> add three tests of your own to <code>test_plan.csv</code>.</li>

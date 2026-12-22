@@ -61,7 +61,7 @@ def check_flask():
         import flask  # noqa: F401  (imported only to prove it exists)
         return True, f"Flask {version('flask')} found"
     except ImportError:
-        return False, "Flask not found - run: pip install flask"
+        return False, "Flask not found - run: python -m pip install flask (on a Mac: python3 -m pip install flask)"
 
 
 def check_sqlite():

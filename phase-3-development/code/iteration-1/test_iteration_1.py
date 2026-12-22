@@ -1,0 +1,139 @@
+"""
+test_iteration_1.py - Automatic tests for iteration 1
+=====================================================
+
+WHY are we doing this?
+    Each iteration is tested before the next one starts. Later iterations
+    run these tests again (regression testing), to show at once if new code
+    has broken something that used to work.
+
+WHAT does it do?
+    Runs tests B1 and B2 from the test plan (report section 2.9.2). It
+    prints PASS or FAIL for each one.
+
+HOW does it do it?
+    - A new database is made in a temporary folder for each iteration's
+      tests, so the real shop.db is never touched and tests cannot affect
+      each other.
+    - app.test_client() is a pretend browser. client.get("/basket") asks
+      for a page and client.post(...) sends a form, without a real browser
+      or server. We then look for the expected text in the page.
+    - The expected results were written in the test plan BEFORE the code.
+
+HOW to run it:
+    python3 test_iteration_1.py
+"""
+
+import re
+import tempfile
+from pathlib import Path
+
+import database
+import setup_database
+from app import app
+
+results = []                           # (test ID, description, passed)
+
+
+# ---------------------------------------------------------------------------
+# Helper functions, so each test reads like the test plan
+# ---------------------------------------------------------------------------
+
+def check(test_id, description, passed, detail=""):
+    """Record and print one result. detail explains a failure."""
+    results.append((test_id, description, passed))
+    print(f"[{'PASS' if passed else 'FAIL'}] {test_id:<4} {description}")
+    if not passed and detail:
+        print(f"           {detail}")
+
+
+def fresh_database():
+    """Make a new test database with the sample products."""
+    setup_database.create_database()
+
+
+def new_client():
+    """A new pretend browser, with its own empty session."""
+    return app.test_client()
+
+
+def page(response):
+    return response.get_data(as_text=True)
+
+
+def product_id(name):
+    return database.fetch_one("SELECT ProductID FROM Product WHERE Name = ?", (name,))["ProductID"]
+
+
+def stock_of(name):
+    return database.fetch_one("SELECT Stock FROM Product WHERE Name = ?", (name,))["Stock"]
+
+
+def card(html, pid):
+    """The part of the products page for one product card."""
+    start = html.find(f'id="product-{pid}"')
+    if start == -1:
+        return ""
+    return html[start:html.find("</article>", start)]
+
+
+def names_on_page(html):
+    """Product names on the products page (each card's <h2>)."""
+    return re.findall(r'<article class="card"[^>]*>\s*<h2>(.*?)</h2>', html)
+
+
+# ---------------------------------------------------------------------------
+# Iteration 1: database, categories, product list
+# ---------------------------------------------------------------------------
+
+def iteration_1_tests():
+    print("\nIteration 1: categories and products")
+    fresh_database()
+    client = new_client()
+
+    # B1: each category page shows exactly that category's products.
+    all_match = True
+    for category in database.get_categories():
+        expected = sorted(p["name"] for p in database.get_products(category["id"]))
+        shown = sorted(names_on_page(page(client.get(f"/?category={category['id']}"))))
+        if shown != expected:
+            all_match = False
+    price_text = card(page(client.get("/")), product_id("Milk chocolate bar"))
+    check("B1", "Each category shows only its products, price shown as £1.50",
+          all_match and "£1.50" in price_text)
+
+    # B2: the boundary between "In stock" and "Out of stock".
+    apples = product_id("Apples")
+    database.change("UPDATE Product SET Stock = 1 WHERE ProductID = ?", (apples,))
+    in_stock = "In stock" in card(page(client.get("/")), apples)
+    database.change("UPDATE Product SET Stock = 0 WHERE ProductID = ?", (apples,))
+    out_of_stock = "Out of stock" in card(page(client.get("/")), apples)
+    check("B2", "Stock 1 shows In stock; stock 0 shows Out of stock", in_stock and out_of_stock)
+
+
+ALL_TESTS = [iteration_1_tests]
+
+
+def run_all():
+    """Run every test on a temporary database. Returns the results list."""
+    results.clear()
+    app.config["TESTING"] = True
+    real_database = database.DATABASE_FILE
+    with tempfile.TemporaryDirectory() as folder:
+        database.DATABASE_FILE = Path(folder) / "test.db"
+        try:
+            for tests in ALL_TESTS:
+                tests()
+        finally:
+            database.DATABASE_FILE = real_database
+    return results
+
+
+def main():
+    run_all()
+    passed = sum(1 for _id, _description, ok in results if ok)
+    print(f"\n{passed} of {len(results)} tests passed")
+
+
+if __name__ == "__main__":
+    main()

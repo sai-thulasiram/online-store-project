@@ -1,0 +1,11 @@
+Products in the test database: 450
+
+Page timings (20 requests each, target under 2.0 s)
+  [PASS] All products                 average 0.024 s, slowest 0.047 s
+  [PASS] Search 'milk'                average 0.004 s, slowest 0.005 s
+  [PASS] Sort by price, high to low   average 0.025 s, slowest 0.033 s
+  [PASS] One category                 average 0.006 s, slowest 0.007 s
+
+Sorting prices: merge sort O(n log n) against bubble sort O(n squared)
+    450 items: merge sort 0.0023 s, bubble sort 0.0112 s (5 times slower)
+   4500 items: merge sort 0.0333 s, bubble sort 1.7650 s (53 times slower)

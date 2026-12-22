@@ -1,0 +1,26 @@
+{#
+  order_detail.html - One of the customer's orders
+  WHAT: The items, prices paid, delivery details and current status.
+  HOW:  app.py only shows this if the order belongs to the logged-in customer.
+#}
+{% extends "base.html" %}
+{% block title %}Order {{ order.id }}{% endblock %}
+{% block content %}
+<h1>Order {{ order.id }}</h1>
+<p>Placed: {{ order.ordered_at|nice_date }}</p>
+<p>Status: <span class="status">{{ order.status }}</span></p>
+<p>{% if order.method == 'delivery' %}Delivery to {{ order.address }}, {{ order.postcode }}{% else %}Collect from the shop{% endif %}</p>
+<table class="basket">
+  <thead><tr><th>Item</th><th>Quantity</th><th>Cost</th></tr></thead>
+  <tbody>
+  {% for item in items %}
+    <tr><td data-label="Item">{{ item.name }} ({{ item.pack_size }})</td>
+        <td data-label="Quantity">{{ item.quantity }}</td>
+        <td data-label="Cost">{{ (item.price_pence * item.quantity)|pounds }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p>Subtotal: {{ subtotal|pounds }}. Delivery: {{ order.fee_pence|pounds }}.</p>
+<p class="total">Total: <strong>{{ (subtotal + order.fee_pence)|pounds }}</strong></p>
+<p><a href="{{ url_for('orders') }}">Back to my orders</a></p>
+{% endblock %}

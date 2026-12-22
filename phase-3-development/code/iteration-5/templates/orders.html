@@ -1,0 +1,26 @@
+{#
+  orders.html - Screen 6: my orders
+  WHY:  Customers wanted to see that their order had been received and what
+        is happening to it (R12).
+  WHAT: One row per order, newest first, with its status and total.
+#}
+{% extends "base.html" %}
+{% block title %}My orders{% endblock %}
+{% block content %}
+<h1>My orders</h1>
+{% if not orders %}
+  <p class="empty">You have not placed any orders yet.</p>
+{% else %}
+  <table class="basket">
+    <thead><tr><th>Order</th><th>Date</th><th>Status</th><th>Total</th></tr></thead>
+    <tbody>
+    {% for order in orders %}
+      <tr><td data-label="Order"><a href="{{ url_for('order_detail', order_id=order.id) }}">Order {{ order.id }}</a></td>
+          <td data-label="Date">{{ order.ordered_at|nice_date }}</td>
+          <td data-label="Status"><span class="status">{{ order.status }}</span></td>
+          <td data-label="Total">{{ (order.subtotal_pence + order.fee_pence)|pounds }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+{% endblock %}

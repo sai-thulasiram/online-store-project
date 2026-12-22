@@ -1,0 +1,11 @@
+{#
+  error.html - Shown for "page not found" and unexpected errors (design 2.7)
+  WHY:  A plain message and a way back is better than a page full of code.
+#}
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+<p>{{ message }}</p>
+<p><a class="button" href="{{ url_for('products') }}">Back to the shop</a></p>
+{% endblock %}

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase 4: Testing and Evaluation - Training Guide</title>
+<style>
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #222;
+    max-width: 860px;
+    margin: 30px auto;
+    padding: 0 20px;
+  }
+  h1 { font-size: 25px; margin-bottom: 4px; }
+  h2 { font-size: 20px; margin-top: 40px; border-bottom: 2px solid #ccc; padding-bottom: 3px; }
+  h3 { font-size: 17px; margin-top: 26px; }
+  h4 { font-size: 15px; margin: 16px 0 4px; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+  th, td { border: 1px solid #999; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #eee; }
+  code, pre { font-family: Consolas, Menlo, monospace; font-size: 14px; }
+  pre { background: #f4f4f4; border: 1px solid #ddd; padding: 8px 10px; overflow-x: auto; }
+  .example { border-left: 4px solid #888; background: #f7f7f7; padding: 6px 12px; margin: 10px 0; }
+  .example p:first-child { margin-top: 4px; }
+  .rule { border: 2px solid #444; padding: 8px 14px; margin: 14px 0; }
+  .yourturn { border: 1px dashed #666; padding: 6px 14px; margin: 10px 0; }
+  ul.tick { list-style: none; padding-left: 0; }
+  ul.tick li { margin: 4px 0; }
+  ul.tick input { margin-right: 6px; }
+  .small { color: #555; font-size: 14px; }
+  @media print {
+    body { margin: 0; max-width: none; }
+    h2, h3 { page-break-after: avoid; }
+    table, .example, pre { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+
+<h1>Phase 4: Testing and Evaluation - Training Guide</h1>
+<p class="small">OCR A Level Computer Science (H446) Programming Project.
+Worked example: an online store for a small local shop.</p>
+
+<h2>How to use this guide</h2>
+<p>This is the last phase. You test the finished system as a whole, with other people and with your stakeholder, and then judge honestly how well it meets the success criteria you wrote in the Analysis. Section 4 of the <a href="../project-report/Project-Report.html">project report</a> shows a complete version.</p>
+<div class="rule">
+  <p><strong>Before you start:</strong> finish the Phase 3 checklist. Your system should be complete. Small fixes found by testing are fine (and good evidence), but this is not the time for new features.</p>
+  <p><strong>Your own work:</strong> run your own tests on your own system and write down what <em>actually</em> happened. Never fill in an actual result before you have done the test. Your usability tests and stakeholder feedback must be real. Do not copy text from this guide or the project report.</p>
+</div>
+
+<h2>Part A: Phase 4 at a glance</h2>
+<h3>A1. How Evaluation is marked (20 marks)</h3>
+<table>
+  <tr><th>Top band requirement</th><th>Covered in</th></tr>
+  <tr><td colspan="2"><strong>Testing to inform evaluation (5 marks)</strong></td></tr>
+  <tr><td>Annotated evidence of post-development testing for <strong>function</strong> and <strong>robustness</strong></td><td>B1 to B4</td></tr>
+  <tr><td>Annotated evidence of <strong>usability</strong> testing</td><td>B5, B6</td></tr>
+  <tr><td colspan="2"><strong>Evaluation of the solution (15 marks)</strong></td></tr>
+  <tr><td>Uses the test evidence to cross-reference each success criterion, explaining how the evidence shows it is fully, partially or not met</td><td>C1</td></tr>
+  <tr><td>Comments on how partially met or unmet criteria could be addressed in further development</td><td>C1, C6</td></tr>
+  <tr><td>Evidence of the usability features, justifying their success, partial success or failure</td><td>C2</td></tr>
+  <tr><td>How issues with usability features could be addressed</td><td>C2</td></tr>
+  <tr><td>Maintenance issues and limitations of the solution</td><td>C4, C5</td></tr>
+  <tr><td>How the program could be developed to deal with limitations and potential improvements</td><td>C6</td></tr>
+  <tr><td>A well developed line of reasoning that is clear, logical, relevant and backed by evidence</td><td>All of Part C</td></tr>
+</table>
+<p>"Annotated" means each piece of evidence has a note beside it saying what it shows. A screenshot on its own proves very little.</p>
+
+<h3>A2. Suggested order of work</h3>
+<table>
+  <tr><th>Session</th><th>Task</th><th>Guide</th></tr>
+  <tr><td>1</td><td>Run every earlier test again. Robustness, security and database tests. Fix and retest anything that fails.</td><td>B1 to B4</td></tr>
+  <tr><td>2</td><td>Screen size and speed tests. Usability tests with 3 people.</td><td>B5</td></tr>
+  <tr><td>3</td><td>Acceptance test with your stakeholder.</td><td>B6</td></tr>
+  <tr><td>4 and 5</td><td>Write the evaluation.</td><td>Part C</td></tr>
+</table>
+
+<h3>A3. Running the example tests</h3>
+<p>From the <code>phase-4-testing/code</code> folder (on Windows type <code>python</code>):</p>
+<table>
+  <tr><th>Command</th><th>What it does</th></tr>
+  <tr><td><code>python3 final_tests.py</code></td><td>Runs 69 tests on the finished system and saves <code>test_results.csv</code>, which you can open in Excel.</td></tr>
+  <tr><td><code>python3 performance_test.py</code></td><td>Times the pages with 450 products and compares merge sort with bubble sort.</td></tr>
+</table>
+<p>You do not have to automate your tests. Tests done by hand, with screenshots, are fine. Automated tests save time when you run everything again after a change.</p>
+
+<h2>Part B: Testing the finished system</h2>
+
+<h3>B1. Testing strategy</h3>
+<p>Start the Testing section with a short explanation: which kinds of testing you did, when, how you recorded results, and how you checked that fixes worked. A table works well.</p>
+<table>
+  <tr><th>Kind of testing</th><th>Question it answers</th><th>Example</th></tr>
+  <tr><td>Unit</td><td>Does each function work on its own?</td><td>Algorithm tests A1 to A27</td></tr>
+  <tr><td>Integration</td><td>Do the parts work together?</td><td>The checkout page uses the postcode rules (B9)</td></tr>
+  <tr><td>System</td><td>Does the whole thing work from start to finish?</td><td>Register, shop, order, owner completes it</td></tr>
+  <tr><td>Regression</td><td>Did a later change break something earlier?</td><td>Every test run again after every fix</td></tr>
+  <tr><td>Robustness</td><td>Does strange input crash it?</td><td>1,000 characters, HTML, SQL, huge numbers</td></tr>
+  <tr><td>Security</td><td>Can someone get in, or see what they should not?</td><td>Wrong passwords, forged cookies, admin pages</td></tr>
+  <tr><td>Performance</td><td>Is it fast enough with real amounts of data?</td><td>450 products</td></tr>
+  <tr><td>Usability</td><td>Can real people use it?</td><td>3 first-time users, timed</td></tr>
+  <tr><td>Acceptance</td><td>Does the stakeholder agree it does the job?</td><td>Mr Mehta runs a normal day</td></tr>
+</table>
+
+<h3>B2. Function testing (run everything again)</h3>
+<p>Run every test from your test plan again on the finished system (test C1 in the example). Show a summary, then the detail. If any test now fails, that is a regression: fix it, and write it up like a development failure.</p>
+<div class="example"><p><strong>Worked example:</strong> <code>final_tests.py</code> Parts 1 and 2 run tests A1 to A27 and B1 to B20 again on the finished code. All passed. The report gives the counts and points to the full results file.</p></div>
+
+<h3>B3. Robustness testing</h3>
+<p>Try to break your system on purpose. For every input box, try:</p>
+<table>
+  <tr><th>Try</th><th>Why</th></tr>
+  <tr><td>Nothing, and only spaces</td><td>Presence checks often forget spaces</td></tr>
+  <tr><td>1,000 characters</td><td>Length checks; the page layout</td></tr>
+  <tr><td><code>&lt;b&gt;hi&lt;/b&gt;</code> or <code>&lt;script&gt;</code></td><td>HTML must be shown as text, not run</td></tr>
+  <tr><td><code>' OR '1'='1</code></td><td>SQL injection</td></tr>
+  <tr><td>Emoji, accents, symbols: <code>😀 é £ %</code></td><td>Unexpected characters</td></tr>
+  <tr><td>Changing numbers in the address bar</td><td>IDs that do not exist, or are far too large</td></tr>
+  <tr><td>Pressing Back and resubmitting, double-clicking buttons</td><td>Things saved twice</td></tr>
+</table>
+<div class="example"><p><strong>Worked example:</strong> test R6 typed an order number with 25 digits into the address bar. It <em>failed</em>: the program crashed with <code>OverflowError</code>, because SQLite cannot store a whole number that large. The fix (one error handler that shows "Page not found") is written up in section 4.3 of the report using the seven steps from the Phase 3 guide.</p></div>
+
+<h3>B4. Security and database testing</h3>
+<p>Only claim protections you have actually tested. For each one, say what you tried and what happened.</p>
+<ul>
+  <li><strong>Logins:</strong> wrong passwords, blank passwords, someone else's email.</li>
+  <li><strong>Passwords:</strong> look at the table in DB Browser. Two users with the same password should have different hashes.</li>
+  <li><strong>Access:</strong> every private address while logged out, and as the wrong kind of user. Then send the forms, not just open the pages.</li>
+  <li><strong>Database rules:</strong> try to break each constraint directly in DB Browser (Execute SQL tab): a duplicate, a negative number, a foreign key that does not exist, deleting a record that others depend on.</li>
+</ul>
+
+<h3>B5. Interface, speed and usability testing</h3>
+<h4>Screen sizes (test C2)</h4>
+<p>In Chrome or Edge, press F12, then click the phone and tablet icon. Choose a width of 360 and visit every page. Look for anything you have to scroll sideways to see. In the Elements tab, click on some body text and check its font size under Computed. Screenshot each page.</p>
+<h4>Speed (test C4)</h4>
+<p>Test with the amount of data the real system will have, not your 20 sample records. In the browser, the Network tab (F12) shows how long each page took.</p>
+<h4>Usability with real people (test C3)</h4>
+<ol>
+  <li>Find 3 people who match your stakeholders and have not seen your system.</li>
+  <li>Give each the same task on paper, such as "Find semi-skimmed milk and order 2 for delivery to AG1 2BX". Do not help or explain.</li>
+  <li>Time them. Write down where they hesitate, what they click first and anything they say. Use <code>usability_test_record.csv</code> as your sheet.</li>
+  <li>Afterwards, ask: what was easy? What was confusing? What would you change?</li>
+</ol>
+<div class="example"><p><strong>Worked example:</strong> two of three testers finished in under 3 minutes. The third, an older customer, took 3 minutes 42 seconds. She scrolled past the search box, and after adding an item the page jumped back to the top. This makes SC19 <em>partially</em> met, and gives a clear improvement for further development. An honest result like this is more useful to the examiner than a perfect one.</p></div>
+
+<h3>B6. Acceptance testing with your stakeholder</h3>
+<p>Ask your stakeholder to do the real jobs they will do, without your help, and to say whether it solves their original problems. Record the date, what they did, what worked, what they asked to change, and what you changed. Keep a signed note or an email if you can.</p>
+<div class="yourturn"><p><strong>Your turn</strong></p><ul>
+  <li>Which of your success criteria can only be tested by a person (usability, speed of use, "easy to")?</li>
+  <li>Who will your 3 usability testers be? Do they match the people in your Analysis?</li>
+  <li>What jobs will you ask your stakeholder to do? Make them the jobs from your original problem.</li>
+</ul></div>
+
+<h2>Part C: Writing the evaluation</h2>
+
+<h3>C1. Success criteria, one by one</h3>
+<p>This is the heart of the evaluation. Make a table with one row for every success criterion:</p>
+<table>
+  <tr><th>Column</th><th>What goes in it</th></tr>
+  <tr><td>Criterion</td><td>Copied from your Analysis, unchanged</td></tr>
+  <tr><td>Evidence</td><td>Test IDs and screenshots that prove it</td></tr>
+  <tr><td>Result</td><td>Met, Partially met or Not met</td></tr>
+  <tr><td>Explanation</td><td><em>How</em> the evidence shows that, in a sentence or two</td></tr>
+  <tr><td>Further development</td><td>For anything not fully met: what you would do, and how</td></tr>
+</table>
+<div class="example"><p><strong>Weak:</strong> "SC12 - Met. The stock check works."</p>
+<p><strong>Strong:</strong> "SC12 - Met. Test A26 (3 eggs when 2 are in stock) gave 'Only 2 of Free range eggs in stock', naming the item. B10 showed that when two customers ordered the last box, the second was refused and stock stayed at 0, not -1. B20 showed that a refused order saves nothing at all."</p></div>
+<p>Do not be afraid of "Partially met". The top band asks you to explain partially met and unmet criteria, so you need some, honestly reached.</p>
+
+<h3>C2. Usability features</h3>
+<p>Go back to the usability features in your Design. For each one, say whether it worked, using what testers and your stakeholder did and said, and what you would change.</p>
+<div class="example"><p><strong>Worked example:</strong> "Basket count at the top of every page: partly successful. All testers saw it, but after adding an item the page returned to the top of the list, so User C lost her place. Next time: send the page back to the same product (an address ending in <code>#product-6</code>)."</p></div>
+
+<h3>C3. How well it meets the stakeholders' needs</h3>
+<p>Go back to the problems you found in the Analysis. Has each been solved? Use your stakeholder's own words from the acceptance test.</p>
+
+<h3>C4. Limitations</h3>
+<p>Be honest about what your system cannot do. For each limitation say what it is, why it exists, how it affects users, which success criterion it affects (if any) and how it could be fixed. Think about missing features, security, scale (more users, more data), compatibility and anything testers complained about.</p>
+
+<h3>C5. Maintenance</h3>
+<p>Could someone else take over your code? Discuss the file structure, names, comments, tests, constants, and how easy it would be to add a feature. Give a specific example: "To add a fourth delivery district, add one row to the DeliveryZone table. No code changes."</p>
+
+<h3>C6. Further development</h3>
+<p>Split your ideas into functional, technical, interface and scalability improvements. For each one, say how you would do it, not just what it is.</p>
+
+<h3>Common mistakes</h3>
+<ul>
+  <li>Marking everything "Met" with no evidence.</li>
+  <li>Screenshots with no annotation.</li>
+  <li>Inventing tester feedback, or filling in results before testing.</li>
+  <li>A list of future features that has nothing to do with the limitations you found.</li>
+  <li>Forgetting the stakeholder's own verdict.</li>
+</ul>
+
+<h2>Part D: End-of-phase checklist</h2>
+<ul class="tick">
+  <li><label><input type="checkbox"> Testing strategy explained</label></li>
+  <li><label><input type="checkbox"> Every earlier test run again on the finished system, with results</label></li>
+  <li><label><input type="checkbox"> Robustness tests on every input, annotated</label></li>
+  <li><label><input type="checkbox"> Security and database rules tested, and only tested protections claimed</label></li>
+  <li><label><input type="checkbox"> Any failure in final testing written up, fixed and retested</label></li>
+  <li><label><input type="checkbox"> Screen size and speed tested with real amounts of data</label></li>
+  <li><label><input type="checkbox"> Usability tested with real people, timed, with notes</label></li>
+  <li><label><input type="checkbox"> Acceptance test with the stakeholder, with their verdict in their own words</label></li>
+  <li><label><input type="checkbox"> Every success criterion judged Met, Partially met or Not met, with evidence and explanation</label></li>
+  <li><label><input type="checkbox"> Further development for every criterion not fully met</label></li>
+  <li><label><input type="checkbox"> Every usability feature evaluated, with improvements</label></li>
+  <li><label><input type="checkbox"> Limitations, maintenance and further development discussed</label></li>
+  <li><label><input type="checkbox"> The whole report reads as one clear argument, in my own words</label></li>
+</ul>
+<p class="small">This is the final phase. Check your whole report against all four checklists before you hand it in.</p>
+
+</body>
+</html>

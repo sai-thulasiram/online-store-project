@@ -1,0 +1,139 @@
+/*
+  style.css - How every page looks
+  WHY:  One style file for the whole site keeps every page consistent, and
+        keeps layout separate from the Python code.
+  WHAT: Colours, text size, buttons, the product grid and the tables.
+  HOW:  Written for a phone FIRST (71% of customers use one). The @media
+        rules near the bottom only add extra columns on wider screens.
+        Text is 17px and dark on white for older customers (U2), and
+        buttons are at least 44px tall so they are easy to tap.
+*/
+
+* { box-sizing: border-box; }   /* widths include padding, so nothing overflows */
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #1a1a1a;
+  background: #f6f6f3;
+}
+
+a { color: #1d5c2e; }
+
+/* ---------- Header and menu ---------- */
+.top {
+  background: #1d5c2e;           /* shop green: white text on it passes contrast checks */
+  color: #fff;
+  padding: 10px 16px;
+}
+.shop-name { color: #fff; font-size: 21px; font-weight: bold; text-decoration: none; }
+.top nav { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.top nav a { color: #fff; padding: 6px 0; }
+
+main { max-width: 1000px; margin: 0 auto; padding: 12px 16px 30px; }
+footer { text-align: center; color: #555; font-size: 15px; padding: 20px 16px; }
+
+h1 { font-size: 26px; margin: 14px 0 10px; }
+h2 { font-size: 20px; margin: 4px 0; }
+.small { color: #555; font-size: 15px; }
+
+/* ---------- Messages ---------- */
+.message { padding: 10px 14px; border-radius: 4px; margin: 10px 0; }
+.message.success { background: #e3f3e6; border: 1px solid #1d5c2e; }
+.message.error { background: #fdecea; border: 1px solid #b3261e; }
+.message ul { margin: 4px 0; }
+.field-error { color: #b3261e; font-weight: bold; margin: 2px 0 8px; }
+.warning { color: #b3261e; font-weight: bold; }
+.note { background: #fff8e1; border-left: 4px solid #c58a00; padding: 8px 12px; }
+.empty { font-size: 18px; }
+
+/* ---------- Forms and buttons ---------- */
+label { display: block; font-weight: bold; margin-top: 12px; }
+input, select {
+  font-size: 17px;               /* 16px or more also stops phones zooming in */
+  padding: 10px;
+  width: 100%;
+  border: 1px solid #777;
+  border-radius: 4px;
+  background: #fff;
+}
+input[type="radio"] { width: auto; margin-right: 8px; }
+fieldset { border: 1px solid #ccc; border-radius: 4px; padding: 6px 12px 12px; }
+legend { font-weight: bold; }
+label.choice { font-weight: normal; display: flex; align-items: flex-start; }
+
+button, .button {
+  display: inline-block;
+  min-height: 44px;
+  margin-top: 14px;
+  padding: 10px 18px;
+  font-size: 17px;
+  font-weight: bold;
+  color: #fff;
+  background: #1d5c2e;
+  border: none;
+  border-radius: 4px;
+  text-decoration: none;
+  cursor: pointer;
+}
+button:hover, .button:hover { background: #154522; }
+button.secondary { background: #fff; color: #1d5c2e; border: 2px solid #1d5c2e; margin-top: 6px; }
+
+.panel { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 12px 16px; margin: 12px 0; }
+form.inline { display: inline; }
+form.inline input { width: 80px; display: inline-block; }
+
+/* Hidden from sight but still read out by screen readers. */
+.hidden-label { position: absolute; left: -9999px; }
+
+/* ---------- Products page ---------- */
+.categories { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.categories a {
+  padding: 8px 12px; border: 1px solid #1d5c2e; border-radius: 20px;
+  text-decoration: none; background: #fff;
+}
+.categories a.current { background: #1d5c2e; color: #fff; }
+
+.search { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 4px 14px 14px; }
+
+.grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.card { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 12px 14px; }
+.card .pack { color: #555; margin: 2px 0; }
+.price { font-size: 22px; font-weight: bold; margin: 4px 0; }
+.stock { font-weight: bold; margin: 4px 0; }
+.stock.in { color: #1d5c2e; }
+.stock.out { color: #b3261e; }
+
+/* ---------- Tables (basket, orders, admin) ---------- */
+table.basket { width: 100%; border-collapse: collapse; background: #fff; }
+table.basket th, table.basket td { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; }
+.total { font-size: 21px; }
+.status { background: #e8eef9; border: 1px solid #2f4f8a; border-radius: 12px; padding: 1px 10px; font-size: 15px; white-space: nowrap; }
+.hidden-product { color: #777; background: #f0f0f0; }
+
+/* On a phone, each table row becomes a small card, with the column name
+   (from data-label) written before each value. This avoids sideways
+   scrolling (SC18). */
+@media (max-width: 599px) {
+  table.basket thead { display: none; }
+  table.basket tr { display: block; border-bottom: 2px solid #ccc; padding: 6px 0; }
+  table.basket td { display: block; border: none; padding: 4px 8px; }
+  table.basket td[data-label]::before { content: attr(data-label) ": "; font-weight: bold; }
+}
+
+/* ---------- Wider screens ---------- */
+@media (min-width: 600px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .search { display: grid; grid-template-columns: 2fr 1fr auto; gap: 0 12px; align-items: end; }
+  .search label[for="sort"] { grid-column: 2; grid-row: 1; }
+  .search #q { grid-column: 1; grid-row: 2; }
+  .search #sort { grid-column: 2; grid-row: 2; }
+  .search button { grid-column: 3; grid-row: 2; margin-top: 0; }
+  .panel { max-width: 560px; }
+  .panel.order { max-width: none; }
+}
+@media (min-width: 900px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+}

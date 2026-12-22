@@ -1,0 +1,46 @@
+{#
+  admin_product_form.html - Screen 8: add or edit a product (staff only)
+  WHAT: One form used for both jobs. If `product` is None it is a new one.
+  HOW:  The price is typed in pounds (natural for Mr Mehta); validate_price()
+        turns it into pence. Errors are shown next to each box.
+#}
+{% extends "base.html" %}
+{% block title %}{{ "Edit " + product.name if product else "Add a product" }}{% endblock %}
+{% block content %}
+<h1>{{ "Edit " + product.name if product else "Add a product" }}</h1>
+<form method="post" class="panel" novalidate>
+  <label for="name">Product name</label>
+  <input id="name" name="name" value="{{ form.name }}" maxlength="60">
+  {% if errors.name %}<p class="field-error">{{ errors.name }}</p>{% endif %}
+
+  <label for="category_id">Category</label>
+  <select id="category_id" name="category_id">
+    <option value="">Choose...</option>
+    {% for category in categories %}
+      <option value="{{ category.id }}" {% if category.id|string == form.category_id|string %}selected{% endif %}>{{ category.name }}</option>
+    {% endfor %}
+  </select>
+  {% if errors.category_id %}<p class="field-error">{{ errors.category_id }}</p>{% endif %}
+
+  <label for="pack_size">Pack size <span class="small">(for example: 6 pack, 500 g)</span></label>
+  <input id="pack_size" name="pack_size" value="{{ form.pack_size }}" maxlength="30">
+  {% if errors.pack_size %}<p class="field-error">{{ errors.pack_size }}</p>{% endif %}
+
+  <label for="description">Description <span class="small">(optional)</span></label>
+  <input id="description" name="description" value="{{ form.description }}" maxlength="200">
+
+  <label for="price">Price in pounds <span class="small">(for example: 1.45)</span></label>
+  <input id="price" name="price" value="{{ form.price }}" maxlength="8" inputmode="decimal">
+  {% if errors.price %}<p class="field-error">{{ errors.price }}</p>{% endif %}
+
+  <label for="stock">Stock</label>
+  <input id="stock" name="stock" type="number" value="{{ form.stock }}" min="0" max="9999">
+  {% if errors.stock %}<p class="field-error">{{ errors.stock }}</p>{% endif %}
+
+  <button type="submit">Save</button>
+</form>
+{% if product and product.is_active %}
+  <p><a href="{{ url_for('admin_remove_product', product_id=product.id) }}">Remove this product from the shop</a></p>
+{% endif %}
+<p><a href="{{ url_for('admin_products') }}">Back to products</a></p>
+{% endblock %}

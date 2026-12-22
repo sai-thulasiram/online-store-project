@@ -1,0 +1,35 @@
+{#
+  confirm.html - Screen 5: check before ordering
+  WHY:  Older customers worried about pressing the wrong button. Nothing is
+        ordered until they have seen the full total (U4).
+  WHAT: Every item, the delivery fee and the total, with one button to order.
+#}
+{% extends "base.html" %}
+{% block title %}Confirm your order{% endblock %}
+{% block content %}
+<h1>Check your order</h1>
+<table class="basket">
+  <thead><tr><th>Item</th><th>Quantity</th><th>Cost</th></tr></thead>
+  <tbody>
+  {% for item in items %}
+    <tr><td data-label="Item">{{ item.name }} ({{ item.pack_size }})</td>
+        <td data-label="Quantity">{{ item.quantity }}</td>
+        <td data-label="Cost">{{ (item.price_pence * item.quantity)|pounds }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p>Subtotal: {{ subtotal|pounds }}</p>
+{% if details.method == 'delivery' %}
+  <p>Delivery to: {{ details.address }}, {{ details.postcode }}</p>
+  <p>Delivery: <span id="fee">{{ "Free" if fee == 0 else fee|pounds }}</span></p>
+{% else %}
+  <p>Collect from the shop. Pay when you collect.</p>
+{% endif %}
+<p class="total">Total to pay: <strong id="total">{{ total|pounds }}</strong></p>
+<p class="small">You pay when your order arrives or when you collect it.</p>
+
+<form method="post">
+  <button type="submit">Place order</button>
+</form>
+<p><a href="{{ url_for('checkout') }}">Change delivery details</a> or <a href="{{ url_for('basket') }}">change basket</a></p>
+{% endblock %}

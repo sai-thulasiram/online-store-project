@@ -1,0 +1,70 @@
+ID,Type,Description,Test data,Expected,Actual,Result
+A1,Unit,Capitals must not matter,MILK,Semi-skimmed milk; Milk chocolate bar,Semi-skimmed milk; Milk chocolate bar,Pass
+A2,Unit,Part of a word must match,mil,Semi-skimmed milk; Milk chocolate bar,Semi-skimmed milk; Milk chocolate bar,Pass
+A3,Unit,Words may be typed in any order,milk semi,Semi-skimmed milk,Semi-skimmed milk,Pass
+A4,Unit,No match must not cause an error,zzz,(none),(none),Pass
+A5,Unit,Blank search shows everything,(blank),Semi-skimmed milk; Apples; Bananas; Milk chocolate bar,Semi-skimmed milk; Apples; Bananas; Milk chocolate bar,Pass
+A6,Unit,Two equal prices must keep their order,price_pence up,Apples; Bananas; Semi-skimmed milk; Milk chocolate bar,Apples; Bananas; Semi-skimmed milk; Milk chocolate bar,Pass
+A7,Unit,Two equal prices must keep their order,price_pence down,Milk chocolate bar; Semi-skimmed milk; Apples; Bananas,Milk chocolate bar; Semi-skimmed milk; Apples; Bananas,Pass
+A8,Unit,Alphabetical order,name up,Apples; Bananas; Milk chocolate bar; Semi-skimmed milk,Apples; Bananas; Milk chocolate bar; Semi-skimmed milk,Pass
+A9,Unit,Smallest allowed,1,1,1,Pass
+A10,Unit,Largest allowed,99,99,99,Pass
+A11,Unit,Just below the range,0,Quantity must be from 1 to 99,Quantity must be from 1 to 99,Pass
+A12,Unit,Just above the range,100,Quantity must be from 1 to 99,Quantity must be from 1 to 99,Pass
+A13,Unit,Negative number,-1,Quantity must be a whole number,Quantity must be a whole number,Pass
+A14,Unit,Wrong data type,abc,Quantity must be a whole number,Quantity must be a whole number,Pass
+A15,Unit,Far above the range,1000,Quantity must be from 1 to 99,Quantity must be from 1 to 99,Pass
+A16,Unit,Valid and in the area,AG1 2BX,accepted,accepted,Pass
+A17,Unit,Small letters must be accepted,ag2 4dt,accepted,accepted,Pass
+A18,Unit,Valid format but outside the area,AG9 1AA,"Sorry, we do not deliver to that postcode","Sorry, we do not deliver to that postcode",Pass
+A19,Unit,Wrong format,12345,"Enter a valid UK postcode, like AG1 2BX","Enter a valid UK postcode, like AG1 2BX",Pass
+A20,Unit,Empty field,(blank),Enter your postcode,Enter your postcode,Pass
+A21,Unit,Smallest delivery order,500,250,250,Pass
+A22,Unit,1p below the minimum,499,The minimum order for delivery is £5.00,The minimum order for delivery is £5.00,Pass
+A23,Unit,Exactly the minimum,500,accepted,accepted,Pass
+A24,Unit,1p below free delivery,1999,250,250,Pass
+A25,Unit,Exactly free delivery,2000,0,0,Pass
+A26,Unit,One more than the stock,3 of 2,Only 2 of Free range eggs in stock,Only 2 of Free range eggs in stock,Pass
+A27,Unit,Exactly the stock,2 of 2,accepted,accepted,Pass
+B1,System,"Each category shows only its products, price shown as £1.50",see test plan 2.9.2,as in test plan,as expected,Pass
+B2,System,Stock 1 shows In stock; stock 0 shows Out of stock,see test plan 2.9.2,as in test plan,as expected,Pass
+B3,System,Second registration with the same email (in capitals) is refused,see test plan 2.9.2,as in test plan,as expected,Pass
+B4,System,Only the correct password logs in,see test plan 2.9.2,as in test plan,as expected,Pass
+B5,System,"The User table holds a hash, not the password",see test plan 2.9.2,as in test plan,as expected,Pass
+B6,System,SQL injection in the login box is refused without an error page,see test plan 2.9.2,as in test plan,as expected,Pass
+B17,System,A phone number of letters is refused (added in iteration 2),see test plan 2.9.2,as in test plan,as expected,Pass
+B7,System,"Totals £4.25, then £5.70, then £4.35",see test plan 2.9.2,as in test plan,as expected,Pass
+B8,System,"Quantities 0, -1, abc and 1000 are refused; basket unchanged",see test plan 2.9.2,as in test plan,as expected,Pass
+B16,System,Adding the same product twice adds up: 2 + 1 = 3 (£4.35),see test plan 2.9.2,as in test plan,as expected,Pass
+B9a,System,"Postcodes AG1 2BX, ag2 4dt accepted; AG9 1AA, 12345, blank refused",see test plan 2.9.2,as in test plan,as expected,Pass
+B9b,System,Subtotal £4.99 refused; fee £2.50 at £5.00 and £19.99; free at £20.00,see test plan 2.9.2,as in test plan,as expected,Pass
+B10,System,"Last item: first order works, second is refused naming the item, stock 0",see test plan 2.9.2,as in test plan,as expected,Pass
+B20,System,place_order() with too little stock saves nothing (milk stays at 5),see test plan 2.9.2,as in test plan,as expected,Pass
+B11,System,One new order is saved and stock falls from 12 to 10,see test plan 2.9.2,as in test plan,as expected,Pass
+B12,System,Another customer's order shows Not found; the owner can see it,see test plan 2.9.2,as in test plan,as expected,Pass
+B18,System,Basket is kept after logging in at checkout (added in iteration 4),see test plan 2.9.2,as in test plan,as expected,Pass
+B13,System,Every admin page sends logged-out users and customers to log in,see test plan 2.9.2,as in test plan,as expected,Pass
+B14,System,"Add, edit, stock change, remove and put back all show on the shop page",see test plan 2.9.2,as in test plan,as expected,Pass
+B15,System,"The owner sees the order, marks it Packed, and the customer sees Packed",see test plan 2.9.2,as in test plan,as expected,Pass
+B19,System,"Price 1.5 is saved as 150p, not 105p (added in iteration 5)",see test plan 2.9.2,as in test plan,as expected,Pass
+R1,Robustness,"1,000 characters in every box",'x' x 1000,a message or a normal page; no crash (no code 500),"status codes [200, 200, 200, 302, 302, 200]",Pass
+R2,Robustness,Spaces only in the register form,'   ',Enter your name; Enter your email address; Enter your phone number,messages shown,Pass
+R3,Robustness,HTML in a name is shown as plain text,<script>alert('hi')</script>,"&lt;script&gt; in the page, never <script>",escaped,Pass
+R4,Robustness,SQL typed into search,'; DROP TABLE Product; --,No products found; Product table still there,no products found,Pass
+R5,Robustness,Made-up addresses and values,"?category=abc, ?category=999, ?sort=hack, /orders/abc, /nothing-here","a page or Page not found (200, 404 or a redirect); no crash","status codes [200, 404, 200, 404, 404]",Pass
+R6,Robustness,An ID with 25 digits,9999999999999999999999999,Page not found (404),"[404, 404]",Pass
+R7,Robustness,Product removed by the shop while in a basket,product 1 hidden,taken out of the basket with a message,message shown,Pass
+R8,Robustness,Database cannot be opened,database path is a folder,"'Something went wrong' page (500), no Python error shown","500, error page",Pass
+S1,Security,Five wrong passwords,"password, Password123, ...",never logged in,never logged in,Pass
+S2,Security,Two users with the same password,password123 twice,two different hashes,different,Pass
+S3,Security,A forged session cookie claiming to be user 1,fake cookie,sent to log in (302),302 to /login,Pass
+S4,Security,My orders after logging out,/orders,sent to log in (302),302,Pass
+S5,Security,Customer sends the admin stock form,stock = 0 for product 1,refused; stock unchanged,"302, stock 30",Pass
+S6,Security,Register form with an error,password MySecretPass1,password not sent back,not in page,Pass
+D1,Database,INSERT then SELECT a product,"Test loaf, 99p, stock 3",row found with 99 and 3,"{'PricePence': 99, 'Stock': 3}",Pass
+D2,Database,UPDATE a product's stock,stock 3 -> 7,7,7,Pass
+D3,Database,Product in a category that does not exist,CategoryID 999,FOREIGN KEY constraint failed,FOREIGN KEY constraint failed,Pass
+D4,Database,Stock below zero,-1,CHECK constraint failed,CHECK constraint failed: Stock >= 0,Pass
+D5,Database,"Same email twice, different case",same@ / SAME@,second refused,refused,Pass
+D6,Database,DELETE a product that has been ordered,Test loaf,FOREIGN KEY constraint failed (old orders are protected),FOREIGN KEY constraint failed,Pass
+D7,Database,GROUP BY / SUM sales query after one order,1 x Test loaf,"1 order, goods £0.99, Test loaf top with 1 unit","1 order, goods 99p, top Test loaf x1",Pass

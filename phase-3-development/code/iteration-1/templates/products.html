@@ -1,0 +1,43 @@
+{#
+  products.html - Screen 1: browse, search and sort products
+  WHY:  The main page. Search was the second most wanted feature (25%), and
+        "In stock" / "Out of stock" the most wanted (42%).
+  WHAT: Category links, then one card per product. (Search, sort and the
+        basket are added in iteration 3.)
+  HOW:  Each category link is /?category=3, so the address says which
+        category is shown and the Back button works.
+#}
+{% extends "base.html" %}
+{% block title %}{{ category.name if category else "All products" }}{% endblock %}
+{% block content %}
+
+<nav class="categories" aria-label="Categories">
+  <a href="{{ url_for('products') }}" {% if not category %}class="current"{% endif %}>All</a>
+  {% for item in categories %}
+    <a href="{{ url_for('products', category=item.id) }}"
+       {% if category and category.id == item.id %}class="current"{% endif %}>{{ item.name }}</a>
+  {% endfor %}
+</nav>
+
+<h1>{{ category.name if category else "All products" }}</h1>
+
+{% if not products %}
+  <p class="empty">No products in this category yet.</p>
+{% endif %}
+
+<div class="grid">
+  {% for product in products %}
+  <article class="card" id="product-{{ product.id }}">
+    <h2>{{ product.name }}</h2>
+    <p class="pack">{{ product.pack_size }}{% if product.description %} - {{ product.description }}{% endif %}</p>
+    <p class="price">{{ product.price_pence|pounds }}</p>
+    {# Words, not only colour, so it is clear to colour-blind customers. #}
+    {% if product.stock > 0 %}
+      <p class="stock in">In stock</p>
+    {% else %}
+      <p class="stock out">Out of stock</p>
+    {% endif %}
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

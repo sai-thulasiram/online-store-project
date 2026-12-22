@@ -18,7 +18,7 @@ Apply the methods to your own chosen use case.
 | 4 | `python3 04_questionnaire_summary.py` | Turning questionnaire answers into counts and percentages |
 
 On Windows, type `python` instead of `python3`.
-If Flask is missing, run `pip install -r requirements.txt` in the `code` folder.
+If Flask is missing, run `python -m pip install flask` (Windows) or `python3 -m pip install flask` (Mac).
 
 ## Rules
 

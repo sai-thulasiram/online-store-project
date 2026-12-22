@@ -1,0 +1,36 @@
+{#
+  admin_orders.html - Screen 7: orders to do (staff only)
+  WHY:  One place for all orders instead of a phone, WhatsApp and a notebook
+        (P2). Mr Mehta asked to see only what he still has to do.
+  WHAT: One card per order with the customer's phone number, the items and
+        ONE big button for the next step, so a wrong status cannot be chosen.
+#}
+{% extends "base.html" %}
+{% block title %}Orders{% endblock %}
+{% block content %}
+<h1>{{ "Completed orders" if show_completed else "Orders to do" }}</h1>
+<p>
+  {% if show_completed %}<a href="{{ url_for('admin_orders') }}">Show orders to do</a>
+  {% else %}<a href="{{ url_for('admin_orders', show='completed') }}">Show completed orders</a>{% endif %}
+</p>
+
+{% if not orders %}<p class="empty">No orders here.</p>{% endif %}
+
+{% for order in orders %}
+<article class="panel order" id="order-{{ order.id }}">
+  <h2>Order {{ order.id }} <span class="status">{{ order.status }}</span></h2>
+  {# tel: lets Mr Mehta tap the number to ring the customer (asked for in acceptance testing). #}
+  <p>{{ order.ordered_at|nice_date }}. {{ order.customer }}, phone <a href="tel:{{ order.phone }}">{{ order.phone }}</a></p>
+  <p><strong>{% if order.method == 'delivery' %}Deliver to {{ order.address }}, {{ order.postcode }}{% else %}Collection{% endif %}</strong></p>
+  <ul>
+    {% for item in order.item_list %}<li>{{ item.quantity }} x {{ item.name }} ({{ item.pack_size }})</li>{% endfor %}
+  </ul>
+  <p>Total {{ (order.subtotal_pence + order.fee_pence)|pounds }} (delivery {{ order.fee_pence|pounds }})</p>
+  {% if order.next_status %}
+    <form method="post" action="{{ url_for('admin_next_status', order_id=order.id) }}">
+      <button type="submit">Mark as: {{ order.next_status }}</button>
+    </form>
+  {% endif %}
+</article>
+{% endfor %}
+{% endblock %}

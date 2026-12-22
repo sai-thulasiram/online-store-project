@@ -1,0 +1,65 @@
+{#
+  products.html - Screen 1: browse, search and sort products
+  WHY:  The main page. Search was the second most wanted feature (25%), and
+        "In stock" / "Out of stock" the most wanted (42%).
+  WHAT: Category links, a search box with a sort list, then one card per product.
+  HOW:  The search form uses method="get", so the search is part of the web
+        address (/?q=milk&sort=price_low). The address can be bookmarked and
+        the Back button works.
+#}
+{% extends "base.html" %}
+{% block title %}{{ category.name if category else "All products" }}{% endblock %}
+{% block content %}
+
+<nav class="categories" aria-label="Categories">
+  <a href="{{ url_for('products') }}" {% if not category %}class="current"{% endif %}>All</a>
+  {% for item in categories %}
+    <a href="{{ url_for('products', category=item.id) }}"
+       {% if category and category.id == item.id %}class="current"{% endif %}>{{ item.name }}</a>
+  {% endfor %}
+</nav>
+
+<form class="search" method="get" action="{{ url_for('products') }}">
+  {% if category %}<input type="hidden" name="category" value="{{ category.id }}">{% endif %}
+  <label for="q">Search for a product</label>
+  <input id="q" name="q" type="search" value="{{ search_text }}" maxlength="50" placeholder="For example: milk">
+  <label for="sort">Sort by</label>
+  <select id="sort" name="sort">
+    <option value="name" {% if sort_key == 'name' %}selected{% endif %}>Name, A to Z</option>
+    <option value="price_low" {% if sort_key == 'price_low' %}selected{% endif %}>Price, low to high</option>
+    <option value="price_high" {% if sort_key == 'price_high' %}selected{% endif %}>Price, high to low</option>
+  </select>
+  <button type="submit">Show products</button>
+</form>
+
+<h1>
+  {% if search_text %}Results for "{{ search_text }}"{% if category %} in {{ category.name }}{% endif %}
+  {% else %}{{ category.name if category else "All products" }}{% endif %}
+</h1>
+
+{% if not products %}
+  <p class="empty">No products found. Check the spelling, or try a shorter word.</p>
+{% endif %}
+
+<div class="grid">
+  {% for product in products %}
+  <article class="card" id="product-{{ product.id }}">
+    <h2>{{ product.name }}</h2>
+    <p class="pack">{{ product.pack_size }}{% if product.description %} - {{ product.description }}{% endif %}</p>
+    <p class="price">{{ product.price_pence|pounds }}</p>
+    {# Words, not only colour, so it is clear to colour-blind customers. #}
+    {% if product.stock > 0 %}
+      <p class="stock in">In stock</p>
+      <form method="post" action="{{ url_for('basket_add', product_id=product.id) }}" class="add">
+        <input type="hidden" name="back" value="{{ request.full_path }}">
+        <label for="qty-{{ product.id }}">Quantity</label>
+        <input id="qty-{{ product.id }}" name="quantity" type="number" value="1" min="1" max="99">
+        <button type="submit">Add to basket</button>
+      </form>
+    {% else %}
+      <p class="stock out">Out of stock</p>
+    {% endif %}
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

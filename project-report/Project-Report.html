@@ -30,6 +30,10 @@
   .wide svg { min-width: 520px; }
   .screens { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
   .screens figure { margin: 0; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; margin: 14px 0; }
+  .shots figure { margin: 0; }
+  .shots img { width: 100%; height: auto; border: 1px solid #999; display: block; }
+  figure img { max-width: 100%; }
   .note { border: 2px solid #444; padding: 8px 14px; margin: 14px 0; }
   .titlepage { text-align: center; margin: 40px 0 50px; }
   .titlepage p { margin: 6px 0; }
@@ -40,6 +44,7 @@
     h2 { page-break-before: always; }
     h3, h4 { page-break-after: avoid; }
     tr, figure, blockquote { page-break-inside: avoid; }
+    .shots { grid-template-columns: repeat(3, 1fr); }
     .wide svg { min-width: 0; }
     pre { white-space: pre-wrap; }
   }
@@ -84,9 +89,40 @@
         <li>Test plan</li>
       </ol>
     </li>
-    <li>Development <span class="small">(added in Phase 3)</span></li>
-    <li>Testing and Evaluation <span class="small">(added in Phase 4)</span></li>
-    <li>Appendices: A Interview record, B Questionnaire, C Observation log, D Design review</li>
+    <li>Development
+      <ol>
+        <li>Development environment</li>
+        <li>Database implementation</li>
+        <li>Iteration 1: database, categories and product list</li>
+        <li>Iteration 2: register, log in and log out</li>
+        <li>Iteration 3: search, sort and basket</li>
+        <li>Iteration 4: checkout and my orders</li>
+        <li>Iteration 5: admin pages and sales summary</li>
+        <li>Programming techniques</li>
+        <li>Validation as built</li>
+        <li>Changes from the design</li>
+      </ol>
+    </li>
+    <li>Testing and Evaluation
+      <ol>
+        <li>Testing strategy</li>
+        <li>Testing for function and robustness</li>
+        <li>Failed test during final testing</li>
+        <li>Performance</li>
+        <li>Different screen sizes</li>
+        <li>Usability testing</li>
+        <li>Acceptance testing</li>
+        <li>Evaluation against the success criteria</li>
+        <li>Evaluation of the usability features</li>
+        <li>Meeting the stakeholders' needs</li>
+        <li>Limitations</li>
+        <li>Maintenance</li>
+        <li>Evaluation of the technical decisions</li>
+        <li>Further development</li>
+        <li>Conclusion</li>
+      </ol>
+    </li>
+    <li>Appendices: A Interview record, B Questionnaire, C Observation log, D Design review, E Code files</li>
   </ol>
 </div>
 
@@ -301,7 +337,7 @@
 <h4>1.7.2 Non-functional requirements</h4>
 <table>
   <tr><th>ID</th><th>Requirement</th><th>Source</th><th>Reason</th></tr>
-  <tr><td>N1</td><td>Passwords are stored as salted hashes, never as plain text</td><td>Good practice</td><td>If the database were stolen, passwords would not be revealed.</td></tr>
+  <tr><td>N1</td><td>Passwords are stored as hashes, never as plain text</td><td>Good practice</td><td>If the database were stolen, passwords would not be revealed.</td></tr>
   <tr><td>N2</td><td>All database queries use parameters, not text joined together</td><td>Good practice</td><td>Prevents SQL injection attacks.</td></tr>
   <tr><td>N3</td><td>All inputs are validated with clear error messages</td><td>Observation, persona</td><td>Prevents bad data and helps less confident users.</td></tr>
   <tr><td>N4</td><td>Pages load within 2 seconds on the shop's laptop</td><td>Interview</td><td>Slow pages would put customers off.</td></tr>
@@ -576,7 +612,7 @@ function merge(left, right, field, descending)
     append whatever is left in left, then in right, to result
     return result
 endfunction</pre>
-<p><strong>Justification:</strong> merge sort is O(n log n). Bubble and insertion sort are O(n&sup2;) in the worst case: for 450 products that is about 200,000 steps instead of about 4,000. Quick sort is also fast on average but can fall to O(n&sup2;). Merge sort is also <em>stable</em>: if two values are equal the left one is taken first, so products with the same price stay in the order they were in. It uses extra memory for the new lists, which does not matter at this size. Names are compared in lower case.</p>
+<p><strong>Justification:</strong> merge sort is O(n log n). Bubble and insertion sort are O(n&sup2;) in the worst case: for 450 products that is about 200,000 steps instead of about 4,000. Quick sort is also fast on average but can fall to O(n&sup2;). When two values are equal, the merge takes the left one first, so products with the same price stay in the order they were in. It uses extra memory for the new lists, which does not matter at this size. Names are compared in lower case.</p>
 <table>
   <tr><th>Step</th><th>Trace of sorting prices [145, 99, 210, 99]</th></tr>
   <tr><td>Split</td><td>[145, 99] and [210, 99]</td></tr>
@@ -591,16 +627,16 @@ endfunction</pre>
     if compact == &quot;&quot; then
         return error &quot;Enter your postcode&quot;
     endif
-    inward = last 3 characters of compact
-    outward = the characters before inward
-    if shape(inward) != &quot;DLL&quot; OR shape(outward) not in
-            [&quot;LD&quot;, &quot;LDD&quot;, &quot;LLD&quot;, &quot;LLDD&quot;, &quot;LDL&quot;, &quot;LLDL&quot;] then
+    if compact.length &lt; 5 OR compact.length &gt; 7
+            OR compact[0] is not a letter
+            OR the last 3 characters are not digit, letter, letter then
         return error &quot;Enter a valid UK postcode, like AG1 2BX&quot;
     endif
+    inward = last 3 characters of compact
+    outward = the characters before inward
     return outward + &quot; &quot; + inward
 endfunction</pre>
-<p>The function <code>shape</code> changes each letter to L, each digit to D and anything else to ?. So "AG1" has the shape "LLD".</p>
-<p><strong>Justification:</strong> I could have used a regular expression, but a list of six shapes is easier to read, explain and check. Customers can type the postcode with or without the space and in small letters. The delivery area is checked separately, after the format, so that the customer gets the right message: one mistake can be fixed and the other cannot.</p>
+<p><strong>Justification:</strong> UK postcodes are 5 to 7 characters long without the space, start with a letter and always end with a digit and two letters (such as "2BX"). Checking these few things catches most typing mistakes. I could have used a regular expression, but separate checks are easier to read, explain and test. The check does not prove the postcode exists, only that it looks right. Customers can type the postcode with or without the space and in small letters. The delivery area is checked separately, after the format, so that the customer gets the right message: one mistake can be fixed and the other cannot.</p>
 
 <h4>2.4.4 Register and log in</h4>
 <pre>procedure register(name, email, phone, password)
@@ -625,7 +661,7 @@ procedure login(email, password)
         show &quot;Email or password is incorrect&quot;
     endif
 endprocedure</pre>
-<p><strong>Justification:</strong> a hash cannot be turned back into the password, and a random salt means two people with the same password have different hashes. I will use <code>werkzeug.security</code>, because writing my own security code would be less safe. The login error does not say <em>which</em> part was wrong, so it does not help someone guess which emails are registered. Nobody can register as staff: the admin account is created by a separate setup program.</p>
+<p><strong>Justification:</strong> a hash cannot be turned back into the password, so even someone who sees the database cannot read the passwords. I will use <code>werkzeug.security</code>, because writing my own security code would be less safe. The login error does not say <em>which</em> part was wrong, so it does not help someone guess which emails are registered. Nobody can register as staff: the admin account is created by a separate setup program.</p>
 
 <h4>2.4.5 Checking permission for admin pages</h4>
 <pre>function requireAdmin()
@@ -732,10 +768,9 @@ endfunction</pre>
   <tr><td><code>products</code></td><td>List of dictionaries</td><td>Rows read from the database</td><td>A list keeps its order, which sorting needs. Field names such as <code>product["name"]</code> are clearer than positions.</td></tr>
   <tr><td><code>errors</code></td><td>List of strings</td><td>Problems found at checkout</td><td>There may be none or several. An empty list means the order is fine.</td></tr>
   <tr><td><code>price_pence</code>, <code>subtotal</code>, <code>fee</code></td><td>Integer</td><td>Money</td><td>Exact, unlike real numbers.</td></tr>
-  <tr><td><code>OUTWARD_SHAPES</code></td><td>Set of strings</td><td>Valid postcode patterns</td><td>Checking whether a value is in a set is fast, and the order does not matter.</td></tr>
   <tr><td><code>FREE_DELIVERY_PENCE</code>, <code>MINIMUM_DELIVERY_PENCE</code></td><td>Integer constants</td><td>The shop's rules</td><td>Named once at the top of the file, so a change is made in one place.</td></tr>
 </table>
-<p>The basket is kept in the session, not a database table, because it is temporary and customers can fill it before logging in. Flask signs the session so that it cannot be changed by the user, but it can be read, so nothing secret is put in it.</p>
+<p>The basket is kept in the session, not a database table, because it is temporary and customers can fill it before logging in. Flask stops the user changing the session, but the user can read it, so nothing secret is put in it.</p>
 
 <h3>2.7 Validation and error handling</h3>
 <table>
@@ -766,7 +801,7 @@ endfunction</pre>
 <p>Testing happens at three points: each algorithm on its own, each iteration when it is finished, and the whole system at the end. I chose four kinds of data: <strong>normal</strong> data that should work, <strong>boundary</strong> data on each side of a limit, where mistakes such as using &gt; instead of &gt;= show up, <strong>erroneous</strong> data that should be rejected, and <strong>blank</strong> data.</p>
 
 <h4>2.9.1 Algorithm tests</h4>
-<p>The search and sort tests use four products: Semi-skimmed milk (145p), Apples (99p), Bananas (99p) and Milk chocolate bar (150p). Apples and Bananas have the same price so that the tests check the sort is stable.</p>
+<p>The search and sort tests use four products: Semi-skimmed milk (145p), Apples (99p), Bananas (99p) and Milk chocolate bar (150p). Apples and Bananas have the same price so that the tests check that equal prices stay in their original order.</p>
 <table>
   <tr><th>ID</th><th>SC</th><th>Part</th><th>Input</th><th>Type</th><th>Expected result</th><th>Why this data</th></tr>
   <tr><td>A1</td><td>SC6</td><td>search</td><td>MILK</td><td>Normal</td><td>Semi-skimmed milk; Milk chocolate bar</td><td>Capitals must not matter</td></tr>
@@ -834,10 +869,743 @@ endfunction</pre>
 <p>Yes. SC1 to SC5 are covered by B1 to B5, SC6 and SC7 by A1 to A8, SC8 to SC17 by B7 to B15 (with A9 to A27), SC18 by C2 and SC19 by C3.</p>
 
 <h2>3. Development</h2>
-<p class="small">This section will be added in Phase 3.</p>
+<p>I built the system between 21 and 30 December 2026 in the five iterations planned in section 2.1. Each iteration ended with a working program, which I tested with the tests for that iteration and all the earlier ones, and then showed to Mr Mehta. This section explains the environment and the database, then goes through each iteration: what I built and why, the important code, the tests, what went wrong and how I fixed it, and the review.</p>
+
+<h3>3.1 Development environment</h3>
+<h4>Languages</h4>
+<table>
+  <tr><th>Language</th><th>What it does in the system</th><th>Why I chose it</th></tr>
+  <tr><td>Python 3.12</td><td>All the logic: pages, validation, search, sort, checkout rules</td><td>The language I know best from the course. It has SQLite built in.</td></tr>
+  <tr><td>SQL (SQLite)</td><td>Creating the tables and every read and write of data</td><td>A relational database fits the linked data (section 2.3). SQLite is a single file, needs no server and is free.</td></tr>
+  <tr><td>HTML with Jinja</td><td>The structure of each page. Jinja fills in data, for example <code>{{ product.name }}</code></td><td>Every browser understands HTML. Jinja comes with Flask and escapes data automatically.</td></tr>
+  <tr><td>CSS</td><td>Layout, colours and text size; the phone layout</td><td>Keeps the look separate from the content.</td></tr>
+</table>
+<p>The languages work together like this: the browser sends a request; Python decides what to do and uses SQL to read or save data; Python passes the results to a Jinja template, which produces HTML; the browser shows the HTML using the CSS. I did not use JavaScript, so every page works even if JavaScript is switched off, and everything that matters is checked on the server.</p>
+
+<h4>Software</h4>
+<table>
+  <tr><th>Software</th><th>Used for</th></tr>
+  <tr><td>Visual Studio Code with the Python extension</td><td>Writing code, the terminal, and the debugger (breakpoints and the Variables panel)</td></tr>
+  <tr><td>DB Browser for SQLite</td><td>Looking at the tables during testing and trying SQL by hand</td></tr>
+  <tr><td>Git</td><td>Saving a version at the end of every session, with a message saying what changed</td></tr>
+  <tr><td>Google Chrome developer tools</td><td>Testing the phone layout (device mode) and checking text sizes</td></tr>
+</table>
+
+<h4>Libraries</h4>
+<table>
+  <tr><th>Library</th><th>Purpose</th><th>How it fits in</th></tr>
+  <tr><td>Flask 3.1</td><td>Turns web addresses into calls to my functions; sessions; flash messages</td><td>Each page is a function with <code>@app.route</code> above it.</td></tr>
+  <tr><td>Jinja (installed with Flask)</td><td>Templates</td><td><code>render_template("basket.html", items=items)</code> fills the template.</td></tr>
+  <tr><td>Werkzeug (installed with Flask)</td><td>Password hashing</td><td><code>generate_password_hash()</code> when registering, <code>check_password_hash()</code> when logging in.</td></tr>
+  <tr><td><code>sqlite3</code> (built into Python)</td><td>Connecting to the database</td><td>Used only in <code>database.py</code> and <code>setup_database.py</code>.</td></tr>
+</table>
+<p>The system uses no outside services or APIs. Flask is the only thing that has to be installed (<code>python -m pip install flask</code>).</p>
+
+<h4>Project structure and configuration</h4>
+<pre>greenway/
+  app.py               pages (routes)
+  database.py          every SQL query
+  validation.py        input checks
+  search.py            search algorithm
+  merge_sort.py        sort algorithm
+  checkout_rules.py    delivery area, fees, minimum order, order statuses
+  schema.sql           CREATE TABLE commands
+  setup_database.py    builds shop.db, sample data and the admin account
+  test_iteration_5.py  automatic tests
+  shop.db              the database (made by setup_database.py)
+  templates/           15 HTML templates
+  static/style.css     the style sheet</pre>
+<p>There are only three settings, and each is in one place:</p>
+<ul>
+  <li><strong>Database location:</strong> <code>DATABASE_FILE</code> at the top of <code>database.py</code>. The test programs change it to a temporary file, so tests never touch the real data.</li>
+  <li><strong>Secret key</strong> (used to sign the session): <code>app.secret_key = secrets.token_hex(32)</code>. A new random key is made each time the program starts, so it is never written in the code. The side effect is that everyone is logged out when the program restarts (section 4.11).</li>
+  <li><strong>Shop rules:</strong> constants such as <code>FREE_DELIVERY_PENCE = 2000</code> at the top of <code>checkout_rules.py</code>, and the delivery districts in the DeliveryZone table.</li>
+</ul>
+<p>To run the system: <code>python setup_database.py</code> once (it asks for the admin email and password), then <code>python app.py</code>, and open <code>http://127.0.0.1:5000</code>. If <code>shop.db</code> is missing, <code>app.py</code> stops with a message saying to run the setup first.</p>
+
+<h3>3.2 Database implementation</h3>
+<h4>Creation</h4>
+<p>The database is built by <code>setup_database.py</code>. It deletes any old <code>shop.db</code>, runs every command in <code>schema.sql</code> with <code>executescript()</code>, then adds the 7 categories, 28 sample products and 3 delivery districts with <code>executemany()</code>, and finally the admin account. <code>schema.sql</code> is the file I wrote and tested in the Design prototype (section 2.3), so the database could be rebuilt from nothing at any time during development. This was useful whenever testing left the data in a mess.</p>
+
+<h4>Relationships</h4>
+<table>
+  <tr><th>Relationship</th><th>Type</th><th>How it is enforced</th></tr>
+  <tr><td>Category to Product</td><td>One-to-many</td><td><code>FOREIGN KEY (CategoryID) REFERENCES Category</code></td></tr>
+  <tr><td>User to CustomerOrder</td><td>One-to-many</td><td><code>FOREIGN KEY (UserID) REFERENCES User</code></td></tr>
+  <tr><td>CustomerOrder to Product</td><td>Many-to-many, through OrderItem</td><td>OrderItem has two foreign keys and the composite primary key (OrderID, ProductID)</td></tr>
+  <tr><td>DeliveryZone</td><td>No foreign key: looked up by district</td><td>An order keeps its own copy of the postcode and fee, so a later change to the zones does not change old orders</td></tr>
+</table>
+<p>SQLite only enforces foreign keys if <code>PRAGMA foreign_keys = ON</code> is sent on every connection. This is done in one function, so it cannot be forgotten (test D3 in section 4 proves it).</p>
+
+<h4>SQL used</h4>
+<table>
+  <tr><th>SQL</th><th>Where</th><th>Example from my code</th></tr>
+  <tr><td>CREATE TABLE</td><td><code>schema.sql</code></td><td>Six tables with PRIMARY KEY, FOREIGN KEY, NOT NULL, UNIQUE and CHECK</td></tr>
+  <tr><td>INSERT</td><td><code>add_user()</code>, <code>add_product()</code>, <code>place_order()</code></td><td><code>INSERT INTO User (FullName, Email, PasswordHash, Phone) VALUES (?, ?, ?, ?)</code></td></tr>
+  <tr><td>SELECT with WHERE and ORDER BY</td><td>Almost every page</td><td><code>... WHERE Product.IsActive = 1 AND Product.CategoryID = ? ORDER BY Product.Name</code></td></tr>
+  <tr><td>JOIN</td><td><code>get_products()</code>, <code>get_order_items()</code>, <code>get_admin_orders()</code></td><td><code>JOIN Category ON Product.CategoryID = Category.CategoryID</code></td></tr>
+  <tr><td>UPDATE</td><td>Stock, status, product details, address</td><td><code>UPDATE CustomerOrder SET Status = ? WHERE OrderID = ? AND Status = ?</code></td></tr>
+  <tr><td>GROUP BY with SUM and COUNT</td><td><code>get_orders_for_user()</code>, <code>get_sales_summary()</code></td><td><code>SUM(OrderItem.Quantity * OrderItem.UnitPricePence) ... GROUP BY CustomerOrder.OrderID</code></td></tr>
+  <tr><td>LIMIT</td><td><code>get_sales_summary()</code></td><td>The ten best sellers</td></tr>
+  <tr><td>Transactions (COMMIT, ROLLBACK)</td><td><code>place_order()</code></td><td>The whole order is saved, or none of it</td></tr>
+</table>
+<p>I did not need DELETE in the program. In the Design I decided that products are hidden (IsActive = 0) and never deleted, because old orders refer to them. Orders and customers are kept as records. The database refuses to delete a product that has been ordered (test D6).</p>
+
+<h4>The most important queries</h4>
+<p><strong>1. Placing an order</strong> (<code>place_order()</code> in <code>database.py</code>)</p>
+<pre>cursor = connection.execute("""
+    INSERT INTO CustomerOrder (UserID, Method, Address, Postcode, DeliveryFeePence)
+    VALUES (?, ?, ?, ?, ?)
+""", (user_id, method, address, postcode, fee_pence))
+order_id = cursor.lastrowid
+
+for item in items:
+    cursor = connection.execute("""
+        UPDATE Product SET Stock = Stock - ?
+        WHERE ProductID = ? AND Stock &gt;= ? AND IsActive = 1
+    """, (item["quantity"], item["id"], item["quantity"]))
+    if cursor.rowcount == 0:
+        connection.rollback()
+        return None, f"Sorry, there is not enough {item['name']} left. ..."
+    connection.execute("""
+        INSERT INTO OrderItem (OrderID, ProductID, Quantity, UnitPricePence)
+        VALUES (?, ?, ?, ?)
+    """, (order_id, item["id"], item["quantity"], item["price_pence"]))
+
+connection.commit()</pre>
+<ul>
+  <li><strong>Purpose:</strong> save the order and reduce the stock (R11, SC13).</li>
+  <li><strong>Data:</strong> writes to CustomerOrder and OrderItem, updates Product.</li>
+  <li><strong>How:</strong> Python starts a transaction at the first INSERT. <code>lastrowid</code> gives the new OrderID, which each OrderItem needs. The UPDATE only matches a row if there is enough stock, so <code>rowcount</code> tells me whether it worked. Nothing is permanent until <code>commit()</code>.</li>
+  <li><strong>Why:</strong> without the transaction, running out of the second item would leave an order with only the first item, and its stock already reduced.</li>
+  <li><strong>Output:</strong> <code>(order_id, None)</code>, or <code>(None, message naming the item)</code>.</li>
+</ul>
+
+<p><strong>2. A customer's orders with their totals</strong> (<code>get_orders_for_user()</code>)</p>
+<pre>SELECT CustomerOrder.OrderID AS id, ..., CustomerOrder.Status AS status,
+       SUM(OrderItem.Quantity * OrderItem.UnitPricePence) AS subtotal_pence
+FROM CustomerOrder
+JOIN OrderItem ON CustomerOrder.OrderID = OrderItem.OrderID
+WHERE CustomerOrder.UserID = ?
+GROUP BY CustomerOrder.OrderID
+ORDER BY CustomerOrder.OrderID DESC</pre>
+<ul>
+  <li><strong>Purpose:</strong> the My orders page (R12, SC14).</li>
+  <li><strong>How:</strong> the JOIN gives one row per item. GROUP BY squashes them back to one row per order, and SUM adds up the items. <code>WHERE UserID = ?</code> means a customer only ever gets their own orders.</li>
+  <li><strong>Why:</strong> the total is calculated, not stored, so it can never disagree with the items (design decision in section 2.3).</li>
+  <li><strong>Output:</strong> a list of dictionaries, newest first.</li>
+</ul>
+
+<p><strong>3. Best sellers</strong> (<code>get_sales_summary()</code>)</p>
+<pre>SELECT Product.Name AS name,
+       SUM(OrderItem.Quantity) AS units,
+       SUM(OrderItem.Quantity * OrderItem.UnitPricePence) AS sales_pence
+FROM OrderItem
+JOIN Product ON OrderItem.ProductID = Product.ProductID
+GROUP BY Product.ProductID
+ORDER BY units DESC, Product.Name
+LIMIT 10</pre>
+<ul>
+  <li><strong>Purpose:</strong> the sales summary Mr Mehta asked for (R16).</li>
+  <li><strong>How:</strong> groups all the items ever sold by product, adds up the units and the money, sorts by units and keeps the top ten. Ties are put in name order so the list does not change randomly.</li>
+  <li><strong>Output:</strong> see screenshot 15 in section 3.7.</li>
+</ul>
+
+<h4>Connecting to the database</h4>
+<pre>def get_connection():
+    connection = sqlite3.connect(DATABASE_FILE)
+    connection.row_factory = sqlite3.Row      # row["Name"] instead of row[2]
+    connection.execute("PRAGMA foreign_keys = ON")
+    return connection</pre>
+<p>Every query goes through three small functions: <code>fetch_all()</code> and <code>fetch_one()</code> for SELECT, and <code>change()</code> for INSERT and UPDATE. Each opens a connection, runs one query with its parameters, closes the connection and returns ordinary dictionaries, so the rest of the program never touches SQL. In the queries I renamed columns with AS (for example <code>PricePence AS price_pence</code>) so that the dictionaries have the same field names my search and sort functions were designed with.</p>
+<p><strong>Errors:</strong> <code>change()</code> closes the connection in a <code>finally</code> block, so it is closed even if the query fails. <code>place_order()</code> rolls back on any database error. If the database cannot be opened at all, Flask's error handler shows a plain "Something went wrong" page instead of Python's error (test R8).</p>
+
+<h4>Data integrity and security</h4>
+<ul>
+  <li><strong>Parameters everywhere:</strong> every value is passed with <code>?</code>, never joined into the SQL text, so SQL injection is not possible (tests B6, R4).</li>
+  <li><strong>Constraints:</strong> UNIQUE email (case is ignored), CHECK rules on prices, stock and status, NOT NULL on required fields, and foreign keys. These are a second line of defence behind the validation in Python (tests D3 to D6).</li>
+  <li><strong>Duplicates:</strong> the database refuses a second account with the same email; <code>add_user()</code> catches the error and the page says "That email is already registered" (B3).</li>
+  <li><strong>Sensitive data:</strong> passwords are stored only as hashes (B5). The session holds only the user's ID.</li>
+</ul>
+<p>The database was tested during development by the prototype tests in the Design, by tests B5 and B11 (checking the tables in DB Browser) and by B20, which calls <code>place_order()</code> directly. Further database tests are in section 4.2.</p>
+
+<!-- ============================ ITERATION 1 ============================ -->
+<h3>3.3 Iteration 1: database, categories and product list (21 December)</h3>
+<h4>Aim</h4>
+<p>Build module 2 (Catalogue) from the decomposition, without search and sort: requirements R2 and R3, success criteria SC4 and SC5. This came first because every other part needs the database, and showing products only reads data, so nothing could be damaged while I set up Flask, the templates and the style sheet.</p>
+<h4>What I built</h4>
+<ul>
+  <li><code>setup_database.py</code> with the sample products. I included awkward data on purpose: two products with stock 0 (Onions and Crumpets) and two with the same price (Apples and Bananas).</li>
+  <li><code>database.py</code> with <code>get_connection()</code>, <code>get_categories()</code> and <code>get_products()</code>.</li>
+  <li>One route, <code>/</code>, which reads an optional category from the address, such as <code>/?category=3</code>.</li>
+  <li><code>base.html</code>, which every page extends, and <code>products.html</code>, which loops through the products and makes one card each.</li>
+  <li><code>style.css</code>, written for a phone first. On screens 600px and wider the products are in two columns, and from 900px in three.</li>
+</ul>
+<pre>@app.route("/")
+def products():
+    category_id = request.args.get("category", type=int)   # None if missing
+    category = None
+    if category_id is not None:
+        category = database.get_category(category_id)
+        if category is None:
+            abort(404)
+    return render_template("products.html", products=database.get_products(category_id),
+                           categories=database.get_categories(), category=category)</pre>
+<p><code>type=int</code> means that if someone types <code>?category=abc</code>, Flask gives <code>None</code> instead of crashing, so all products are shown. A category number that does not exist shows "Page not found".</p>
+<pre>{% if product.stock &gt; 0 %}
+  &lt;p class="stock in"&gt;In stock&lt;/p&gt;
+{% else %}
+  &lt;p class="stock out"&gt;Out of stock&lt;/p&gt;
+{% endif %}</pre>
+<p>The stock label is in words as well as colour, as planned in section 2.5.</p>
+<div class="shots">
+  <figure><img src="evidence/screenshots/01_products_phone.png" alt="Products page on a phone"><figcaption>Screenshot 1: the products page on a phone, as finished in iteration 3. In iteration 1 it had the same layout and category buttons, without the search box and the Add to basket buttons.</figcaption></figure>
+</div>
+
+<h4>Testing</h4>
+<table>
+  <tr><th>ID</th><th>Test</th><th>Expected</th><th>Actual (first run)</th><th>Result</th></tr>
+  <tr><td>B1</td><td>Open each category; compare with the database</td><td>Only that category's products, with price and size</td><td>Right products, but Milk chocolate bar showed "£1.5"</td><td>Fail, then pass</td></tr>
+  <tr><td>B2</td><td>Set Apples' stock to 1, then 0</td><td>"In stock", then "Out of stock"</td><td>As expected</td><td>Pass</td></tr>
+</table>
+<p><strong>Failed test B1.</strong> My first version showed prices with <code>"£" + str(price / 100)</code>. For 145p this gave "£1.45", which is why I did not notice at first, but 150p gave "£1.5" and 200p "£2.0". Dividing by 100 makes a float, and Python does not print the trailing zeros. I considered <code>f"{price / 100:.2f}"</code>, which formats the float to two places, but that brings floats back after I had designed the system to avoid them (N5). Instead I wrote a template filter that keeps whole numbers:</p>
+<pre>@app.template_filter("pounds")
+def pounds(pence):
+    return f"£{pence // 100}.{pence % 100:02d}"</pre>
+<p><code>//</code> gives the pounds and <code>%</code> the pence; <code>:02d</code> always shows two digits, so 5p is ".05". In a template it is used as <code>{{ product.price_pence|pounds }}</code>. I retested: B1 and B2 both passed.</p>
+<pre>Iteration 1: categories and products
+[PASS] B1   Each category shows only its products, price shown as £1.50
+[PASS] B2   Stock 1 shows In stock; stock 0 shows Out of stock
+
+2 of 2 tests passed</pre>
+<h4>Review</h4>
+<p>I showed Mr Mehta the product list on my laptop and on my phone on 21 December. He checked a few prices against his shelf labels and was happy with the size of the text. He said Crumpets should not be on the list at all if they never come in; I explained that the admin pages in iteration 5 will let him remove products. <strong>Next:</strong> accounts, because the basket and orders will need to know who the customer is.</p>
+
+<!-- ============================ ITERATION 2 ============================ -->
+<h3>3.4 Iteration 2: register, log in and log out (22 to 23 December)</h3>
+<h4>Aim</h4>
+<p>Build module 1 (Accounts): R1, N1, N3, and success criteria SC1 to SC3. I did this before the basket because the security code is easier to get right while the program is small, and checkout (iteration 4) depends on it.</p>
+<h4>What I built</h4>
+<ul>
+  <li><code>validation.py</code>, starting from my Design prototype, with a new <code>validate_required()</code> for the presence and length checks on the name.</li>
+  <li>The register, login and logout routes, and two templates.</li>
+  <li><code>add_user()</code>, <code>get_user_by_email()</code> and <code>get_user_by_id()</code> in <code>database.py</code>.</li>
+  <li>A <em>context processor</em>: a function Flask runs before every page, so <code>base.html</code> always knows who is logged in and can change the menu.</li>
+</ul>
+<pre>email, error = validate_email(form["email"])
+if error:
+    errors["email"] = error
+...
+if not errors:
+    if database.add_user(full_name, email, generate_password_hash(password), phone):
+        flash("Your account has been created. Please log in.", "success")
+        return redirect(url_for("login"))
+    errors["email"] = "That email is already registered"</pre>
+<p>Every box is checked before anything is saved, and the errors are kept in a dictionary keyed by the box's name, so the template can show each message under its own box. What the user typed is sent back to the form, except the password.</p>
+<pre>user = database.get_user_by_email(email)
+if user is not None and check_password_hash(user["password_hash"], password):
+    session.clear()
+    session["user_id"] = user["id"]
+    ...
+error = "Email or password is incorrect"</pre>
+<p>The same message is shown whether the email or the password was wrong, so the page does not reveal which emails are registered.</p>
+<div class="shots">
+  <figure><img src="evidence/screenshots/04_register_errors.png" alt="Register page with an error under each box"><figcaption>Screenshot 4: every error shown under its own box; what was typed is kept</figcaption></figure>
+  <figure><img src="evidence/screenshots/05_login_error.png" alt="Login page with 'Email or password is incorrect'"><figcaption>Screenshot 5: one message for a wrong email or password</figcaption></figure>
+</div>
+<h4>Testing</h4>
+<table>
+  <tr><th>ID</th><th>Test</th><th>Expected</th><th>Actual</th><th>Result</th></tr>
+  <tr><td>B3</td><td>Register sam@example.com, then SAM@EXAMPLE.COM</td><td>Second refused</td><td>"That email is already registered"</td><td>Pass</td></tr>
+  <tr><td>B4</td><td>Log in with the correct, a wrong and a blank password</td><td>Only the correct one works</td><td>As expected</td><td>Pass</td></tr>
+  <tr><td>B5</td><td>Look at the User table in DB Browser</td><td>A hash, not the password</td><td><code>scrypt:32768:8:1$...</code></td><td>Pass</td></tr>
+  <tr><td>B6</td><td>Email and password <code>' OR '1'='1</code></td><td>Refused, no error page</td><td>"Email or password is incorrect"</td><td>Pass</td></tr>
+  <tr><td>B17</td><td>Register with the phone number "abc" (new test)</td><td>Refused</td><td>First: accepted. After fix: refused</td><td>Fail, then pass</td></tr>
+  <tr><td>B1, B2</td><td>Iteration 1 tests again</td><td>Pass</td><td>Pass</td><td>Pass</td></tr>
+</table>
+<p><strong>Failed test B17.</strong> While trying the register page I typed "abc" in the phone box by mistake and the account was created. My design only had a presence check for the phone number (section 2.7). Mr Mehta needs a number he can actually ring, so this was a gap in the design, not just in the code. I added test B17 to the plan, then wrote <code>validate_phone()</code>: spaces are removed, every character must be a digit, and there must be 10 or 11 digits (the length of UK numbers). I thought about also checking that it starts with 0, but some customers might give a number starting +44, so I kept it simple and noted it as a limitation. After the change B17 passed, and so did all the earlier tests.</p>
+<h4>Review</h4>
+<p>Mr Mehta registered as a customer himself on 23 December and found it straightforward. He asked whether customers could log in with their phone number instead of email; I explained that email is unique for each person but phone numbers can be shared in a family, so I kept email. <strong>Next:</strong> search, sort and the basket.</p>
+
+<!-- ============================ ITERATION 3 ============================ -->
+<h3>3.5 Iteration 3: search, sort and basket (24 and 26 December)</h3>
+<h4>Aim</h4>
+<p>Complete module 2 (search and sort) and build module 3 (Basket): R4 to R6, N5, SC6 to SC9. This is where my Design algorithms become part of the real program.</p>
+<h4>What I built</h4>
+<ul>
+  <li><code>search.py</code> and <code>merge_sort.py</code>, copied from my prototypes, which had already passed tests A1 to A8. I ran those tests again first.</li>
+  <li>The search box and sort list on the products page.</li>
+  <li>The basket: four routes (add, view, update, remove) and the basket page.</li>
+  <li><code>validate_quantity()</code> from the prototype, used by add and update.</li>
+</ul>
+<pre>product_list = database.get_products(category_id)
+product_list = search_products(product_list, search_text)
+field, descending = SORT_OPTIONS[sort_key]
+product_list = merge_sort(product_list, field, descending)</pre>
+<p>The output of each step is the input of the next, as planned in section 2.4.7. <code>SORT_OPTIONS</code> is a dictionary from the value in the address (such as <code>price_low</code>) to the field and direction. Any other value is replaced by the default, so a made-up address cannot cause an error.</p>
+<pre>def get_basket_items():
+    basket = get_basket()
+    items = []
+    removed = []
+    for product_id in list(basket):
+        product = database.get_product(int(product_id))
+        if product is None or not product["is_active"]:
+            if product is not None:
+                removed.append(product["name"])
+            del basket[product_id]
+            continue
+        product["quantity"] = basket[product_id]
+        items.append(product)
+    save_basket(basket)
+    return items, removed</pre>
+<p>The session only holds product IDs and quantities. Prices and stock are read from the database every time, so the basket always shows today's prices. A product the shop has removed is taken out of the basket and the customer is told (design 2.7). <code>list(basket)</code> makes a copy of the keys, because Python does not allow deleting from a dictionary while looping through it.</p>
+<p>After add, update or remove, the route <em>redirects</em> to another page instead of returning one. This means pressing refresh does not add the item again.</p>
+<div class="shots">
+  <figure><img src="evidence/screenshots/02_search_sort.png" alt="Search results for milk, sorted by price"><figcaption>Screenshot 2: "milk" sorted by price, on a laptop (two columns)</figcaption></figure>
+  <figure><img src="evidence/screenshots/03_no_results.png" alt="No products found message"><figcaption>Screenshot 3: a search with no results</figcaption></figure>
+  <figure><img src="evidence/screenshots/06_basket.png" alt="Basket on a phone with subtotal £4.25"><figcaption>Screenshot 6: the basket on a phone. On a narrow screen each row becomes a card. The note says how much more is needed for delivery.</figcaption></figure>
+</div>
+<h4>Testing</h4>
+<table>
+  <tr><th>ID</th><th>Test</th><th>Expected</th><th>Actual</th><th>Result</th></tr>
+  <tr><td>A1 to A15</td><td>Algorithm tests for search, sort and quantity, run again</td><td>As in 2.9.1</td><td>All as expected</td><td>Pass</td></tr>
+  <tr><td>B7</td><td>Add 2 milk (145p) and 1 bread (135p); change milk to 3; remove bread</td><td>£4.25, £5.70, £4.35</td><td>First: crashed when the bread was added. After fix: £4.25, £5.70, £4.35</td><td>Fail, then pass</td></tr>
+  <tr><td>B8</td><td>Quantity 0, -1, abc, 1000 when adding and when updating</td><td>Each refused; basket unchanged</td><td>The right message each time; subtotal unchanged</td><td>Pass</td></tr>
+  <tr><td>B16</td><td>Add 2 milk, then 1 more milk (new test)</td><td>One row of 3, £4.35</td><td>£4.35</td><td>Pass</td></tr>
+  <tr><td>B1 to B6, B17</td><td>Earlier tests again</td><td>Pass</td><td>Pass</td><td>Pass</td></tr>
+</table>
+<p><strong>Failed test B7.</strong> Adding the first product worked, but adding a second product showed "Something went wrong". The terminal showed the end of the error:</p>
+<pre>  File ".../flask/json/provider.py", line 179, in dumps
+  File ".../json/encoder.py", line 258, in iterencode
+TypeError: '&lt;' not supported between instances of 'int' and 'str'</pre>
+<p>The error was inside Flask's code that saves the session, not in my code, which made it hard to understand. I put <code>print(basket)</code> at the start of <code>basket_add()</code> and added two products again. The terminal printed <code>{}</code> the first time and <code>{'6': 2}</code> the second time. I had saved the key as the number 6, but it came back as the text "6". This is because the session is stored as JSON, and in JSON the keys of an object are always text. So after the second add the basket was <code>{'6': 2, 11: 1}</code>, and when Flask tried to sort the keys to save them, it could not compare text with a number.</p>
+<p>I considered two fixes:</p>
+<ol>
+  <li>Convert all the keys back to numbers every time the basket is read. This would work, but it would have to be remembered everywhere the basket is used.</li>
+  <li>Always use text keys: <code>key = str(product_id)</code>. The basket then looks the same before and after it is saved.</li>
+</ol>
+<p>I chose the second, because it removes the cause instead of repairing the result, and it is one small change in each basket route. The only place a number is needed is <code>get_product(int(product_id))</code>. I retested and B7 passed. Because the bug had been about keys, I also added B16 to check that adding the same product twice adds to its quantity instead of making a second row.</p>
+<h4>Review</h4>
+<p>Mr Mehta tried the search on 26 December. He typed "choc" and found the chocolate bar straight away, and liked that "milk semi" found the milk. He was not sure about customers on phones having to press "Show products" after choosing a sort order. I explained that doing it automatically needs JavaScript, which I had decided not to use, and that the button keeps it simple. I noted it for the evaluation. <strong>Next:</strong> checkout.</p>
+
+<!-- ============================ ITERATION 4 ============================ -->
+<h3>3.6 Iteration 4: checkout and my orders (27 to 28 December)</h3>
+<h4>Aim</h4>
+<p>Build modules 4 (Checkout) and 5 (My orders): R7 to R12, U4, and SC10 to SC14. This is the most complicated part and the part that solves problems P1 and P2, so I built it once accounts and the basket were tested.</p>
+<h4>What I built</h4>
+<ul>
+  <li><code>checkout_rules.py</code> from my prototype. One change: the districts and fees are no longer typed into the file but read from the DeliveryZone table and passed in as <code>zones</code>. If Mr Mehta starts delivering to a new district, he will not need a programmer.</li>
+  <li>Two pages: <strong>checkout</strong> (delivery or collection, address) and <strong>confirm</strong> (every item, the fee and the total, with a "Place order" button). Nothing is saved until the second page.</li>
+  <li><code>place_order()</code> (section 3.2), My orders, and an order detail page.</li>
+  <li>The customer's address is saved after their first delivery order and filled in next time.</li>
+</ul>
+<pre>errors += check_order(items, form["method"], form["postcode"],
+                      database.get_delivery_zones())
+if not errors:
+    session["checkout"] = {"method": form["method"], "address": address,
+                           "postcode": postcode}
+    return redirect(url_for("confirm"))</pre>
+<p>On the confirm page the rules are checked again before <code>place_order()</code> is called, because the basket or the stock may have changed while the customer was reading. Then <code>place_order()</code> checks the stock a third time inside the transaction, which is the only check that is safe if two customers press the button at the same moment.</p>
+<pre>order = database.get_order(order_id, user["id"])
+if order is None:
+    abort(404)               # also when the order belongs to someone else</pre>
+<div class="shots">
+  <figure><img src="evidence/screenshots/07_checkout_errors.png" alt="Checkout page listing three problems"><figcaption>Screenshot 7: all the problems listed together (no address, postcode outside the area, under £5)</figcaption></figure>
+  <figure><img src="evidence/screenshots/08_confirm.png" alt="Confirm page with total £8.20"><figcaption>Screenshot 8: the confirm page, with the delivery fee and total (U4)</figcaption></figure>
+  <figure><img src="evidence/screenshots/09_order_placed.png" alt="Order 4 placed, status Received"><figcaption>Screenshot 9: after "Place order"</figcaption></figure>
+  <figure><img src="evidence/screenshots/10_my_orders.png" alt="My orders list"><figcaption>Screenshot 10: My orders, newest first, with status</figcaption></figure>
+</div>
+<h4>Testing</h4>
+<table>
+  <tr><th>ID</th><th>Test</th><th>Expected</th><th>Actual</th><th>Result</th></tr>
+  <tr><td>A16 to A27</td><td>Algorithm tests for postcodes, fees and stock, run again with <code>zones</code></td><td>As in 2.9.1</td><td>All as expected</td><td>Pass</td></tr>
+  <tr><td>B9a</td><td>Checkout with AG1 2BX, ag2 4dt, AG9 1AA, 12345 and blank</td><td>First two accepted; others refused with the A18 to A20 messages</td><td>As expected</td><td>Pass</td></tr>
+  <tr><td>B9b</td><td>One item priced 499p, 500p, 1999p, 2000p, delivered</td><td>Refused; £2.50; £2.50; Free</td><td>As expected</td><td>Pass</td></tr>
+  <tr><td>B10</td><td>Last box of eggs in two customers' baskets; both confirm</td><td>First works; second refused naming the eggs; stock 0</td><td>As expected</td><td>Pass</td></tr>
+  <tr><td>B11</td><td>Order 2 milk with stock 12</td><td>One new order; stock 10</td><td>As expected (checked in DB Browser too)</td><td>Pass</td></tr>
+  <tr><td>B12</td><td>Customer B opens customer A's order address</td><td>Not found</td><td>Page not found (404)</td><td>Pass</td></tr>
+  <tr><td>B18</td><td>Fill a basket, then log in at checkout (new test)</td><td>Checkout page, basket kept</td><td>First: products page, basket empty. After fix: as expected</td><td>Fail, then pass</td></tr>
+  <tr><td>B20</td><td>Call <code>place_order()</code> with 2 milk and 1 egg when there are no eggs (new test)</td><td>Refused; no order saved; milk stock unchanged</td><td>As expected</td><td>Pass</td></tr>
+  <tr><td>B1 to B8, B16, B17</td><td>Earlier tests again</td><td>Pass</td><td>Pass</td><td>Pass</td></tr>
+</table>
+<p><strong>Why I added B20.</strong> B10 passed, but when I looked at <em>why</em>, I found that the second customer was refused by <code>check_order()</code> on the confirm page, so the stock check inside <code>place_order()</code> had never been tested. B20 calls <code>place_order()</code> directly with an order whose second item cannot be supplied, and checks that nothing at all is saved. It passed. To be sure the test could fail, I temporarily changed <code>rollback()</code> to <code>commit()</code>: B20 then failed, because the milk stock had gone down for an order that did not exist. That is exactly the problem the transaction prevents.</p>
+<p><strong>Failed test B18.</strong> When I tried the whole process as a new customer, I filled a basket, pressed "Go to checkout", was sent to log in, and after logging in I was on the products page with an empty basket. There were two problems:</p>
+<ol>
+  <li>Login always went to the products page. I added <code>?next=checkout</code> to the login address. Only the names "checkout" and "orders" are accepted, so the address cannot be used to send someone to another website.</li>
+  <li>The basket was lost because <code>login()</code> runs <code>session.clear()</code>. I had designed this (section 2.4.4) so nothing from a previous user is left in the session. The options were to stop clearing the session, or to clear it but put the basket back. I chose the second, because clearing still protects against leftovers, and the basket belongs to whoever is using the browser.</li>
+</ol>
+<pre>basket = get_basket()
+session.clear()
+session["user_id"] = user["id"]
+session["basket"] = basket</pre>
+<p>This problem only appeared when iterations 2 and 3 were used together, which is why the whole process has to be tested, not just each part. After the fix B18 and all earlier tests passed.</p>
+<h4>Review</h4>
+<p>On 28 December I asked Mr Mehta to place a delivery order on his own phone. He did it without help in about two minutes. He checked that the checkout page tells customers that orders before 5pm are delivered the same evening, as agreed in the Analysis (section 1.8.1). He liked the message on the basket saying how much more was needed for free delivery: "That'll get people spending the extra." <strong>Next:</strong> the admin pages.</p>
+
+<!-- ============================ ITERATION 5 ============================ -->
+<h3>3.7 Iteration 5: admin pages and sales summary (29 to 30 December)</h3>
+<h4>Aim</h4>
+<p>Build module 6 (Admin): R13 to R16, U5, SC15 to SC17. It comes last because it manages the orders created in iteration 4, and the shop could take orders without it.</p>
+<h4>What I built</h4>
+<ul>
+  <li><strong>Orders to do:</strong> unfinished orders, oldest first (the change from the design review), with the customer's phone number and one large "Mark as ..." button. Completed orders are behind a link.</li>
+  <li><strong>Products:</strong> a list of every product, including removed ones, with Edit links. Add and edit use the same form.</li>
+  <li><strong>Remove:</strong> an "are you sure?" page, then the product is hidden. "Put back" shows it again.</li>
+  <li><strong>Sales:</strong> totals and the ten best sellers.</li>
+  <li><code>validate_price()</code> and <code>validate_stock()</code>, and <code>next_status()</code> in <code>checkout_rules.py</code>.</li>
+  <li>The admin account, created by <code>setup_database.py</code>, which asks for the email and password (hidden while typing).</li>
+</ul>
+<pre>@app.route("/admin/sales")
+def admin_sales():
+    if not is_admin():
+        return send_to_login()
+    ...</pre>
+<p>Every admin function starts with these two lines, which are the <code>requireAdmin</code> algorithm from section 2.4.5. <code>is_admin()</code> reads the role from the database each time.</p>
+<pre>STATUS_STEPS = {
+    "delivery": ["Received", "Packed", "Out for delivery", "Completed"],
+    "collection": ["Received", "Packed", "Ready to collect", "Completed"],
+}
+
+def next_status(current_status, method):
+    steps = STATUS_STEPS[method]
+    position = steps.index(current_status)
+    if position == len(steps) - 1:
+        return None                  # already Completed
+    return steps[position + 1]</pre>
+<p>The update uses <code>WHERE OrderID = ? AND Status = ?</code> with the old status, so if the button is pressed twice by accident, the second press changes nothing instead of skipping a step.</p>
+<div class="shots">
+  <figure><img src="evidence/screenshots/11_admin_orders.png" alt="Orders to do page"><figcaption>Screenshot 11: Orders to do on a phone</figcaption></figure>
+  <figure><img src="evidence/screenshots/13_admin_product_error.png" alt="Add product form with errors"><figcaption>Screenshot 13: the product form refusing a price of "abc" and stock of -1</figcaption></figure>
+  <figure><img src="evidence/screenshots/14_admin_remove.png" alt="Remove Crumpets confirmation"><figcaption>Screenshot 14: "are you sure?" before removing</figcaption></figure>
+  <figure><img src="evidence/screenshots/15_admin_sales.png" alt="Sales summary"><figcaption>Screenshot 15: the sales summary</figcaption></figure>
+  <figure><img src="evidence/screenshots/17_customer_blocked.png" alt="Customer sent to login from an admin page"><figcaption>Screenshot 17: a customer who types /admin/orders is sent to log in</figcaption></figure>
+</div>
+<figure><img src="evidence/screenshots/12_admin_products.png" alt="Admin product list on a laptop" style="max-width:100%;border:1px solid #999"><figcaption>Screenshot 12: the product list on a laptop, with the quick stock boxes</figcaption></figure>
+<h4>Testing</h4>
+<table>
+  <tr><th>ID</th><th>Test</th><th>Expected</th><th>Actual</th><th>Result</th></tr>
+  <tr><td>B13</td><td>All 7 admin addresses, and 4 admin forms, logged out and as a customer</td><td>Sent to log in every time; nothing changed</td><td>As expected</td><td>Pass</td></tr>
+  <tr><td>B14</td><td>Add Oat milk at 1.80; change to 1.95; stock 0; remove; put back</td><td>Shop page changes each time</td><td>As expected</td><td>Pass</td></tr>
+  <tr><td>B15</td><td>Owner sees a new order and marks it Packed; customer looks</td><td>Order listed; customer sees "Packed"</td><td>First: admin orders page crashed. After fix: as expected</td><td>Fail, then pass</td></tr>
+  <tr><td>B19</td><td>Add a product with price "1.5" (new test)</td><td>Saved as 150p</td><td>First: saved as 105p. After fix: 150p</td><td>Fail, then pass</td></tr>
+  <tr><td>B1 to B12, B16 to B18, B20</td><td>Earlier tests again</td><td>Pass</td><td>Pass</td><td>Pass</td></tr>
+</table>
+<p><strong>Failed test B19.</strong> When I added a product as Mr Mehta would, I typed "1.5" and the shop showed £1.05. I set a breakpoint in <code>validate_price()</code> and looked at the variables: the text had been split at the dot into <code>pounds = "1"</code> and <code>pence = "5"</code>, and the total was worked out as 1 × 100 + 5 = 105. But people write £1.50 as "1.5", so a single digit after the dot means tens of pence. I considered converting the text to a float and multiplying by 100, but <code>float("1.15") * 100</code> is 114.99999999999999, which would become 114p: exactly the kind of error N5 is about. Instead I added one line that pads a single digit:</p>
+<pre>if len(pence) == 1:
+    pence = pence + "0"</pre>
+<p>I added B19 to the test plan and it passed, along with the algorithm tests and all earlier tests.</p>
+<p><strong>Failed test B15.</strong> My first version of B15 only checked that the customer could see the new status, and it passed. When I opened the Orders to do page myself with an order on it, it crashed with:</p>
+<pre>  File "templates/admin_orders.html", line 25, in block 'content'
+    {% for item in order.items %}
+TypeError: 'builtin_function_or_method' object is not iterable</pre>
+<p>I had stored each order's items in the dictionary under the key "items". In Jinja, <code>order.items</code> first looks for an <em>attribute</em> called items, and every Python dictionary has a method called <code>items()</code>, so the template tried to loop through a method. The options were to write <code>order["items"]</code> in the template, or to rename the key. I renamed it to <code>item_list</code>, because <code>order["items"]</code> would leave the same trap for anyone editing the template later, and added a comment explaining why. I also changed B15 so it opens the Orders to do page and checks the order is listed, because the test had missed the bug by not looking at the page the owner uses.</p>
+<pre>Iteration 5: admin pages
+[PASS] B13  Every admin page sends logged-out users and customers to log in
+[PASS] B14  Add, edit, stock change, remove and put back all show on the shop page
+[PASS] B15  The owner sees the order, marks it Packed, and the customer sees Packed
+[PASS] B19  Price 1.5 is saved as 150p, not 105p (added in iteration 5)
+
+21 of 21 tests passed</pre>
+<h4>Review</h4>
+<p>Mr Mehta used the admin pages on his laptop on 30 December. He added a product, changed some stock and moved two test orders to Completed. He said changing stock was the job he would do most, and it took too many clicks to open each product's form, so I added a stock box and Save button on each row of the product list (<code>admin_set_stock()</code>). He also said the sales page was "exactly what I wanted". I added the "Put back" button after he asked how to undo a removal.</p>
+
+<h3>3.8 Programming techniques</h3>
+<table>
+  <tr><th>Technique</th><th>Where</th><th>Why it was appropriate</th></tr>
+  <tr><td>Recursion</td><td><code>merge_sort()</code> calls itself on each half</td><td>Merge sort is naturally described as "sort each half, then merge". The base case (0 or 1 items) stops it.</td></tr>
+  <tr><td>Iteration</td><td>Search (nested <code>for</code> loops), <code>get_basket_items()</code>, the merge <code>while</code> loop, <code>place_order()</code></td><td>Processing every item in a list.</td></tr>
+  <tr><td>Selection</td><td>Every validation function; <code>delivery_fee()</code></td><td>The shop's rules are decisions.</td></tr>
+  <tr><td>Functions with parameters and return values</td><td>Every file. Validation functions return two values: <code>(value, error)</code></td><td>Each function does one job and can be tested on its own.</td></tr>
+  <tr><td>Modularisation</td><td>Seven Python files, each with one purpose (section 2.2)</td><td>A change to the rules, the database or a page only affects one file.</td></tr>
+  <tr><td>Dictionaries</td><td>The basket, <code>SORT_OPTIONS</code>, <code>STATUS_STEPS</code>, form errors, every database row</td><td>Look up a value by a meaningful key.</td></tr>
+  <tr><td>Lists</td><td>Products, basket items, <code>errors</code></td><td>Keep things in order, which sorting needs.</td></tr>
+  <tr><td>Constants</td><td><code>FREE_DELIVERY_PENCE</code>, <code>MAX_QUANTITY</code></td><td>Named once, changed in one place.</td></tr>
+  <tr><td>String handling</td><td><code>validate_postcode()</code>, <code>validate_price()</code>, <code>partition()</code>, slicing <code>compact[-3:]</code></td><td>Checking and tidying what people type.</td></tr>
+  <tr><td>Exception handling</td><td><code>add_user()</code> catches <code>IntegrityError</code>; <code>change()</code> uses <code>finally</code>; error handlers for 404, 500 and <code>OverflowError</code></td><td>Turn errors into helpful messages instead of crashes.</td></tr>
+  <tr><td>Transactions</td><td><code>place_order()</code></td><td>All or nothing (section 3.2).</td></tr>
+  <tr><td>Hashing</td><td>Passwords (Werkzeug)</td><td>Passwords cannot be read even from the database file.</td></tr>
+  <tr><td>File handling</td><td><code>setup_database.py</code> reads <code>schema.sql</code>; the test plan is read from a CSV file</td><td>The database and tests can be rebuilt and rerun at any time.</td></tr>
+</table>
+
+<h3>3.9 Validation as built</h3>
+<table>
+  <tr><th>Input</th><th>Checks</th><th>Code</th><th>Tests</th></tr>
+  <tr><td>Name, address, pack size</td><td>Presence (spaces only counts as blank); length</td><td><code>validate_required()</code></td><td>R1, R2</td></tr>
+  <tr><td>Email</td><td>Presence; length up to 100; format; not already used (database)</td><td><code>validate_email()</code>, UNIQUE</td><td>B3, R1</td></tr>
+  <tr><td>Password</td><td>Length 8 to 100</td><td><code>validate_password()</code></td><td>B4, R1</td></tr>
+  <tr><td>Phone</td><td>Presence; type (digits); length 10 or 11</td><td><code>validate_phone()</code></td><td>B17</td></tr>
+  <tr><td>Quantity</td><td>Type (digits only); range 1 to 99; total of one item at most 99</td><td><code>validate_quantity()</code>, <code>basket_add()</code></td><td>A9 to A15, B8</td></tr>
+  <tr><td>Postcode</td><td>Presence; length 5 to 7; format; in a delivery district</td><td><code>validate_postcode()</code>, <code>check_order()</code></td><td>A16 to A20, B9a</td></tr>
+  <tr><td>Delivery or collection</td><td>Must be one of the two</td><td><code>checkout()</code></td><td>R5</td></tr>
+  <tr><td>Price (admin)</td><td>Format; more than £0 and at most £1000</td><td><code>validate_price()</code></td><td>B19, R1</td></tr>
+  <tr><td>Stock (admin)</td><td>Type; range 0 to 9999</td><td><code>validate_stock()</code></td><td>B14, R1</td></tr>
+  <tr><td>Category (admin)</td><td>Must be one of the existing categories</td><td><code>read_product_form()</code></td><td>R1</td></tr>
+  <tr><td>Values in the address (category, sort, IDs)</td><td>Type; must exist</td><td><code>type=int</code>, <code>SORT_OPTIONS</code>, 404 pages</td><td>R5, R6</td></tr>
+</table>
+<p>Every check is done in Python on the server. The browser limits such as <code>min="1"</code> are only there to help; the tests send data directly, so they prove the server checks work even without them. Jinja escapes everything it shows, so HTML typed into a box is shown as text (test R3).</p>
+
+<h3>3.10 Changes from the design</h3>
+<table>
+  <tr><th>Change</th><th>Reason</th></tr>
+  <tr><td>Basket: an Update and a Remove button on each row, instead of one "Update basket" button</td><td>Without JavaScript, one form per row is simpler to build and test, and each press changes exactly one item.</td></tr>
+  <tr><td>Extra addresses for actions (<code>/basket/add/6</code>, <code>/admin/orders/3/next</code>, and so on) and an order detail page <code>/orders/3</code></td><td>Each button needs somewhere to send its form. The detail page was needed for test B12.</td></tr>
+  <tr><td>Phone number format check</td><td>Test B17 (iteration 2).</td></tr>
+  <tr><td>Login keeps the basket and returns to checkout</td><td>Test B18 (iteration 4).</td></tr>
+  <tr><td>Delivery districts read from the DeliveryZone table</td><td>The design said this; the prototype had them typed into the code.</td></tr>
+  <tr><td>Address remembered after the first delivery order</td><td>Saves typing for regular customers.</td></tr>
+  <tr><td>Stock box on the product list; "Put back" button</td><td>Mr Mehta's review (iteration 5).</td></tr>
+  <tr><td>"Are you sure?" is a separate page, not a pop-up</td><td>Pop-ups need JavaScript. A page works on every browser.</td></tr>
+</table>
 
 <h2>4. Testing and Evaluation</h2>
-<p class="small">This section will be added in Phase 4.</p>
+<p>I tested the finished system on 31 December 2026 and 1 January 2027, and wrote the evaluation on 2 and 3 January. Section 4.1 to 4.7 is the testing after development; 4.8 to 4.14 is the evaluation, which uses that evidence.</p>
+
+<h3>4.1 Testing strategy</h3>
+<p>During development I tested each iteration as I built it (section 3). After development I tested the whole system again, and then tested the things that can only be judged at the end: strange input, security, speed, different screens, and whether real people can use it.</p>
+<table>
+  <tr><th>Kind of testing</th><th>What I did</th><th>When</th><th>How recorded</th></tr>
+  <tr><td>Unit</td><td>Algorithm tests A1 to A27 on the final functions</td><td>31 Dec</td><td><code>final_tests.py</code>, results file</td></tr>
+  <tr><td>Integration and system</td><td>Development tests B1 to B20, which go through the pages and check the database</td><td>Every iteration, and again on 31 Dec</td><td>Test programs, results file</td></tr>
+  <tr><td>Regression</td><td>All of the above run again after every fix</td><td>After every change</td><td>Test output</td></tr>
+  <tr><td>Robustness</td><td>R1 to R8: extreme, strange and missing input</td><td>31 Dec</td><td>Results file, screenshots</td></tr>
+  <tr><td>Security</td><td>S1 to S6, plus B5, B6, B12, B13</td><td>31 Dec</td><td>Results file</td></tr>
+  <tr><td>Database</td><td>D1 to D7: insert, read, update and every kind of constraint</td><td>31 Dec</td><td>Results file, DB Browser</td></tr>
+  <tr><td>Performance</td><td>C4: pages with 450 products; merge sort against bubble sort</td><td>31 Dec</td><td><code>performance_test.py</code> output</td></tr>
+  <tr><td>Interface</td><td>C2: every page at 360px wide</td><td>31 Dec</td><td>Chrome developer tools, screenshots</td></tr>
+  <tr><td>Usability</td><td>C3: three first-time users, timed</td><td>1 Jan</td><td>Observation sheet</td></tr>
+  <tr><td>Acceptance</td><td>C6: Mr Mehta does his real jobs</td><td>1 Jan</td><td>Notes and his comments</td></tr>
+</table>
+<p>For every test I wrote the expected result first. Most tests are automatic: a program sends the input, checks the result and prints PASS or FAIL, so I could run all of them again after every change in under ten seconds. The tests use a temporary copy of the database, so they never change the real data. When a test failed, I found the cause, fixed it, ran that test again and then ran every other test again, so I knew the fix had not broken anything else.</p>
+
+<h3>4.2 Testing for function and robustness</h3>
+<h4>Summary</h4>
+<table>
+  <tr><th>Group</th><th>Tests</th><th>Passed</th><th>Evidence</th></tr>
+  <tr><td>Algorithm tests (unit)</td><td>A1 to A27</td><td>27 of 27</td><td rowspan="5"><code>evidence/final_test_results.csv</code> has the test data, expected and actual result of every test</td></tr>
+  <tr><td>Development tests again (C1)</td><td>B1 to B20 (21 tests, as B9 has two parts)</td><td>21 of 21</td></tr>
+  <tr><td>Robustness (C5)</td><td>R1 to R8</td><td>7 of 8 first time; 8 of 8 after the fix in 4.3</td></tr>
+  <tr><td>Security</td><td>S1 to S6</td><td>6 of 6</td></tr>
+  <tr><td>Database</td><td>D1 to D7</td><td>7 of 7</td></tr>
+  <tr><td><strong>Total</strong></td><td></td><td><strong>69 of 69</strong> (after one fix)</td><td></td></tr>
+</table>
+
+<h4>Robustness (test C5)</h4>
+<table>
+  <tr><th>ID</th><th>Test data</th><th>Why</th><th>Expected</th><th>Actual</th><th>Result</th></tr>
+  <tr><td>R1</td><td>1,000 characters in every box of every form (register, login, search, quantity, checkout, product form)</td><td>Far longer than any real input</td><td>A message or a normal page; no crash</td><td>Every form showed a message (for example "This must be 60 characters or fewer") or a normal page; no page failed</td><td>Pass</td></tr>
+  <tr><td>R2</td><td>Only spaces in every register box</td><td>Spaces look like input but are blank</td><td>"Enter your name", "Enter your email address", "Enter your phone number"</td><td>All three messages</td><td>Pass</td></tr>
+  <tr><td>R3</td><td>Name <code>&lt;script&gt;alert('hi')&lt;/script&gt;</code></td><td>HTML or JavaScript must not run</td><td>Shown as text</td><td>The page contained <code>&amp;lt;script&amp;gt;</code>, so the browser showed it as text</td><td>Pass</td></tr>
+  <tr><td>R4</td><td>Search for <code>'; DROP TABLE Product; --</code></td><td>SQL injection</td><td>"No products found"; table still there</td><td>As expected</td><td>Pass</td></tr>
+  <tr><td>R5</td><td><code>?category=abc</code>, <code>?category=999</code>, <code>?sort=hack</code>, <code>/orders/abc</code>, <code>/nothing-here</code></td><td>Users can type anything in the address bar</td><td>A normal page or "Page not found"</td><td>All products; Page not found; name order; Page not found; Page not found</td><td>Pass</td></tr>
+  <tr><td>R6</td><td>Order number with 25 digits</td><td>Bigger than any number the database can hold</td><td>Page not found</td><td>First: crash. After fix: Page not found</td><td>Fail, then pass</td></tr>
+  <tr><td>R7</td><td>Product removed by the shop while in a basket</td><td>Design 2.7</td><td>Taken out, with a message</td><td>"... is no longer sold, so it has been taken out of your basket"</td><td>Pass</td></tr>
+  <tr><td>R8</td><td>Database file cannot be opened</td><td>Design 2.7</td><td>"Something went wrong" page, no Python error shown</td><td>As expected (code 500)</td><td>Pass</td></tr>
+</table>
+<div class="shots">
+  <figure><img src="evidence/screenshots/04_register_errors.png" alt="Register errors"><figcaption>Validation working: each wrong input in the register form gets its own message, and the form keeps what was typed (SC1, N3).</figcaption></figure>
+  <figure><img src="evidence/screenshots/13_admin_product_error.png" alt="Product form errors"><figcaption>Admin validation: no category chosen, price "abc" and stock "-1" are all refused with a message saying what to type instead.</figcaption></figure>
+  <figure><img src="evidence/screenshots/16_not_found.png" alt="Page not found"><figcaption>R5 and R6: an address that does not exist gives a plain message and a way back, not an error.</figcaption></figure>
+</div>
+
+<h4>Security</h4>
+<table>
+  <tr><th>ID</th><th>Test</th><th>Expected</th><th>Actual</th><th>Result</th></tr>
+  <tr><td>S1</td><td>Five wrong passwords for a real account, including blank and the email itself</td><td>Never logged in</td><td>"Email or password is incorrect" each time</td><td>Pass</td></tr>
+  <tr><td>S2</td><td>Two customers with the same password</td><td>Different hashes</td><td>Different, because each hash has its own random salt</td><td>Pass</td></tr>
+  <tr><td>S3</td><td>A made-up session cookie saying user_id is 1 (the admin)</td><td>Sent to log in</td><td>Sent to log in: the cookie's signature did not match, so Flask ignored it</td><td>Pass</td></tr>
+  <tr><td>S4</td><td>Open My orders after logging out</td><td>Sent to log in</td><td>As expected</td><td>Pass</td></tr>
+  <tr><td>S5</td><td>A customer sends the admin stock form directly</td><td>Refused; stock unchanged</td><td>Sent to log in; stock still 30</td><td>Pass</td></tr>
+  <tr><td>S6</td><td>Register form with an error</td><td>Password not sent back in the page</td><td>Not in the page</td><td>Pass</td></tr>
+</table>
+<p>Together with B5 (hashes), B6 (SQL injection at login), B12 (another customer's order) and B13 (every admin page and form), these show that the protections in the design work. I have not tested against attacks I did not build protection for, such as a forged form sent from another website; this is a limitation (section 4.11).</p>
+
+<h4>Database</h4>
+<table>
+  <tr><th>ID</th><th>Test</th><th>Expected</th><th>Actual</th><th>Result</th></tr>
+  <tr><td>D1</td><td>INSERT a product, then SELECT it</td><td>Found with price 99 and stock 3</td><td>As expected</td><td>Pass</td></tr>
+  <tr><td>D2</td><td>UPDATE its stock from 3 to 7</td><td>7</td><td>7</td><td>Pass</td></tr>
+  <tr><td>D3</td><td>Product in category 999, which does not exist</td><td>FOREIGN KEY constraint failed</td><td>As expected</td><td>Pass</td></tr>
+  <tr><td>D4</td><td>Stock of -1</td><td>CHECK constraint failed</td><td>As expected</td><td>Pass</td></tr>
+  <tr><td>D5</td><td>same@example.com, then SAME@example.com</td><td>Second refused</td><td>Refused</td><td>Pass</td></tr>
+  <tr><td>D6</td><td>DELETE a product that has been ordered</td><td>FOREIGN KEY constraint failed</td><td>As expected: old orders are protected</td><td>Pass</td></tr>
+  <tr><td>D7</td><td>Sales summary after one order of one 99p item</td><td>1 order, goods £0.99, that product top</td><td>As expected</td><td>Pass</td></tr>
+</table>
+
+<h3>4.3 Failed test during final testing: R6</h3>
+<ol>
+  <li><strong>Test:</strong> R6, typing an order number with 25 digits into the address bar (<code>/orders/9999999999999999999999999</code>). I chose it because the address bar is a box anyone can type anything into. Expected: Page not found.</li>
+  <li><strong>What happened:</strong> the page crashed. The terminal showed <code>OverflowError: Python int too large to convert to SQLite INTEGER</code>. In normal use the customer would see "Something went wrong".</li>
+  <li><strong>Cause:</strong> Flask's <code>&lt;int:order_id&gt;</code> accepts a whole number of any length, and Python can store it. But SQLite's largest whole number is 9,223,372,036,854,775,807 (19 digits), so the number could not be passed as a parameter. The same happened for product IDs in <code>/basket/add/...</code> and the admin pages.</li>
+  <li><strong>Options:</strong> (a) add a limit to every route, such as <code>&lt;int(max=9223372036854775807):order_id&gt;</code>; (b) check the size at the start of every function that takes an ID; (c) one error handler for <code>OverflowError</code> that shows "Page not found".</li>
+  <li><strong>Fix chosen:</strong> (c). Options (a) and (b) need the same change in 11 places, and a future page could easily be added without it. An ID that big cannot belong to any order or product, so "Page not found" is the correct answer, and one handler covers every page.</li>
+  <li><strong>Code added</strong> to <code>app.py</code>:
+<pre>@app.errorhandler(OverflowError)
+def number_too_big(error):
+    return page_not_found(error)</pre></li>
+  <li><strong>Retest:</strong> R6 passed for both addresses, and all 69 tests passed.</li>
+</ol>
+
+<h3>4.4 Performance (test C4)</h3>
+<p>N4 says pages must load in under 2 seconds. The sample database has 28 products, but the shop sells about 450, so <code>performance_test.py</code> adds made-up products up to 450 and requests each page 20 times.</p>
+<pre>Products in the test database: 450
+
+Page timings (20 requests each, target under 2.0 s)
+  [PASS] All products                 average 0.024 s, slowest 0.047 s
+  [PASS] Search 'milk'                average 0.004 s, slowest 0.005 s
+  [PASS] Sort by price, high to low   average 0.025 s, slowest 0.033 s
+  [PASS] One category                 average 0.006 s, slowest 0.007 s
+
+Sorting prices: merge sort O(n log n) against bubble sort O(n squared)
+    450 items: merge sort 0.0023 s, bubble sort 0.0112 s (5 times slower)
+   4500 items: merge sort 0.0333 s, bubble sort 1.7650 s (53 times slower)</pre>
+<p>The slowest page took 0.047 seconds, about 40 times faster than the target. This was measured on my laptop and does not include the time to send the page over the internet; I also opened the site on Mr Mehta's laptop during the acceptance test (4.7) and every page appeared straight away. The sort comparison supports my choice of merge sort in section 2.4.2: at 450 items both are fast, but with ten times as many items bubble sort took 53 times longer, while merge sort only took about 14 times longer.</p>
+
+<h3>4.5 Different screen sizes (test C2)</h3>
+<p>I used Chrome's device mode at 360px wide (a small phone) and opened every page, including the error states: 17 pages in all. For each I checked whether anything could be scrolled sideways and, in the Elements tab, the computed font size of the body text.</p>
+<table>
+  <tr><th>Check</th><th>Expected</th><th>Actual</th><th>Result</th></tr>
+  <tr><td>Width of every page at 360px</td><td>360px (no sideways scrolling)</td><td>360px on all 17</td><td>Pass</td></tr>
+  <tr><td>Body text size</td><td>At least 16px</td><td>17px on all 17</td><td>Pass</td></tr>
+  <tr><td>Buttons</td><td>At least 44px tall</td><td>44px or more</td><td>Pass</td></tr>
+</table>
+<p>The tables (basket, orders, admin products) were the risk, because a table with four columns does not fit on a small screen. On screens under 600px wide each row is shown as a card instead, with the column name before each value (screenshots 6, 10 and 15 show this). The screenshots in section 3 were all taken at phone size except 2 and 12.</p>
+
+<h3>4.6 Usability testing (test C3)</h3>
+<p>On 1 January three people who had never seen the site did the same task in the shop, on their own devices, while I timed them and took notes. I did not help or explain anything. The task was: <em>"Find semi-skimmed milk and order 2 for delivery to 3 Mill Lane, AG1 2BX. You do not have an account yet."</em> This includes registering, searching, the basket, checkout and confirming.</p>
+<table>
+  <tr><th>Tester</th><th>Device</th><th>Time</th><th>Done without help?</th><th>What I saw</th><th>What they said</th></tr>
+  <tr><td>A: woman, 30s, regular customer</td><td>Android phone</td><td>1 min 52 s</td><td>Yes</td><td>Searched straight away. Registered when asked to at checkout, and was taken back to checkout.</td><td>"Quicker than ringing up, and I can see if it's in."</td></tr>
+  <tr><td>B: man, 50s, occasional customer</td><td>iPhone</td><td>2 min 31 s</td><td>Yes</td><td>Typed "semi skimmed" without the dash; it was still found. Stopped on the confirm page to read it.</td><td>"Good that it tells you you pay when it comes."</td></tr>
+  <tr><td>C: woman, 70s, rarely shops online</td><td>Tablet</td><td>3 min 42 s</td><td>Yes</td><td>Scrolled down through All products looking for milk before going back up and using the search. After pressing "Add to basket" the page went back to the top, and she scrolled down again to check the milk had been added.</td><td>"The writing's nice and big. I didn't see the search box at first."</td></tr>
+</table>
+<p>All three finished without help, and two of the three took under 3 minutes; the average was 2 minutes 42 seconds, compared with 4 minutes 10 seconds for a phone order in my observation (Appendix C). Tester C did not meet the 3 minute target. Two usability problems caused most of her extra time: the search box is below the category buttons, which on a narrow screen pushes it down, and after adding an item the page returns to the top of the list. Both are discussed in section 4.9. The full notes are in <code>evidence/usability_tests.csv</code>.</p>
+
+<h3>4.7 Acceptance testing with Mr Mehta (test C6)</h3>
+<p>Also on 1 January, Mr Mehta used the admin pages on the shop's laptop, as he would on a normal day, without help from me.</p>
+<table>
+  <tr><th>Task</th><th>Done without help?</th><th>Comments</th></tr>
+  <tr><td>Add a new product (mince pies, 6 pack, £1.75, stock 12)</td><td>Yes</td><td>Typed the price as "1.75" without thinking about it.</td></tr>
+  <tr><td>Change the stock of three products after a delivery</td><td>Yes</td><td>Used the stock boxes on the list. "That's the bit I'll use every day."</td></tr>
+  <tr><td>Process the three test orders from Received to Completed</td><td>Yes</td><td>"I can't get it wrong, there's only one button."</td></tr>
+  <tr><td>Find out what has sold best</td><td>Yes</td><td>Went straight to Sales.</td></tr>
+  <tr><td>Remove a product, then put it back</td><td>Yes</td><td>Read the "are you sure?" page before pressing.</td></tr>
+</table>
+<p>His verdict: <em>"This does what I asked for. I won't be losing orders in WhatsApp any more, and the customers can see what's in."</em></p>
+<p>He asked for three changes:</p>
+<ul>
+  <li><strong>Ring a customer by tapping their number</strong> on the orders page, when he uses it on his phone. This was a one-line change (a <code>tel:</code> link), so I made it the same day and ran all the tests again.</li>
+  <li><strong>A sound or a message when a new order arrives</strong>, so he does not have to keep checking. This needs the page to update itself (JavaScript) or emails to be sent, so it is in further development (4.14).</li>
+  <li><strong>Printing the day's delivery orders</strong> as a list to take with him. Also in further development.</li>
+</ul>
+
+<!-- ======================== EVALUATION ======================== -->
+<h3>4.8 Evaluation against the success criteria</h3>
+<table>
+  <tr><th>SC</th><th>Criterion (from 1.9)</th><th>Evidence</th><th>Result</th><th>Explanation and further development</th></tr>
+  <tr><td>SC1</td><td>A new customer can register; a second registration with the same email is rejected</td><td>B3, D5, screenshot 4</td><td>Met</td><td>B3 registered sam@example.com and then refused SAM@EXAMPLE.COM with "That email is already registered", which shows case is ignored. D5 shows the database also refuses it, so it is safe even if the Python check were removed.</td></tr>
+  <tr><td>SC2</td><td>Login succeeds only with the correct email and password</td><td>B4, B6, S1, screenshot 5</td><td>Met</td><td>Only the correct password logged in. Eight wrong, blank and SQL injection attempts all failed.</td></tr>
+  <tr><td>SC3</td><td>Passwords are stored as hashes</td><td>B5, S2</td><td>Met</td><td>The User table shows <code>scrypt:...</code> values, and two identical passwords have different hashes.</td></tr>
+  <tr><td>SC4</td><td>Products are listed under their category with name, price in £ and pack size</td><td>B1, screenshots 1 and 2</td><td>Met</td><td>Every category page matched the database. B1 failed at first because of the "£1.5" problem, and was fixed (3.3).</td></tr>
+  <tr><td>SC5</td><td>"In stock" when stock &gt; 0, "Out of stock" when stock = 0</td><td>B2, B14</td><td>Met</td><td>The boundary values 1 and 0 gave the right labels, and when the owner set stock to 0 the label changed straight away (B14). Out-of-stock products have no Add button.</td></tr>
+  <tr><td>SC6</td><td>Search finds part of a name in any case; no matches shows a message</td><td>A1 to A5, R4, screenshots 2 and 3, usability tester B</td><td>Met</td><td>"MILK", "mil" and "milk semi" all found the right products; "zzz" showed "No products found". Tester B's "semi skimmed" (no dash) also worked. Search only looks at names, not descriptions (4.11).</td></tr>
+  <tr><td>SC7</td><td>Sort by price both ways and by name, using my own sort algorithm</td><td>A6 to A8, C4, screenshot 2</td><td>Met</td><td>Merge sort gave the right orders, kept Apples before Bananas when their prices were equal, and was 53 times faster than bubble sort at 4,500 items.</td></tr>
+  <tr><td>SC8</td><td>Basket count and total correct to the penny</td><td>B7, B16, screenshot 6</td><td>Met</td><td>£4.25, £5.70 and £4.35 matched my hand calculations. B7 crashed at first (the basket key problem, 3.5) and was fixed.</td></tr>
+  <tr><td>SC9</td><td>Quantity of 0, a negative number or text is rejected</td><td>A9 to A15, B8, R1</td><td>Met</td><td>0, -1, "abc", "1000" and 1,000 characters were all refused, with the basket unchanged.</td></tr>
+  <tr><td>SC10</td><td>Valid postcodes in AG1 to AG3 accepted; invalid format and outside the area rejected with different messages</td><td>A16 to A20, B9a, screenshot 7</td><td>Met</td><td>The two kinds of mistake get different messages, so the customer knows whether to retype or choose collection. The check is of the format only; a postcode that looks right but does not exist is accepted (4.11).</td></tr>
+  <tr><td>SC11</td><td>Delivery fee £2.50 under £20, free from £20; delivery under £5 refused</td><td>A21 to A25, B9b, screenshot 8</td><td>Met</td><td>Tested exactly on both sides of both limits (£4.99, £5.00, £19.99, £20.00), where a mistake such as &gt; instead of &gt;= would show.</td></tr>
+  <tr><td>SC12</td><td>An order is refused if any quantity exceeds the stock, naming the item</td><td>A26, A27, B10, B20</td><td>Met</td><td>3 eggs with 2 in stock gave "Only 2 of Free range eggs in stock". When two customers ordered the last box, the second was refused and stock stayed at 0. B20 showed a refused order saves nothing at all.</td></tr>
+  <tr><td>SC13</td><td>After an order it is in the database and the admin list, and stock falls by the amount ordered</td><td>B11, B15, D7, screenshot 11</td><td>Met</td><td>Stock went from 12 to 10 for 2 items, the order appeared on Orders to do, and the sales summary counted it.</td></tr>
+  <tr><td>SC14</td><td>A customer sees only their own orders, with status</td><td>B12, B15, screenshot 10</td><td>Met</td><td>Customer B got "Page not found" for customer A's order, and A saw the status change.</td></tr>
+  <tr><td>SC15</td><td>Logged-out users and customers are sent to login from admin pages</td><td>B13, S3, S5, screenshot 17</td><td>Met</td><td>All 7 admin pages and all 4 admin forms, as a logged-out user and as a customer, and also with a forged cookie.</td></tr>
+  <tr><td>SC16</td><td>The owner can add, edit and remove a product and change stock, shown on the shop at once</td><td>B14, B19, acceptance test</td><td>Met</td><td>Each change appeared on the shop page straight away, and Mr Mehta did all of these without help. B19 found and fixed the "1.5" price problem.</td></tr>
+  <tr><td>SC17</td><td>The owner changes an order's status and the customer sees it</td><td>B15, acceptance test</td><td>Met</td><td>After "Mark as: Packed" the customer's page showed Packed.</td></tr>
+  <tr><td>SC18</td><td>Usable at 360px without zooming; body text at least 16px</td><td>C2 (4.5), usability tests</td><td>Met</td><td>All 17 pages were exactly 360px wide with 17px text, and all three testers used their own devices without zooming.</td></tr>
+  <tr><td>SC19</td><td>A first-time user can find a product and order it in under 3 minutes</td><td>C3 (4.6)</td><td>Partially met</td><td>Two of three testers took under 3 minutes and all three finished without help, but tester C took 3 minutes 42 seconds. Her time was mostly lost to two usability problems that can be fixed: moving the search box above the categories, and returning to the same place in the list after adding an item (4.9). After those changes I would repeat the test with three more older customers, because they are the group most likely to be slower.</td></tr>
+</table>
+<p>18 of the 19 criteria are fully met and one is partially met. All 16 functional requirements are met, including R16 (the sales summary), which was only "if time allows". Non-functional requirements N1 to N5 are met (SC3; B6 and R4; SC9 and R1; C4; and all money is whole pence, A21 to A25).</p>
+
+<h3>4.9 Evaluation of the usability features</h3>
+<table>
+  <tr><th>Feature (from 2.5)</th><th>Evidence</th><th>How successful</th><th>Improvement</th></tr>
+  <tr><td>Search box at the top of the products page</td><td>Testers A and B used it at once; tester C did not see it at first</td><td>Partly successful</td><td>On a phone the seven category buttons take three lines and push the search box down. Put the search box first, above the categories, and make it stand out more.</td></tr>
+  <tr><td>"In stock" / "Out of stock" in words, no Add button when out</td><td>B2, tester A's comment, Mr Mehta</td><td>Successful</td><td>Solves P1, the main problem. No change.</td></tr>
+  <tr><td>Basket count on every page</td><td>All testers noticed it change</td><td>Partly successful</td><td>The count worked, but after "Add to basket" the page reloads at the top of the list, so tester C lost her place. Return to the same product by adding <code>#product-6</code> to the address the page goes back to.</td></tr>
+  <tr><td>17px text, dark on white, buttons at least 44px</td><td>C2, tester C's comment</td><td>Successful</td><td>No change.</td></tr>
+  <tr><td>A label above every box</td><td>No tester was unsure what to type</td><td>Successful</td><td>No change.</td></tr>
+  <tr><td>Errors next to the box, keeping what was typed</td><td>Screenshots 4, 7 and 13; R2</td><td>Successful</td><td>On checkout the errors are in a list at the top, not next to each box. With only two boxes this was clear, but for consistency they could be moved.</td></tr>
+  <tr><td>Message saying how much more is needed for delivery</td><td>Screenshot 6, Mr Mehta's comment</td><td>Successful</td><td>No change.</td></tr>
+  <tr><td>Confirmation page with the full total</td><td>Tester B read it carefully; no tester ordered by mistake</td><td>Successful</td><td>No change.</td></tr>
+  <tr><td>One large button for the next status</td><td>Acceptance test: "I can't get it wrong"</td><td>Successful</td><td>No change.</td></tr>
+  <tr><td>Price typed in pounds</td><td>Acceptance test; B19</td><td>Successful, after the B19 fix</td><td>No change.</td></tr>
+</table>
+<p>One thing I would change that was not in the design: choosing a sort order needs the "Show products" button to be pressed. Mr Mehta mentioned this in iteration 3. No tester had a problem with it, but a small piece of JavaScript could update the list as soon as a sort order is chosen, while keeping the button for browsers without JavaScript.</p>
+
+<h3>4.10 Meeting the stakeholders' needs</h3>
+<table>
+  <tr><th>Problem from the analysis</th><th>Solved?</th><th>Evidence</th></tr>
+  <tr><td>P1: items promised and then out of stock</td><td>Yes, as long as stock is kept up to date</td><td>Customers see stock before ordering (SC5), and orders over the stock are refused (SC12). It relies on Mr Mehta updating stock when deliveries arrive, which the quick stock boxes make easy.</td></tr>
+  <tr><td>P2: orders forgotten or lost</td><td>Yes</td><td>Every order is saved and stays on Orders to do until it is completed (SC13). Mr Mehta: "I won't be losing orders in WhatsApp any more."</td></tr>
+  <tr><td>P3: taking phone orders is slow and interrupts the shop</td><td>Yes, for customers who use it</td><td>Customers enter their own orders: 2 min 42 s on average, with no time from Mr Mehta. Customers who do not want to use a website can still phone.</td></tr>
+  <tr><td>P4: wrong items delivered</td><td>Yes</td><td>Every order line is an exact product and pack size (screenshot 11), so there is no handwriting to misread.</td></tr>
+</table>
+<p><strong>Customers</strong> wanted to see stock (42%), search (25%) and order history (17%) in the questionnaire, and all three are provided. <strong>Older customers</strong> such as the persona in 1.3.3 can use it, as tester C showed, but more slowly; the two improvements in 4.9 are aimed at them. <strong>The part-time assistant</strong> was not given a separate account; she can use Mr Mehta's admin login, which is a limitation below.</p>
+
+<h3>4.11 Limitations</h3>
+<table>
+  <tr><th>Limitation</th><th>Why it exists</th><th>Effect</th><th>SC affected</th><th>How it could be solved</th></tr>
+  <tr><td>Runs on one computer, not on the internet</td><td>Hosting needs money, HTTPS and backups (1.8.1)</td><td>Customers cannot use it from home yet</td><td>None (agreed in the analysis)</td><td>Host it on a service such as PythonAnywhere, with HTTPS and <code>debug</code> switched off</td></tr>
+  <tr><td>Everyone is logged out when the program restarts</td><td>A new random secret key is made at each start, so it is never written in the code</td><td>Baskets are lost if the program is restarted</td><td>None</td><td>Read the key from a file or setting kept outside the code</td></tr>
+  <tr><td>No protection against forged forms from other websites (CSRF)</td><td>Not in my design. The session cookie is only sent with forms from this site (<code>SameSite=Lax</code>), which blocks most cases, but I have not tested it</td><td>Low on a local network; would matter on the internet</td><td>None</td><td>Add a hidden random token to every form, for example with the Flask-WTF library</td></tr>
+  <tr><td>No "forgotten password"</td><td>Needs the system to send emails</td><td>Mr Mehta would have to reset it in the database</td><td>None</td><td>Send a reset link by email</td></tr>
+  <tr><td>One admin login, shared</td><td>Staff accounts are made by the setup program only</td><td>The assistant uses Mr Mehta's password</td><td>None</td><td>An admin page to create staff accounts</td></tr>
+  <tr><td>Times are stored in UTC</td><td>SQLite's <code>CURRENT_TIMESTAMP</code> is UTC</td><td>From April to October, order times will show an hour early</td><td>None</td><td>Convert to UK time when displaying</td></tr>
+  <tr><td>Search only looks at product names, and needs correct spelling</td><td>The algorithm I designed</td><td>"Semi skimed" finds nothing</td><td>SC6 (met for the cases in it)</td><td>Also search descriptions; suggest close matches</td></tr>
+  <tr><td>Postcode is checked for format, not existence</td><td>No postcode database</td><td>A made-up AG1 postcode is accepted</td><td>SC10 (met as written)</td><td>Use a postcode lookup service</td></tr>
+  <tr><td>No notification of new orders</td><td>Needs JavaScript or email</td><td>Mr Mehta must check the page</td><td>None</td><td>See 4.14</td></tr>
+  <tr><td>Orders to do runs one query per order for its items</td><td>Simplest to write</td><td>None at 20 orders a day; slower with hundreds</td><td>None</td><td>One JOIN query for all the items</td></tr>
+  <tr><td>SQLite allows one write at a time</td><td>Chosen because it needs no server</td><td>Fine for a village shop; not for a busy site</td><td>None</td><td>Move to a database server such as MySQL; only <code>database.py</code> would change</td></tr>
+  <tr><td>Not tested with a screen reader</td><td>No access to one, and not in the success criteria</td><td>Blind customers may have difficulty</td><td>None</td><td>Test with the screen reader built into phones; labels are already on every box</td></tr>
+</table>
+
+<h3>4.12 Maintenance</h3>
+<p><strong>What makes it easy to maintain:</strong></p>
+<ul>
+  <li><strong>Each file has one job</strong> (section 2.2). If the delivery fee changes, only <code>checkout_rules.py</code> changes; if a table changes, only <code>database.py</code> and <code>schema.sql</code>.</li>
+  <li><strong>Every file starts with a comment</strong> saying why it exists, what it does and how it works, and the comments inside explain decisions, including the bugs that were fixed, so nobody "tidies" the fix away.</li>
+  <li><strong>Names say what things are:</strong> <code>subtotal_pence</code>, <code>validate_postcode()</code>, <code>FREE_DELIVERY_PENCE</code>.</li>
+  <li><strong>The shop's rules are data, not code:</strong> to add a district, add a row to DeliveryZone; to change the fee, change a number.</li>
+  <li><strong>69 automatic tests</strong> run in under ten seconds, so someone changing the code knows straight away if they have broken anything.</li>
+  <li><strong>The database can be rebuilt</strong> from <code>schema.sql</code> at any time.</li>
+</ul>
+<p><strong>What could be better:</strong> <code>app.py</code> has grown to about 650 lines. The admin routes could be moved to their own file (Flask calls this a Blueprint). Some column lists are repeated in several SQL queries. There is no guide for Mr Mehta on how to back up <code>shop.db</code>, which is the only copy of his orders; this should be written before the system is used for real.</p>
+<p><strong>Example of adding a feature:</strong> to show product photos (a limitation from 1.8.1), add an ImageFile column to Product, an upload box to the product form, and one <code>&lt;img&gt;</code> tag to the product card. No other file would change.</p>
+
+<h3>4.13 Evaluation of the technical decisions</h3>
+<ul>
+  <li><strong>Linear search</strong> was the right choice: with 450 products a search took 0.004 seconds, and it finds words anywhere in a name, which binary search cannot.</li>
+  <li><strong>Merge sort</strong> was fast and kept equal prices in order. Python's built-in <code>sorted()</code> would be just as good and shorter, but writing my own let me show and test how sorting works.</li>
+  <li><strong>The database design</strong> held up: no table had to change during development. Keeping the price paid in OrderItem and hiding products instead of deleting them both proved useful (D6, B14).</li>
+  <li><strong>Functions instead of classes</strong> kept each request simple, as planned. If the system grew (several shops, staff accounts), classes for Order and Basket might make the code clearer.</li>
+  <li><strong>Flask without JavaScript</strong> made every page work on every browser and kept all the checks on the server, at the cost of a few things being less smooth (the sort button, no new-order alert).</li>
+</ul>
+
+<h3>4.14 Further development</h3>
+<table>
+  <tr><th>Area</th><th>Improvement</th><th>How</th></tr>
+  <tr><td>Interface</td><td>Search box above the categories; return to the same place after adding to the basket (SC19)</td><td>Move the form in <code>products.html</code>; add <code>#product-ID</code> to the back address</td></tr>
+  <tr><td>Interface</td><td>Sort as soon as an option is chosen</td><td>A few lines of JavaScript, keeping the button as a fallback</td></tr>
+  <tr><td>Functional</td><td>Alert Mr Mehta to new orders</td><td>Send him an email from <code>place_order()</code>, or have the Orders page check for new orders every minute</td></tr>
+  <tr><td>Functional</td><td>Printable list of the day's deliveries</td><td>A page with only today's delivery orders and a print style sheet</td></tr>
+  <tr><td>Functional</td><td>Staff accounts and password reset</td><td>An admin page to add users with the admin role; reset links sent by email</td></tr>
+  <tr><td>Functional</td><td>Product photos</td><td>See 4.12</td></tr>
+  <tr><td>Technical</td><td>Forged form protection (CSRF) and a fixed secret key</td><td>Flask-WTF tokens; read the key from a settings file</td></tr>
+  <tr><td>Technical</td><td>Show times in UK time</td><td>Convert in the <code>nice_date</code> filter with Python's <code>zoneinfo</code></td></tr>
+  <tr><td>Scalability</td><td>Put it on the internet</td><td>Hosting with HTTPS, automatic backups of <code>shop.db</code></td></tr>
+  <tr><td>Scalability</td><td>More orders and customers</td><td>One JOIN for Orders to do; later a database server instead of SQLite</td></tr>
+</table>
+
+<h3>4.15 Conclusion</h3>
+<p>The system does what Mr Mehta and his customers needed. All four problems from the analysis are solved, all 16 functional requirements are met, and 18 of the 19 success criteria are fully met. The one partly met criterion (SC19, ordering in under 3 minutes) was missed by one older tester, and the testing showed exactly why and how to fix it. Testing found six real problems during development and one more afterwards; each was traced to its cause, fixed and covered by a test that is run every time. The main thing standing between this and real use is hosting it on the internet safely, which was outside the scope agreed at the start.</p>
 
 <!-- =============================================================== -->
 <h2>Appendices</h2>
@@ -938,12 +1706,32 @@ ProblemExperienced      Out of stock after ordering 9 (37.5%)  None 8 (33.3%)
   <tr><td>8 Edit product</td><td>Worried about pressing Remove by accident.</td><td>Confirmation added; product hidden, not deleted</td></tr>
 </table>
 
+<h3>Appendix E: Code files</h3>
+<p>The complete program is in the folder handed in with this report. Every file begins with a comment explaining why it exists, what it does and how.</p>
+<table>
+  <tr><th>File</th><th>Lines</th><th>Contents</th></tr>
+  <tr><td><code>app.py</code></td><td>655</td><td>All the pages (routes), the session helpers, template filters and error pages</td></tr>
+  <tr><td><code>database.py</code></td><td>362</td><td>Every SQL query, the connection, and the order transaction</td></tr>
+  <tr><td><code>validation.py</code></td><td>195</td><td>Checks on every kind of input</td></tr>
+  <tr><td><code>checkout_rules.py</code></td><td>109</td><td>Subtotal, delivery fee, order checks, order statuses</td></tr>
+  <tr><td><code>search.py</code>, <code>merge_sort.py</code></td><td>80, 87</td><td>The search and sort algorithms</td></tr>
+  <tr><td><code>schema.sql</code>, <code>setup_database.py</code></td><td>78, 142</td><td>The tables; building the database with sample data and the admin account</td></tr>
+  <tr><td><code>templates/</code></td><td>15 files</td><td>The HTML pages</td></tr>
+  <tr><td><code>static/style.css</code></td><td>139</td><td>The style sheet, phone first</td></tr>
+  <tr><td><code>test_iteration_5.py</code></td><td>431</td><td>Development tests B1 to B20</td></tr>
+  <tr><td><code>final_tests.py</code>, <code>performance_test.py</code></td><td></td><td>Final tests (section 4.2) and performance test (4.4)</td></tr>
+</table>
+<p>Evidence files in <code>evidence/</code>: <code>screenshots/</code> (the 17 screenshots in sections 3 and 4), <code>development_test_output.txt</code>, <code>final_test_results.csv</code> (all 69 final tests with data, expected and actual results), <code>performance_results.txt</code> and <code>usability_tests.csv</code>.</p>
+
 <h3>Bibliography</h3>
 <ul>
   <li>OCR (2026) <em>A Level Computer Science H446 Specification</em>, version 3.0. Cambridge OCR.</li>
   <li>Flask documentation, version 3.1. Pallets Projects. flask.palletsprojects.com</li>
   <li>SQLite documentation. sqlite.org/docs.html</li>
   <li>Python 3.12 documentation: <code>sqlite3</code> and <code>csv</code> modules. docs.python.org</li>
+  <li>Werkzeug documentation: <code>werkzeug.security</code> (password hashing). werkzeug.palletsprojects.com</li>
+  <li>Jinja documentation: template designer guide. jinja.palletsprojects.com</li>
+  <li>MDN Web Docs: CSS media queries and the viewport meta tag. developer.mozilla.org</li>
 </ul>
 
 </body>

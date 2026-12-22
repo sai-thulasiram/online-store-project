@@ -1,0 +1,40 @@
+{#
+  checkout.html - Screen 4: delivery or collection
+  WHY:  71% of customers wanted delivery and 29% collection (R7).
+  WHAT: Two choices, the address boxes, and every problem listed at the top.
+  HOW:  All errors from check_order() are shown together, so the customer
+        can fix everything at once (design 2.4.6).
+#}
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<h1>Checkout</h1>
+
+{% if errors %}
+  <div class="message error">
+    <p><strong>Please fix the following:</strong></p>
+    <ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul>
+  </div>
+{% endif %}
+
+<p>Basket subtotal: <strong>{{ subtotal|pounds }}</strong> ({{ items|length }} item{{ "s" if items|length != 1 }})</p>
+
+<form method="post" class="panel" novalidate>
+  <fieldset>
+    <legend>How would you like your order?</legend>
+    <label class="choice"><input type="radio" name="method" value="delivery" {% if form.method == 'delivery' %}checked{% endif %}>
+      Delivery to AG1, AG2 or AG3 (£2.50, free from £20, minimum order £5).
+      Orders placed before 5pm are delivered the same evening.</label>
+    <label class="choice"><input type="radio" name="method" value="collection" {% if form.method == 'collection' %}checked{% endif %}>
+      Collect from the shop (free)</label>
+  </fieldset>
+
+  <p class="small">For delivery, please fill in your address:</p>
+  <label for="address">Address</label>
+  <input id="address" name="address" value="{{ form.address }}" maxlength="120" autocomplete="street-address">
+  <label for="postcode">Postcode</label>
+  <input id="postcode" name="postcode" value="{{ form.postcode }}" maxlength="10" autocomplete="postal-code">
+
+  <button type="submit">Continue</button>
+</form>
+{% endblock %}

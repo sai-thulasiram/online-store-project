@@ -46,8 +46,8 @@ def merge(left, right, field, descending):
             right_goes_first = right_value > left_value
         else:
             right_goes_first = right_value < left_value
-        # If the values are equal, the LEFT item is taken first. Equal items
-        # therefore stay in their original order. This is a "stable" sort.
+        # If the values are equal, the LEFT item is taken first, so items
+        # with equal values stay in the order they were in.
         if right_goes_first:
             result.append(right[j])
             j += 1

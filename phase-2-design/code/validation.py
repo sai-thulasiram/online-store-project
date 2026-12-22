@@ -14,8 +14,9 @@ WHAT does it do?
 
 HOW does it do it?
     - Presence, length, range and format checks, as in the theory course.
-    - The postcode check turns each character into L (letter) or D (digit).
-      "AG1" becomes "LLD". That "shape" is looked up in a set of valid shapes.
+    - The postcode check uses a length check (5 to 7 characters without the
+      space), then checks the first character is a letter and the last three
+      are a digit followed by two letters, like "2BX".
 
     Validation only checks that data is SENSIBLE, not that it is TRUE.
     "AG1 2BX" may have a valid format but not be a real address.
@@ -27,9 +28,8 @@ HOW to run it:
 MIN_PASSWORD_LENGTH = 8
 MAX_QUANTITY = 99
 
-# The six shapes allowed for the first part of a UK postcode.
-OUTWARD_SHAPES = {"LD", "LDD", "LLD", "LLDD", "LDL", "LLDL"}
-INWARD_SHAPE = "DLL"                # the last three characters, e.g. 2BX
+DIGITS = "0123456789"
+LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
 
 def validate_email(text):
@@ -54,28 +54,19 @@ def validate_password(text):
 def validate_quantity(text):
     """Type check, then range check: a whole number from 1 to 99."""
     text = text.strip()
-    # isdecimal() is False for "", "-1", "2.5" and "abc".
-    # isascii() keeps out digits from other alphabets.
-    if not (text.isascii() and text.isdecimal()):
+    # Type check: every character must be a digit. This refuses "",
+    # "-1" (the minus sign), "2.5" (the dot) and "abc".
+    if text == "":
         return None, "Quantity must be a whole number"
-    # The length is checked first so that a huge number is never converted.
+    for character in text:
+        if character not in DIGITS:
+            return None, "Quantity must be a whole number"
+    # Range check. Leading zeros are removed ("007" is 7). The length is
+    # checked before int() so that a huge pasted number is never converted.
     digits = text.lstrip("0")
     if digits == "" or len(digits) > 2:
         return None, f"Quantity must be from 1 to {MAX_QUANTITY}"
     return int(digits), None
-
-
-def get_shape(text):
-    """Turn text into a pattern: letter = L, digit = D, anything else = ?"""
-    shape = ""
-    for character in text:
-        if "A" <= character <= "Z":
-            shape += "L"
-        elif "0" <= character <= "9":
-            shape += "D"
-        else:
-            shape += "?"
-    return shape
 
 
 def validate_postcode(text):
@@ -83,10 +74,17 @@ def validate_postcode(text):
     compact = text.upper().replace(" ", "")
     if compact == "":
         return None, "Enter your postcode"
+    # Length check, then format check. A UK postcode has 5 to 7 characters
+    # without the space. It starts with a letter and ends with a digit and
+    # two letters, e.g. AG1 2BX.
+    if (len(compact) < 5 or len(compact) > 7
+            or compact[0] not in LETTERS
+            or compact[-3] not in DIGITS
+            or compact[-2] not in LETTERS
+            or compact[-1] not in LETTERS):
+        return None, "Enter a valid UK postcode, like AG1 2BX"
     outward = compact[:-3]          # everything except the last three
     inward = compact[-3:]           # the last three characters
-    if get_shape(outward) not in OUTWARD_SHAPES or get_shape(inward) != INWARD_SHAPE:
-        return None, "Enter a valid UK postcode, like AG1 2BX"
     return f"{outward} {inward}", None
 
 

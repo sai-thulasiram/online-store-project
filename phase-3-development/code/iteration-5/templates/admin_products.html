@@ -1,0 +1,41 @@
+{#
+  admin_products.html - Product list (staff only)
+  WHY:  Mr Mehta manages the products himself (R14).
+  WHAT: Every product, including removed ones, with a quick stock box. He
+        asked for the stock box in the review after iteration 5, because
+        changing stock is the job he does most often.
+#}
+{% extends "base.html" %}
+{% block title %}Products{% endblock %}
+{% block content %}
+<h1>Products</h1>
+<p><a class="button" href="{{ url_for('admin_product_form') }}">Add a new product</a></p>
+
+<table class="basket">
+  <thead><tr><th>Product</th><th>Price</th><th>Stock</th><th></th></tr></thead>
+  <tbody>
+  {% for product in products %}
+    <tr id="product-{{ product.id }}" {% if not product.is_active %}class="hidden-product"{% endif %}>
+      <td data-label="Product">{{ product.name }} ({{ product.pack_size }})<br><span class="small">{{ product.category }}</span>
+        {% if not product.is_active %}<br><strong>Removed from shop</strong>{% endif %}</td>
+      <td data-label="Price">{{ product.price_pence|pounds }}</td>
+      <td data-label="Stock">
+        <form method="post" action="{{ url_for('admin_set_stock', product_id=product.id) }}" class="inline">
+          <label class="hidden-label" for="stock-{{ product.id }}">Stock of {{ product.name }}</label>
+          <input id="stock-{{ product.id }}" name="stock" type="number" value="{{ product.stock }}" min="0" max="9999">
+          <button type="submit" class="secondary">Save</button>
+        </form>
+      </td>
+      <td>
+        <a href="{{ url_for('admin_product_form', product_id=product.id) }}">Edit</a>
+        {% if not product.is_active %}
+          <form method="post" action="{{ url_for('admin_restore_product', product_id=product.id) }}" class="inline">
+            <button type="submit" class="secondary">Put back</button>
+          </form>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

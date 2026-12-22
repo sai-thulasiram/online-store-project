@@ -1,0 +1,54 @@
+{#
+  basket.html - Screen 3: the basket
+  WHY:  Customers check and change their order before paying.
+  WHAT: One row per item with a quantity box, Update and Remove buttons,
+        the subtotal, and a message about the delivery rules.
+  HOW:  Each row has its own small form, so each button only changes one item.
+#}
+{% extends "base.html" %}
+{% block title %}Basket{% endblock %}
+{% block content %}
+<h1>Your basket</h1>
+
+{% if not items %}
+  <p class="empty">Your basket is empty. <a href="{{ url_for('products') }}">Go to the shop</a></p>
+{% else %}
+  <table class="basket">
+    <thead><tr><th>Item</th><th>Price</th><th>Quantity</th><th>Cost</th></tr></thead>
+    <tbody>
+    {% for item in items %}
+      <tr id="item-{{ item.id }}">
+        <td data-label="Item">{{ item.name }}<br><span class="small">{{ item.pack_size }}</span>
+          {% if item.quantity > item.stock %}<br><span class="warning">Only {{ item.stock }} in stock</span>{% endif %}
+        </td>
+        <td data-label="Price">{{ item.price_pence|pounds }}</td>
+        <td data-label="Quantity">
+          <form method="post" action="{{ url_for('basket_update', product_id=item.id) }}" class="inline">
+            <label class="hidden-label" for="qty-{{ item.id }}">Quantity of {{ item.name }}</label>
+            <input id="qty-{{ item.id }}" name="quantity" type="number" value="{{ item.quantity }}" min="1" max="99">
+            <button type="submit" class="secondary">Update</button>
+          </form>
+          <form method="post" action="{{ url_for('basket_remove', product_id=item.id) }}" class="inline">
+            <button type="submit" class="secondary">Remove</button>
+          </form>
+        </td>
+        <td data-label="Cost">{{ (item.price_pence * item.quantity)|pounds }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+
+  <p class="total">Subtotal: <strong id="subtotal">{{ subtotal|pounds }}</strong></p>
+
+  {# Tell the customer about the delivery rules now, not at the end. #}
+  {% if subtotal < minimum %}
+    <p class="note">Spend {{ (minimum - subtotal)|pounds }} more for delivery, or choose collection.</p>
+  {% elif subtotal < free_from %}
+    <p class="note">Spend {{ (free_from - subtotal)|pounds }} more for free delivery.</p>
+  {% else %}
+    <p class="note">You get free delivery.</p>
+  {% endif %}
+
+  <p class="small">Checkout comes in iteration 4.</p>
+{% endif %}
+{% endblock %}

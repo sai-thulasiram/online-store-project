@@ -1,0 +1,32 @@
+{#
+  register.html - Screen 2: create an account
+  WHY:  An order must belong to a customer, for delivery and order history (R1).
+  WHAT: Four boxes, each with a label above it and its error message below it.
+  HOW:  `form` holds what was typed, so it is put back after an error and the
+        customer does not have to start again. The password is never put back.
+#}
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<h1>Create an account</h1>
+<form method="post" class="panel" novalidate>
+  <label for="full_name">Full name</label>
+  <input id="full_name" name="full_name" value="{{ form.full_name }}" maxlength="60" autocomplete="name">
+  {% if errors.full_name %}<p class="field-error">{{ errors.full_name }}</p>{% endif %}
+
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" value="{{ form.email }}" maxlength="100" autocomplete="email">
+  {% if errors.email %}<p class="field-error">{{ errors.email }}</p>{% endif %}
+
+  <label for="phone">Phone number <span class="small">(so the shop can call you about your order)</span></label>
+  <input id="phone" name="phone" type="tel" value="{{ form.phone }}" maxlength="15" autocomplete="tel">
+  {% if errors.phone %}<p class="field-error">{{ errors.phone }}</p>{% endif %}
+
+  <label for="password">Password <span class="small">(at least 8 characters)</span></label>
+  <input id="password" name="password" type="password" maxlength="100" autocomplete="new-password">
+  {% if errors.password %}<p class="field-error">{{ errors.password }}</p>{% endif %}
+
+  <button type="submit">Create account</button>
+</form>
+<p>Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+{% endblock %}

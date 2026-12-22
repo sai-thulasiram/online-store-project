@@ -1,0 +1,44 @@
+{#
+  base.html - The layout shared by every page
+  WHY:  The header, menu and messages are the same everywhere. Writing them
+        once means a change is made in one place, and every page looks alike.
+  WHAT: Other templates start with {% extends "base.html" %} and fill in the
+        "title" and "content" blocks.
+  HOW:  Jinja puts each page's content where {% block content %} is.
+        Anything inside {{ }} is escaped, so typed HTML is shown as text.
+#}
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  {# Makes the page fit the width of a phone screen instead of zooming out (U1). #}
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} - Greenway Corner Shop</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <a class="shop-name" href="{{ url_for('products') }}">Greenway Corner Shop</a>
+    <nav>
+      <a href="{{ url_for('products') }}">Shop</a>
+      {% if current_user %}
+        <a href="{{ url_for('logout') }}">Log out</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Log in</a>
+        <a href="{{ url_for('register') }}">Register</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main>
+    {# Messages from flash(), e.g. "You have logged out". category is success or error. #}
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <p class="message {{ category }}">{{ message }}</p>
+    {% endfor %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>Greenway Corner Shop, 14 High Street, Ashby Green. Phone 01632 960000.</footer>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase 3: Development - Training Guide</title>
+<style>
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #222;
+    max-width: 860px;
+    margin: 30px auto;
+    padding: 0 20px;
+  }
+  h1 { font-size: 25px; margin-bottom: 4px; }
+  h2 { font-size: 20px; margin-top: 40px; border-bottom: 2px solid #ccc; padding-bottom: 3px; }
+  h3 { font-size: 17px; margin-top: 26px; }
+  h4 { font-size: 15px; margin: 16px 0 4px; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+  th, td { border: 1px solid #999; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #eee; }
+  code, pre { font-family: Consolas, Menlo, monospace; font-size: 14px; }
+  pre { background: #f4f4f4; border: 1px solid #ddd; padding: 8px 10px; overflow-x: auto; }
+  .example { border-left: 4px solid #888; background: #f7f7f7; padding: 6px 12px; margin: 10px 0; }
+  .example p:first-child { margin-top: 4px; }
+  .rule { border: 2px solid #444; padding: 8px 14px; margin: 14px 0; }
+  .yourturn { border: 1px dashed #666; padding: 6px 14px; margin: 10px 0; }
+  ul.tick { list-style: none; padding-left: 0; }
+  ul.tick li { margin: 4px 0; }
+  ul.tick input { margin-right: 6px; }
+  .small { color: #555; font-size: 14px; }
+  @media print {
+    body { margin: 0; max-width: none; }
+    h2, h3 { page-break-after: avoid; }
+    table, .example, pre { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+
+<h1>Phase 3: Development - Training Guide</h1>
+<p class="small">OCR A Level Computer Science (H446) Programming Project.
+Worked example: an online store for a small local shop.</p>
+
+<h2>How to use this guide</h2>
+<p>In this phase you build your system, one iteration at a time, and keep a record of what you did, what went wrong and how you fixed it. The <code>code</code> folder has the Greenway Corner Shop store at the end of each of its five iterations, so you can run each stage, read it, and see exactly what was added. Section 3 of the <a href="../project-report/Project-Report.html">project report</a> shows how the same work is written up.</p>
+<div class="rule">
+  <p><strong>Before you start:</strong> finish the Phase 2 checklist. You build what you designed, so you need your decomposition, database design, algorithms and test plan first.</p>
+  <p><strong>Your own work:</strong> your system has different data, pages and rules, so your code must be written by you, for your project. Read the example code to understand how things work, then close it and write your own. Do not copy code or text from this guide, the code folder or the project report, and declare any help as your school requires. Code that you cannot explain is likely to be noticed.</p>
+</div>
+
+<h2>Part A: Phase 3 at a glance</h2>
+<h3>A1. How Development is marked (25 marks)</h3>
+<table>
+  <tr><th>Top band requirement</th><th>What it means in practice</th><th>Covered in</th></tr>
+  <tr><td colspan="3"><strong>Iterative development (15 marks)</strong></td></tr>
+  <tr><td>Evidence of each stage of the iterative process, related to the breakdown of the problem from the analysis, explaining what you did and <strong>justifying why</strong></td><td>One write-up per iteration, starting with which part of your decomposition it builds and why that comes next</td><td>B1 to B5</td></tr>
+  <tr><td>Evidence of prototype versions for each stage</td><td>Screenshots and test output of the working program at the end of every iteration</td><td>B1 to B5, B8</td></tr>
+  <tr><td>Well structured and modular</td><td>Separate files and short functions, each doing one job</td><td>B6</td></tr>
+  <tr><td>Code annotated to aid future maintenance</td><td>Comments that explain <em>why</em>, not just what each line does</td><td>B6</td></tr>
+  <tr><td>All variables and structures appropriately named</td><td><code>subtotal_pence</code>, not <code>x</code> or <code>t2</code></td><td>B6</td></tr>
+  <tr><td>Validation for all key elements</td><td>Every input checked on the server</td><td>B3, B7</td></tr>
+  <tr><td>Review at all key stages</td><td>At the end of each iteration: what works, what does not, what your stakeholder said, what you will change</td><td>B1 to B5</td></tr>
+  <tr><td colspan="3"><strong>Testing to inform development (10 marks)</strong></td></tr>
+  <tr><td>Evidence of testing at each stage</td><td>Tests run and recorded in every iteration, not only at the end</td><td>B1 to B5</td></tr>
+  <tr><td>Evidence of failed tests and the remedial actions taken, with full justification</td><td>For each failure: what happened, why, the options, the fix you chose and why, and the retest</td><td>B9</td></tr>
+</table>
+<p>The examiner wants to see the <em>journey</em>, not just the finished program. A write-up where every test passes first time looks unlikely and earns fewer marks than an honest one showing what went wrong and how you dealt with it.</p>
+
+<h3>A2. What you need to keep as you go</h3>
+<table>
+  <tr><th>Evidence</th><th>How</th></tr>
+  <tr><td>Development log</td><td>A few lines every session: date, what you did, problems, what is next. Template in B8.</td></tr>
+  <tr><td>Screenshots</td><td>Every new screen, every error message, every failed test and its fix. Name them by date and iteration, for example <code>it3_basket_error.png</code>.</td></tr>
+  <tr><td>Test output</td><td>Copy the terminal output of your test runs into your log, failures included.</td></tr>
+  <tr><td>Git commits</td><td>Commit at the end of every session with a clear message, such as "Iteration 3: basket totals fixed". The history proves the work was done over time.</td></tr>
+  <tr><td>Stakeholder feedback</td><td>Show your stakeholder the working program at the end of each iteration, or at least twice. Write down the date and what they said.</td></tr>
+</table>
+
+<h3>A3. Suggested order of work</h3>
+<table>
+  <tr><th>Session</th><th>Task</th><th>Guide</th></tr>
+  <tr><td>1</td><td>Set up the project folder, Git and the database. Iteration 1.</td><td>B1</td></tr>
+  <tr><td>2</td><td>Iteration 2: accounts.</td><td>B2</td></tr>
+  <tr><td>3 and 4</td><td>Iteration 3: the main feature that uses your algorithms.</td><td>B3</td></tr>
+  <tr><td>5 and 6</td><td>Iteration 4: the most complicated process, which saves data.</td><td>B4</td></tr>
+  <tr><td>7 and 8</td><td>Iteration 5: the admin or management pages.</td><td>B5</td></tr>
+  <tr><td>9</td><td>Write up the database, techniques and validation sections. Tidy the comments.</td><td>B6, B7</td></tr>
+</table>
+<p>Your iterations do not have to match these. Use the order of development from your own Design section.</p>
+
+<h2>Part B: Building and writing up each iteration</h2>
+<p>Every iteration follows the same cycle. Write up each stage as you go, not at the end.</p>
+<div class="example">
+  <p><strong>The cycle for one iteration</strong></p>
+  <ol>
+    <li><strong>Aim:</strong> which part of the decomposition you are building, which requirements and success criteria it meets, and why it comes now.</li>
+    <li><strong>Build:</strong> write the code in small steps, running it after every few lines.</li>
+    <li><strong>Explain:</strong> in the report, show the most important pieces of code and explain how and why they work.</li>
+    <li><strong>Test:</strong> run the tests for this iteration from your test plan <em>and</em> the tests from earlier iterations. Record expected and actual results.</li>
+    <li><strong>Fix:</strong> for every failure, find the cause, fix it and test again. Record all of it (B9).</li>
+    <li><strong>Review:</strong> show your stakeholder. Note what works, what does not and what will change.</li>
+  </ol>
+</div>
+
+<h3>Running the example code</h3>
+<p>From the <code>phase-3-development/code</code> folder (on Windows type <code>python</code> instead of <code>python3</code>):</p>
+<pre>cd iteration-1
+python3 setup_database.py
+python3 app.py</pre>
+<p>Open <code>http://127.0.0.1:5000</code> in your browser. Press Ctrl+C in the terminal to stop. Then run the tests with <code>python3 test_iteration_1.py</code>. Open <code>shop.db</code> in DB Browser to look at the data.</p>
+
+<h3>B1. Iteration 1: the database and a page that reads it</h3>
+<h4>Why this comes first</h4>
+<p>Everything else needs the database. Showing products only <em>reads</em> data, so nothing can be damaged while you learn how Flask, SQL and templates fit together.</p>
+<h4>Files to read in <code>iteration-1</code></h4>
+<table>
+  <tr><th>File</th><th>Read it for</th></tr>
+  <tr><td><code>schema.sql</code></td><td>The tables from the Design section, unchanged.</td></tr>
+  <tr><td><code>setup_database.py</code></td><td>How a program builds the database and adds sample data. <code>executemany()</code> runs one INSERT for every row in a list.</td></tr>
+  <tr><td><code>database.py</code></td><td><code>get_connection()</code>, the one place a connection is opened. <code>get_products()</code> uses a <strong>JOIN</strong> and a <strong>parameter</strong> (<code>?</code>).</td></tr>
+  <tr><td><code>app.py</code></td><td>One route, <code>/</code>. It reads <code>?category=3</code> from the address, asks <code>database.py</code> for the products and passes them to a template.</td></tr>
+  <tr><td><code>templates/base.html</code>, <code>products.html</code></td><td>Template inheritance: the header is written once in <code>base.html</code>. <code>{% for %}</code> makes one card per product.</td></tr>
+  <tr><td><code>static/style.css</code></td><td>Written for a phone first, then extra columns on wider screens.</td></tr>
+</table>
+<h4>Key idea: never build SQL from what the user typed</h4>
+<pre>connection.execute("SELECT ... WHERE CategoryID = ?", (category_id,))      # right
+connection.execute("SELECT ... WHERE CategoryID = " + category_id)         # never</pre>
+<p>With <code>?</code>, SQLite treats the value as data, so it can never become part of the command. This is how SQL injection is prevented.</p>
+<h4>What went wrong in the example</h4>
+<p>Test B1 failed: Milk chocolate bar showed as "£1.5" instead of "£1.50", because the first version divided pence by 100. The fix keeps whole numbers: <code>pence // 100</code> for pounds, <code>pence % 100</code> for pence, and <code>:02d</code> for two digits. See the <code>pounds()</code> function in <code>app.py</code>.</p>
+<div class="yourturn"><p><strong>Your turn</strong></p><ul>
+  <li>What is the first page of your system that only reads data? Build that first.</li>
+  <li>What sample data do you need so every page has something to show? Include awkward cases: an item with zero stock, a very long name, a category with nothing in it.</li>
+  <li>Open your database in DB Browser and check the data matches what the page shows. Screenshot both.</li>
+</ul></div>
+
+<h3>B2. Iteration 2: accounts</h3>
+<h4>Why now</h4>
+<p>Saving anything later (orders, bookings, scores) needs to know <em>who</em> the user is. Security code is easier to get right while the program is still small.</p>
+<h4>Files to compare with iteration 1</h4>
+<table>
+  <tr><th>New or changed</th><th>Read it for</th></tr>
+  <tr><td><code>validation.py</code></td><td>Each check returns <code>(value, None)</code> or <code>(None, message)</code>. The page shows the message next to its box.</td></tr>
+  <tr><td><code>app.py</code>: <code>register()</code></td><td>Checks every box, collects the errors in a dictionary and shows them all together. The password is hashed with <code>generate_password_hash()</code> before it is saved.</td></tr>
+  <tr><td><code>app.py</code>: <code>login()</code></td><td><code>check_password_hash()</code> compares the typed password with the stored hash. The same message is shown for a wrong email or a wrong password.</td></tr>
+  <tr><td><code>database.py</code>: <code>add_user()</code></td><td>The database refuses a duplicate email (UNIQUE). The <code>try</code> / <code>except</code> turns that error into <code>False</code>.</td></tr>
+  <tr><td><code>templates/base.html</code></td><td>The menu changes depending on whether someone is logged in.</td></tr>
+</table>
+<h4>Key idea: the session</h4>
+<p>HTTP forgets everything between pages. Flask's <code>session</code> is a small cookie the browser sends back every time. Flask signs it with the secret key, so the user can read it but cannot change it. Only the user's ID is stored. Everything else is read from the database.</p>
+<h4>What went wrong in the example</h4>
+<p>While testing, "abc" was accepted as a phone number, because there was only a presence check. A new test, B17, was added and <code>validate_phone()</code> was written. If you find a problem that your test plan missed, add a test for it. That is good practice and good evidence.</p>
+<div class="yourturn"><p><strong>Your turn</strong></p><ul>
+  <li>Who logs in to your system? Do they have different roles? How is the first admin account created?</li>
+  <li>What must never be shown back on a page after an error? (The password.)</li>
+  <li>Look at your User table in DB Browser. Is the password column unreadable?</li>
+</ul></div>
+
+<h3>B3. Iteration 3: your main algorithms in use</h3>
+<h4>Why now</h4>
+<p>This is where the algorithms from your Design (search, sort, validation) become part of the real program. It needs the products from iteration 1 but not the accounts, so it could have come second. Doing accounts first meant the basket could later be linked to a user.</p>
+<h4>Files to compare with iteration 2</h4>
+<table>
+  <tr><th>New or changed</th><th>Read it for</th></tr>
+  <tr><td><code>search.py</code>, <code>merge_sort.py</code></td><td>Copied from the Phase 2 prototypes. They already had tests, so they are trusted.</td></tr>
+  <tr><td><code>app.py</code>: <code>products()</code></td><td>Read, then search, then sort: each step's output is the next step's input.</td></tr>
+  <tr><td><code>app.py</code>: <code>basket_add()</code> and the other basket routes</td><td>The basket is a dictionary in the session, <code>{"6": 2}</code>. Each button has its own small route that changes the basket and then <strong>redirects</strong>.</td></tr>
+  <tr><td><code>app.py</code>: <code>get_basket_items()</code></td><td>Prices and stock come from the database every time, never from the session, so they are always current.</td></tr>
+  <tr><td><code>templates/basket.html</code></td><td>One small form per row, so each button changes only one item.</td></tr>
+</table>
+<h4>Key idea: redirect after a form is sent</h4>
+<p>After a form changes something, the route returns <code>redirect(...)</code> instead of a page. If the user presses refresh, the browser reloads the page it was sent to, not the form, so the item is not added twice.</p>
+<h4>What went wrong in the example</h4>
+<p>Test B7 crashed as soon as a second product was added, with <code>TypeError: '&lt;' not supported between instances of 'int' and 'str'</code>. The session is saved as JSON, and JSON turns the key <code>6</code> into the text <code>"6"</code>. The basket then held <code>"6"</code> and <code>11</code> together, and Flask could not save the mixture. The fix was to use text keys everywhere: <code>str(product_id)</code>. Section 3.5 of the report shows how this was tracked down by printing the basket.</p>
+<div class="yourturn"><p><strong>Your turn</strong></p><ul>
+  <li>Which of your Phase 2 algorithms are used in this iteration? Copy your <em>own</em> prototype functions in, and run their tests again first.</li>
+  <li>What does your program have to remember between pages? Is it safe to keep it in the session, or must it go in the database?</li>
+  <li>When something goes wrong, print the values you are unsure about, or use VS Code's debugger to stop at a line and look at the variables.</li>
+</ul></div>
+
+<h3>B4. Iteration 4: the most important process</h3>
+<h4>Why now</h4>
+<p>Checkout needs a logged-in user (iteration 2) and a basket (iteration 3). It is the most complicated part and the one that saves data, so it is built once everything it depends on has been tested.</p>
+<h4>Files to compare with iteration 3</h4>
+<table>
+  <tr><th>New or changed</th><th>Read it for</th></tr>
+  <tr><td><code>checkout_rules.py</code></td><td>The Phase 2 prototype, with one change: the delivery districts now come from the DeliveryZone table and are passed in as <code>zones</code>.</td></tr>
+  <tr><td><code>app.py</code>: <code>checkout()</code>, <code>confirm()</code></td><td>Two steps. Checkout checks the details. Confirm shows the full total and only then places the order. The rules are checked again on confirm, because stock may have changed in between.</td></tr>
+  <tr><td><code>database.py</code>: <code>place_order()</code></td><td>A <strong>transaction</strong>: the order, its items and the stock changes are all saved, or none are.</td></tr>
+  <tr><td><code>database.py</code>: <code>get_orders_for_user()</code></td><td>JOIN, <strong>GROUP BY</strong> and <strong>SUM</strong> work out each order's total.</td></tr>
+  <tr><td><code>app.py</code>: <code>order_detail()</code></td><td>The query includes the user's ID, so a customer cannot see someone else's order by changing the number in the address.</td></tr>
+</table>
+<h4>Key idea: all or nothing</h4>
+<pre>UPDATE Product SET Stock = Stock - ? WHERE ProductID = ? AND Stock &gt;= ?</pre>
+<p>If there is not enough stock, no row matches, <code>rowcount</code> is 0, and <code>rollback()</code> undoes the whole order. Without the transaction, a failure half-way could reduce stock for an order that was never saved.</p>
+<p class="small">For your own project, this second check is a stretch idea. It matters when two people could take the last of something at the same moment (the last place on a course, the last ticket). If that cannot happen in your system, checking once is enough. Say why in your report.</p>
+<h4>What went wrong in the example</h4>
+<p>A customer who filled a basket and then logged in at checkout lost the basket, because <code>login()</code> cleared the whole session. Test B18 was added, and the fix keeps the basket while clearing everything else. This is a good example of a problem that only appears when two iterations are joined together.</p>
+<div class="yourturn"><p><strong>Your turn</strong></p><ul>
+  <li>What is the most important thing your system saves? What must be checked before it is saved?</li>
+  <li>Does saving it change more than one table? If so, use a transaction.</li>
+  <li>Try your system as two different users in two different browsers (or one normal window and one private window).</li>
+</ul></div>
+
+<h3>B5. Iteration 5: managing the system</h3>
+<h4>Why last</h4>
+<p>The admin pages manage data that the earlier iterations create, such as orders. They are also the part a customer never sees, so the system was usable without them.</p>
+<h4>Files to compare with iteration 4</h4>
+<table>
+  <tr><th>New or changed</th><th>Read it for</th></tr>
+  <tr><td><code>app.py</code>: every <code>admin_...</code> function</td><td>Each one starts with <code>if not is_admin(): return send_to_login()</code>. Hiding the links is not enough, because anyone can type an address.</td></tr>
+  <tr><td><code>checkout_rules.py</code>: <code>next_status()</code></td><td>One button moves an order to its next step, so a wrong status cannot be chosen.</td></tr>
+  <tr><td><code>validation.py</code>: <code>validate_price()</code></td><td>Turns "1.45" into 145 pence without using floats.</td></tr>
+  <tr><td><code>database.py</code>: <code>get_sales_summary()</code></td><td>GROUP BY, SUM, COUNT, ORDER BY and LIMIT in one report.</td></tr>
+  <tr><td><code>templates/admin_remove.html</code></td><td>An "are you sure?" page, because the stakeholder was worried about mistakes.</td></tr>
+</table>
+<h4>What went wrong in the example</h4>
+<ul>
+  <li>Test B19: a price typed as "1.5" was saved as 105p (£1.05), because "5" was read as 5 pence. One line now adds a 0 when there is only one digit of pence.</li>
+  <li>The admin orders page crashed once there was an order on it. In a template, <code>order.items</code> found the dictionary's built-in <code>items()</code> method instead of the key called "items". The key was renamed <code>item_list</code>, and test B15 now opens that page. The first version of B15 had not opened it, which is why the bug got through.</li>
+</ul>
+<div class="yourturn"><p><strong>Your turn</strong></p><ul>
+  <li>List every admin address in your system and try each one while logged out and as a normal user.</li>
+  <li>What does your stakeholder do most often? Make that the quickest thing to do. (In the example, Mr Mehta asked for a stock box on the product list.)</li>
+</ul></div>
+
+<h3>B6. Code quality: structure, names and comments</h3>
+<table>
+  <tr><th>Do</th><th>Instead of</th></tr>
+  <tr><td>One file per job (pages, database, validation, rules)</td><td>One file of 800 lines</td></tr>
+  <tr><td>Short functions, each doing one thing, with a name that says what</td><td>One route that validates, queries and calculates</td></tr>
+  <tr><td><code>subtotal_pence</code>, <code>validate_postcode()</code>, <code>MINIMUM_DELIVERY_PENCE</code></td><td><code>x</code>, <code>check2()</code>, <code>500</code> typed in five places</td></tr>
+  <tr><td>A comment at the top of each file: why it exists, what it does, how</td><td>No comments, or a comment on every line</td></tr>
+  <tr><td>Comments that explain <em>why</em>: <code># keep the basket, or it is lost at checkout</code></td><td><code># set basket to basket</code></td></tr>
+</table>
+<p>Every file in the example code starts with WHY, WHAT and HOW. You do not have to use that layout, but a reader of your code should be able to answer those three questions for every file.</p>
+
+<h3>B7. The database, techniques and validation write-ups</h3>
+<p>Besides the iterations, your Development section needs short sections on these. The report shows one way to set them out (sections 3.2 and 3.8 to 3.10).</p>
+<table>
+  <tr><th>Section</th><th>Include</th></tr>
+  <tr><td>Environment</td><td>Languages and what each one does, software with versions, libraries and why, how the program is configured and run.</td></tr>
+  <tr><td>Database</td><td>How it was created; each relationship and how it is enforced; each kind of SQL used (CREATE, INSERT, SELECT, UPDATE, JOIN, WHERE, ORDER BY, GROUP BY, aggregates) with a real example; how the program connects; how errors are handled; how the data is protected. Only describe what you actually used, and say why if you did not need something, such as DELETE.</td></tr>
+  <tr><td>Programming techniques</td><td>A table: technique, where it is used, a short snippet, why it was the right choice.</td></tr>
+  <tr><td>Validation</td><td>Each input, its checks, where in the code, and the test that proves it.</td></tr>
+  <tr><td>Changes from the design</td><td>What changed, and why. Changes are fine if they are justified.</td></tr>
+</table>
+
+<h3>B8. Development log</h3>
+<p>Keep this in a document or a text file and write in it every session. It is your memory when you write the report.</p>
+<pre>Date:        28 December
+Iteration:   3
+Did:         basket add and remove routes, basket page
+Problem:     TypeError when adding a second product (test B7)
+Cause:       session saved as JSON, keys came back as text
+Fix:         text keys everywhere: str(product_id)
+Tests:       B7, B8 pass. Added B16 (same product twice). Earlier tests still pass.
+Next:        sort options on the products page; show Mr Mehta on Thursday</pre>
+
+<h3>B9. Writing up a failed test</h3>
+<p>This is worth a lot of marks, so do it fully. For each failure, write these seven things:</p>
+<ol>
+  <li><strong>Test:</strong> its ID, the data and the expected result.</li>
+  <li><strong>What happened:</strong> the actual result, with a screenshot or the terminal output.</li>
+  <li><strong>Cause:</strong> how you found it (error message, printing values, debugger, reading the code) and what it was.</li>
+  <li><strong>Options:</strong> at least two ways to fix it.</li>
+  <li><strong>Fix chosen and why:</strong> the justification is what earns the marks.</li>
+  <li><strong>Code before and after.</strong></li>
+  <li><strong>Retest:</strong> this test passes, and all the earlier tests still pass.</li>
+</ol>
+<div class="example"><p><strong>Worked example:</strong> see the basket bug in section 3.5 of the report. It gives the error message, explains how printing the basket showed the cause, compares two possible fixes and justifies the one chosen.</p></div>
+
+<h2>Part C: Experiments</h2>
+<p>Predict what will happen before you run each one. Undo each change afterwards (or copy the folder first).</p>
+<ul>
+  <li><strong>Iteration 1:</strong> in <code>pounds()</code>, change the line to <code>return f"£{pence / 100}"</code> and run <code>test_iteration_1.py</code>. Which test fails, and what does the page show for the chocolate bar?</li>
+  <li><strong>Iteration 2:</strong> in <code>login()</code>, show "Wrong password" when the email exists and "No such email" when it does not. Why does the design say not to?</li>
+  <li><strong>Iteration 3:</strong> in <code>basket_add()</code>, change <code>key = str(product_id)</code> to <code>key = product_id</code> and run the tests. Find the line in the error output that shows where it failed.</li>
+  <li><strong>Iteration 3:</strong> remove <code>return redirect(...)</code> from <code>basket_add()</code> and return the products page instead. Add an item, then press refresh. What happens?</li>
+  <li><strong>Iteration 4:</strong> in <code>place_order()</code>, change <code>connection.rollback()</code> to <code>connection.commit()</code> and run the tests. What does test B20 show about the data?</li>
+  <li><strong>Iteration 5:</strong> remove <code>if not is_admin(): return send_to_login()</code> from <code>admin_sales()</code>, then visit <code>/admin/sales</code> as a customer. Which test catches it?</li>
+  <li><strong>Any iteration:</strong> set a breakpoint in VS Code on the first line of a route (click left of the line number), run <code>app.py</code> with the debugger (F5), and open the page. Look at the values in the Variables panel.</li>
+</ul>
+
+<h2>Part D: End-of-phase checklist</h2>
+<ul class="tick">
+  <li><label><input type="checkbox"> Development environment, languages, libraries and configuration explained</label></li>
+  <li><label><input type="checkbox"> Database implementation explained: creation, relationships, each kind of SQL used, connection, errors, security</label></li>
+  <li><label><input type="checkbox"> A write-up for every iteration: aim linked to the decomposition, what was built, key code explained</label></li>
+  <li><label><input type="checkbox"> Screenshots of the working program at the end of every iteration</label></li>
+  <li><label><input type="checkbox"> Tests run and recorded in every iteration, with earlier tests run again</label></li>
+  <li><label><input type="checkbox"> Every failed test written up: cause, options, fix with justification, retest</label></li>
+  <li><label><input type="checkbox"> Stakeholder review at the end of iterations, with dates, comments and changes made</label></li>
+  <li><label><input type="checkbox"> Every input validated on the server, with the validation summarised</label></li>
+  <li><label><input type="checkbox"> Code split into files and short functions, with meaningful names</label></li>
+  <li><label><input type="checkbox"> Every file has comments explaining why it exists and how it works</label></li>
+  <li><label><input type="checkbox"> Changes from the design listed and justified</label></li>
+  <li><label><input type="checkbox"> Development log and Git commits for every session</label></li>
+  <li><label><input type="checkbox"> I can explain every line of my code without looking it up</label></li>
+  <li><label><input type="checkbox"> Everything is about my own project, in my own words</label></li>
+</ul>
+<p class="small">Next: Phase 4, Testing and Evaluation.</p>
+
+</body>
+</html>
